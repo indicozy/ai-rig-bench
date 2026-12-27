@@ -7,6 +7,11 @@ use super::xml_escape;
 /// The terminal screenshot: the 120 by 36 list golden.
 const LIST_SCREENSHOT: &str = include_str!("../../../rig-tui/tests/golden/list_120x36.txt");
 
+const REPO: &str = "https://github.com/indicozy/ai-rig-bench";
+/// The release that /get/ offers. Change both lines after a new release is published.
+const RELEASE: &str = "https://github.com/indicozy/ai-rig-bench/releases/download/v0.1.0";
+const ASSET: &str = "airig-v0.1.0-x86_64-linux.tar.gz";
+
 fn p(text: &str) -> String {
     format!("<p>{}</p>\n", xml_escape(text))
 }
@@ -125,7 +130,7 @@ fn tier_table(bands: &Bands) -> String {
     out
 }
 
-/// The /get/ body. No download yet: the first release is not published.
+/// The /get/ body: what the app needs, the download and a sample screen.
 pub fn get() -> String {
     let mut out = String::new();
 
@@ -137,8 +142,15 @@ pub fn get() -> String {
 
     out.push_str(&h2("Download"));
     out.push_str(&p(
-        "There is no download yet. The first release will need 64-bit Linux (x86_64) and an NVIDIA card. We will publish the source code under the MIT licence at the same time.",
+        "airig 0.1.0 needs 64-bit Linux (x86_64) and an NVIDIA card with its driver. It does not find AMD or Intel cards yet.",
     ));
+    out.push_str(&format!(
+        "<p><a href=\"{RELEASE}/{ASSET}\">Download airig 0.1.0 for Linux</a> (5 MB). The <a href=\"{RELEASE}/SHA256SUMS\">checksum file</a> and the <a href=\"{REPO}\">source code</a> are on GitHub.</p>\n"
+    ));
+    out.push_str(&p("Or download it, check it and start it in a terminal:"));
+    out.push_str(&pre(&format!(
+        "curl -LO {RELEASE}/{ASSET}\ncurl -LO {RELEASE}/SHA256SUMS\nsha256sum -c SHA256SUMS\ntar -xzf {ASSET}\n./airig"
+    )));
 
     out.push_str(&h2("What it looks like"));
     out.push_str(&p("The list at 120 by 36 characters, with demo data:"));

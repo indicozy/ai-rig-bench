@@ -555,7 +555,7 @@ pub fn run(opts: &Opts) -> Result<Report> {
         (
             "/get/",
             "Get the app · ai-rig-bench",
-            "What the airig app does, and when you can download it.",
+            "Download the airig app for Linux, and see what it shows.",
             "Get the app",
             &get,
             None,

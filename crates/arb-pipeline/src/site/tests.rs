@@ -234,7 +234,7 @@ fn methodology_and_get_pages_carry_the_fixed_terms() {
     assert!(method.contains("no checked range"));
     let get = fs::read_to_string(out.join("get/index.html")).expect("get");
     assert!(!get.to_lowercase().contains("coming soon"));
-    assert!(get.contains("There is no download yet"));
+    assert!(get.contains("releases/download/v0.1.0/airig-v0.1.0-x86_64-linux.tar.gz"));
     assert!(!get.contains("cargo build"));
     assert!(get.contains("<pre><code>"));
     let _ = fs::remove_dir_all(&out);

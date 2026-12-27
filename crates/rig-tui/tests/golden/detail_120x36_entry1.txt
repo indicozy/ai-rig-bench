@@ -1,0 +1,36 @@
+╭ airig ───────────────────────────────────────────────────────────────────────────────────────────── PLACEHOLDER DATA ╮
+│GPU0 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR ████████░░ 150/180 W  PCIe 4.0 x8   display                        │
+│GPU1 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR  180 W  PCIe 4.0 x4                                                │
+│CPU Intel Core i7-12700K · 64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                                                         │
+│! 3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave                         r details│
+│Linux   driver 580   engines: Ollama, llama.cpp                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Detail: Qwen3 8B Q4_K_M ─────────────────────────────────────────────────────────────────────────────────────────────╮
+│PLACEHOLDER DATA                                                                                                      │
+│Model     Qwen3 8B                                                                                                    │
+│Quant     Q4_K_M   8.2 B params                                                                                       │
+│File      5.0 GB                                                                                                      │
+│                                                                                                                      │
+│Speed                                                                                                                 │
+│Measured 62 tok/s                                                                                                     │
+│median of 11 runs on 7 machine(s) with this card; half of them 55-68                                                  │
+│55 ├───────────────●────────────┤ 68                                                                                  │
+│the low end includes an estimated adjustment for your rig (below)                                                     │
+│faster than you can read                                                                                              │
+│                                                                                                                      │
+│Adjusted for your rig                                                                                                 │
+│• GPU power limit 150 W of 180 W: range widened down 15%                                                              │
+│estimated adjustment · one card model, capped and clock-limited runs lost 8-18% decode, 33-39% prompt reading         │
+│(docs/seed/2026-12-16-power-150w-vs-180w.md)                                                                          │
+│                                                                                                                      │
+│Fit at the recommended context                                                                                        │
+│█ weights  ▓ KV  ▒ overhead  ░ free                                                                                   │
+│GPU0  [████████████▓▓▓▓▒▒░░░░░░░░░░░░░░░░░░░░░░] 7.1 / 16.0 GB used, 8.9 free (weights 4.9, KV 1.6, overhead 0.6)     │
+│GPU1  not used                                                                                                        │
+│Context   16k tokens recommended                                                                                      │
+│Max ctx   40k tokens                                                                                                  │
+│Engine    llama.cpp                                                                                                   │
+│Mode      1 GPU                                                                                                       │
+│Basis     calibrated                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ esc back to models   q quit

@@ -1,0 +1,733 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 93.9,
+        "low": 91.0,
+        "tier": "measured",
+        "tps": 92.52
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": false,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 119.1,
+        "low": 116.4,
+        "tier": "measured",
+        "tps": 118.0
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RX 7900 XTX",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 82.7,
+        "low": 80.1,
+        "tier": "measured",
+        "tps": 81.48
+      },
+      "query": {
+        "backend": "Vulkan",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 3150.0,
+        "low": 3090.0,
+        "tier": "measured",
+        "tps": 3120.4
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 127.05297980647983,
+        "low": 99.02732645566411,
+        "tier": "estimated",
+        "tps": 112.16825267633074
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": 256
+      }
+    },
+    {
+      "expected": {
+        "high": 72.5,
+        "low": 70.2,
+        "tier": "measured",
+        "tps": 71.3
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 3000,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 82.0921166999452,
+        "low": 63.984039195807526,
+        "tier": "estimated",
+        "tps": 72.47472119709118
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 2298.74718938124,
+        "low": 1434.6997696196954,
+        "tier": "estimated",
+        "tps": 1816.0429683846105
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 49.79138569922425,
+        "low": 38.80828150451214,
+        "tier": "estimated",
+        "tps": 43.9581404601609
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 4000,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CUDA",
+        "depth": 8192,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 65.88046681623554,
+        "low": 51.34839422420358,
+        "tier": "estimated",
+        "tps": 58.1623261377554
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RX 7900 XTX",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 4090",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "Vulkan",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RX 7900 XTX",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 82.7,
+        "low": 80.1,
+        "tier": "measured",
+        "tps": 81.48
+      },
+      "query": {
+        "backend": "Vulkan",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "cuda",
+        "depth": 0,
+        "fa": true,
+        "gpu": "NVIDIA GeForce RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 112.68588433617927,
+        "low": 87.82935962699013,
+        "tier": "estimated",
+        "tps": 99.48431564949172
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "Radeon RX 7900 XTX",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 82.7,
+        "low": 80.1,
+        "tier": "measured",
+        "tps": 81.48
+      },
+      "query": {
+        "backend": "RPC,Vulkan",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CPU",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      }
+    },
+    {
+      "expected": {
+        "high": 3698.5803412974956,
+        "low": 2308.367091471149,
+        "tier": "estimated",
+        "tps": 2921.9310643841804
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": 2048
+      }
+    }
+  ],
+  "pack": {
+    "backtest": {
+      "folds": 10,
+      "method": "fixture: grouped 10-fold by comment (seed 0); MdAPE = median |pred - measured| / measured",
+      "reference_scaling": {
+        "by_api": [
+          {
+            "coverage": 0.571,
+            "group": "api=CUDA",
+            "mdape": 0.4,
+            "n_heldout": 210,
+            "n_predicted": 120,
+            "p90_ape": 1.7
+          }
+        ],
+        "by_test_kind": [
+          {
+            "coverage": 0.469,
+            "group": "test_kind=tg",
+            "mdape": 0.4,
+            "n_heldout": 320,
+            "n_predicted": 150,
+            "p90_ape": 1.8
+          },
+          {
+            "coverage": 0.5,
+            "group": "test_kind=pp",
+            "mdape": 0.5,
+            "n_heldout": 300,
+            "n_predicted": 150,
+            "p90_ape": 2.0
+          }
+        ],
+        "overall": {
+          "coverage": 0.484,
+          "group": "overall",
+          "mdape": 0.45,
+          "n_heldout": 620,
+          "n_predicted": 300,
+          "p90_ape": 1.9
+        }
+      },
+      "regression": {
+        "by_api": [
+          {
+            "coverage": 0.857,
+            "group": "api=CUDA",
+            "mdape": 0.2,
+            "n_heldout": 210,
+            "n_predicted": 180,
+            "p90_ape": 0.9
+          },
+          {
+            "coverage": 0.8,
+            "group": "api=Vulkan",
+            "mdape": 0.42,
+            "n_heldout": 150,
+            "n_predicted": 120,
+            "p90_ape": 1.1
+          }
+        ],
+        "by_test_kind": [
+          {
+            "coverage": 0.867,
+            "group": "test_kind=pp",
+            "mdape": 0.2658,
+            "n_heldout": 300,
+            "n_predicted": 260,
+            "p90_ape": 1.5327
+          },
+          {
+            "coverage": 0.859,
+            "group": "test_kind=tg",
+            "mdape": 0.1327,
+            "n_heldout": 320,
+            "n_predicted": 275,
+            "p90_ape": 0.7131
+          }
+        ],
+        "overall": {
+          "coverage": 0.863,
+          "group": "overall",
+          "mdape": 0.2,
+          "n_heldout": 620,
+          "n_predicted": 535,
+          "p90_ape": 1.2
+        }
+      }
+    },
+    "cells": [
+      {
+        "api": "CUDA",
+        "depth_b": 0,
+        "fa": "1",
+        "gpu_config": "RTX 5060 Ti",
+        "model_id": "llama-7b",
+        "n_comments": 3,
+        "n_outliers": 0,
+        "n_rows": 5,
+        "newest_build": 6101,
+        "newest_date": "2026-10-02",
+        "quant": "Q4_0",
+        "sources": [
+          "https://example.invalid/fixture/RTX-5060-Ti-CUDA-llama-7b-tg-1"
+        ],
+        "test_kind": "tg",
+        "tokens": 128,
+        "tps_median": 94.7,
+        "tps_p25": 93.1,
+        "tps_p75": 96.2
+      },
+      {
+        "api": "CUDA",
+        "depth_b": 0,
+        "fa": "0",
+        "gpu_config": "RTX 5060 Ti",
+        "model_id": "llama-7b",
+        "n_comments": 2,
+        "n_outliers": 0,
+        "n_rows": 2,
+        "newest_build": null,
+        "newest_date": "2026-09-11",
+        "quant": "Q4_0",
+        "sources": [
+          "https://example.invalid/fixture/RTX-5060-Ti-CUDA-llama-7b-tg-0"
+        ],
+        "test_kind": "tg",
+        "tokens": 128,
+        "tps_median": 92.52,
+        "tps_p25": 91.0,
+        "tps_p75": 93.9
+      },
+      {
+        "api": "CUDA",
+        "depth_b": 0,
+        "fa": "1",
+        "gpu_config": "RTX 5060 Ti",
+        "model_id": "llama-7b",
+        "n_comments": 3,
+        "n_outliers": 0,
+        "n_rows": 6,
+        "newest_build": null,
+        "newest_date": "2026-10-02",
+        "quant": "Q4_0",
+        "sources": [
+          "https://example.invalid/fixture/RTX-5060-Ti-CUDA-llama-7b-pp-1"
+        ],
+        "test_kind": "pp",
+        "tokens": 512,
+        "tps_median": 3120.4,
+        "tps_p25": 3090.0,
+        "tps_p75": 3150.0
+      },
+      {
+        "api": "CUDA",
+        "depth_b": 4096,
+        "fa": "1",
+        "gpu_config": "RTX 5060 Ti",
+        "model_id": "llama-7b",
+        "n_comments": 1,
+        "n_outliers": 0,
+        "n_rows": 1,
+        "newest_build": null,
+        "newest_date": "2026-08-30",
+        "quant": "Q4_0",
+        "sources": [
+          "https://example.invalid/fixture/RTX-5060-Ti-CUDA-llama-7b-tg-1"
+        ],
+        "test_kind": "tg",
+        "tokens": 128,
+        "tps_median": 71.3,
+        "tps_p25": 70.2,
+        "tps_p75": 72.5
+      },
+      {
+        "api": "CUDA",
+        "depth_b": 0,
+        "fa": "0",
+        "gpu_config": "RX 7900 XTX",
+        "model_id": "llama-7b",
+        "n_comments": 2,
+        "n_outliers": 0,
+        "n_rows": 3,
+        "newest_build": null,
+        "newest_date": "2026-07-14",
+        "quant": "Q4_0",
+        "sources": [
+          "https://example.invalid/fixture/RX-7900-XTX-CUDA-llama-7b-tg-0"
+        ],
+        "test_kind": "tg",
+        "tokens": 128,
+        "tps_median": 118.0,
+        "tps_p25": 116.4,
+        "tps_p75": 119.1
+      },
+      {
+        "api": "Vulkan",
+        "depth_b": 0,
+        "fa": "unknown",
+        "gpu_config": "RTX 5060 Ti",
+        "model_id": "llama-7b",
+        "n_comments": 2,
+        "n_outliers": 0,
+        "n_rows": 2,
+        "newest_build": null,
+        "newest_date": "2026-06-20",
+        "quant": "Q4_0",
+        "sources": [
+          "https://example.invalid/fixture/RTX-5060-Ti-Vulkan-llama-7b-tg-unknown"
+        ],
+        "test_kind": "tg",
+        "tokens": 128,
+        "tps_median": 81.48,
+        "tps_p25": 80.1,
+        "tps_p75": 82.7
+      }
+    ],
+    "coefficients": {
+      "pp": {
+        "design_columns": 7,
+        "design_rank": 7,
+        "intercept": 7.9,
+        "levels": {
+          "api": [
+            "Vulkan"
+          ],
+          "depth_b": [
+            "4096"
+          ],
+          "fa": [
+            "0",
+            "unknown"
+          ],
+          "gpu_config": [
+            "RTX 5060 Ti"
+          ]
+        },
+        "log_size_slope": -0.9,
+        "method": "fixture: Huber M-estimate (IRLS, c=1.345) on log(tps), weights 1/rows-per-comment",
+        "n_comments": 20,
+        "n_rows": 40,
+        "reference_size_gib": 3.56,
+        "references": {
+          "api": "CUDA",
+          "depth_b": "0",
+          "fa": "1",
+          "gpu_config": "RX 7900 XTX"
+        },
+        "scale_log": 0.12,
+        "terms": {
+          "api=Vulkan": -0.25,
+          "depth_b=4096": -0.6,
+          "fa=0": -0.05,
+          "fa=unknown": -0.12,
+          "gpu_config=RTX 5060 Ti": 0.2
+        },
+        "test_kind": "pp"
+      },
+      "tg": {
+        "design_columns": 7,
+        "design_rank": 7,
+        "intercept": 4.6,
+        "levels": {
+          "api": [
+            "Vulkan"
+          ],
+          "depth_b": [
+            "4096"
+          ],
+          "fa": [
+            "0",
+            "unknown"
+          ],
+          "gpu_config": [
+            "RTX 5060 Ti"
+          ]
+        },
+        "log_size_slope": -0.66,
+        "method": "fixture: Huber M-estimate (IRLS, c=1.345) on log(tps), weights 1/rows-per-comment",
+        "n_comments": 20,
+        "n_rows": 40,
+        "reference_size_gib": 3.56,
+        "references": {
+          "api": "CUDA",
+          "depth_b": "0",
+          "fa": "1",
+          "gpu_config": "RX 7900 XTX"
+        },
+        "scale_log": 0.12,
+        "terms": {
+          "api=Vulkan": -0.15,
+          "depth_b=4096": -0.5,
+          "fa=0": -0.03,
+          "fa=unknown": -0.1,
+          "gpu_config=RTX 5060 Ti": 0.12
+        },
+        "test_kind": "tg"
+      }
+    },
+    "fixture": true,
+    "generated_at": "2026-12-01T00:00:00+00:00",
+    "gpus": [
+      {
+        "n_comments": 5,
+        "n_comments_usable": 5,
+        "n_rows": 9,
+        "name": "RTX 5060 Ti",
+        "vendor": "NVIDIA"
+      },
+      {
+        "n_comments": 2,
+        "n_comments_usable": 2,
+        "n_rows": 3,
+        "name": "RX 7900 XTX",
+        "vendor": "AMD"
+      }
+    ],
+    "input": {
+      "file": "fixture",
+      "rows": 0,
+      "sha256": null
+    },
+    "resolution": {
+      "drop_reasons": {},
+      "unresolved_comments": 0,
+      "unresolved_rows": 0
+    },
+    "version": "v0"
+  }
+}

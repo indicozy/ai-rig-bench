@@ -1,0 +1,912 @@
+# Engine sweep cells. One entry per (engine, model, format, config).
+# Fields:
+#   id                  unique cell id (defaults to engine-config)
+#   engine, engine_version, model_label (qwen3-14b | qwen4-35b-a3b | other)
+#   format              nvfp4 | mxfp4 | q4_k_m | awq | exl3 | basalt-nvfp4 | capy-3bit ...
+#   config              single (dense, one card) | gpu0 (legacy: pinned to cuda_visible) |
+#                       tp2 | pp2 | layer-split | row-split | peer | expert-offload
+#   cuda_visible        "0" or "0,1"  (GPU indices in PCI order; ignored for config single)
+#   both_cards          config single only; default true: one row set per card (config gpu0 / gpu1)
+#   exclusive           default true for tp2/pp2/split/peer/expert-offload and any offload: runs alone,
+#                       after both lanes drain. Default false otherwise (single cells, lane-scheduled)
+#   offload             true for CPU/expert offload (-ot, --n-cpu-moe, Basalt, FastLLM hybrid ...);
+#                       implies exclusive. Also detected from launch flags -ot/--n-cpu-moe/--cpu-moe
+#   env                 dict of extra environment variables
+#   launch              one shell command that starts an OpenAI-compatible server (use absolute paths;
+#                       keep it a single command so ai-resources prefix wraps it)
+#                       use {port} for the server port: lane on GPU N gets --port-base + N (8100 + N);
+#                       required for config single (two lanes run at once)
+#   ready_url           GET must return 200 when the server is ready (base URL is taken from it;
+#                       use {port} as in launch)
+#   api_model_name      model name sent in /v1/chat/completions
+#   startup_timeout_s   time allowed for ready (the cell is also capped at 15 min total)
+#   enabled             false = listed but never run
+#   notes               free text
+#   bench_cmd           optional: engine's own bench tool, run instead of the shared client
+#   parser              for bench_cmd: jsonl (one JSON object per line with test, depth, tps, ...)
+#   prefix_cache        on (default: harness varies the prompt per rep) | off (engine caching disabled in launch)
+#   ignore_eos          default true (sends ignore_eos + min_tokens for the 128-token decode)
+#
+# Model paths: a launch may use $(ls DIR/*.gguf | head -1) when the download is still landing; the
+# dry run then reports the directory as missing until the files exist.
+# Wrappers: tools/sweep/wrappers/ollama_serve.sh (Ollama: import GGUF, then serve; no pre-step field).
+#
+# Engine TODO slots still open (their cells are enabled: false):
+#   TODO Ollama Qwen4      Ollama v0.40.22 Qwen4 support unverified (SWEEP-ollama.md)
+#   NOTE vLLM nightly 0.36.0rc1.dev44 confirmed in SWEEP-servers.md: dense NVFP4 + AWQ enabled; Qwen4 MoE NVFP4 disabled (no checkpoint)
+#   NOTE SGLang 1.0.0: no Qwen4 MoE, no sm_120 NVFP4 (cell disabled)
+#   NOTE ExLlamaV3 Qwen4: enabled only after the download completes (harness does not skip missing model paths)
+#   TODO ExLlamaV3 server  TabbyAPI not installed: dense cells run through tools/seed/run_exl3.py via bench_cmd
+#   TODO Inkling 2 Mini    19.6 GB pack; MX8 documented as two-card: single row expected oom until basalt-probe says otherwise
+#   TODO capy-flash        engine is v0.17.5 (owner build), not the v0.17.8 source build in the install notes
+
+cells:
+  # ---- Single-card cells (lane-scheduled: one copy per card, both lanes at once), cheap first ----
+
+  - id: llamacpp-qwen3-14b-q4km-single
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: single
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      -ngl 99 -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 300
+    enabled: true
+    prefix_cache: "off"
+    notes: "dense single card, one copy per GPU. -c 17408 = 16384 + 512 + 128 with -np 1 (one slot). --no-cache-prompt: prefix cache off."
+
+  - id: ollama-qwen3-14b-q4km-single
+    engine: Ollama
+    engine_version: v0.40.22
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: single
+    launch: >-
+      /home/user/Documents/projects/proga/ai-rig-bench/tools/sweep/wrappers/ollama_serve.sh
+      {port} /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf qwen3-14b
+    ready_url: http://127.0.0.1:{port}/v1/models/qwen3-14b
+    api_model_name: qwen3-14b
+    startup_timeout_s: 600
+    enabled: true
+    prefix_cache: "on"
+    notes: "Ollama v0.40.22 via wrapper: serve on 127.0.0.1:{port}, import the GGUF as qwen3-14b, serve. Served API is OpenAI-compatible under /v1 on the same port; prompts vary per rep."
+
+  - id: vllm-qwen3-14b-awq-single
+    engine: vLLM
+    engine_version: "0.35.0"
+    model_label: qwen3-14b
+    format: awq
+    config: single
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm/bin/vllm serve /mnt/ai_models/airig-engines/models/Qwen/Qwen3-14B-AWQ
+      --quantization awq --served-model-name qwen3-14b
+      --max-model-len 17408 --gpu-memory-utilization 0.90 --no-enable-prefix-caching
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 600
+    enabled: true
+    prefix_cache: "off"
+    notes: "AWQ fallback row (vLLM 0.35 venv). Prefix caching disabled in launch. Context 17408 covers the 16384 depth."
+
+  - id: sglang-qwen3-14b-awq-single
+    engine: SGLang
+    engine_version: "1.0.0"
+    model_label: qwen3-14b
+    format: awq
+    config: single
+    env:
+      HF_HOME: /mnt/ai_models/airig-engines/hf
+      SGLANG_DISABLE_CUDNN_CHECK: "1"
+      CC: /mnt/ai_models/airig-engines/gcc14/bin/gcc
+      CXX: /mnt/ai_models/airig-engines/gcc14/bin/g++
+      CUDAHOSTCXX: /mnt/ai_models/airig-engines/gcc14/bin/g++
+      NVCC_APPEND_FLAGS: "-allow-unsupported-compiler -ccbin /mnt/ai_models/airig-engines/gcc14/bin/g++"
+    launch: >-
+      env PATH=/mnt/ai_models/airig-engines/gcc14/bin:$PATH
+      /mnt/ai_models/airig-engines/sglang/bin/python -m sglang.launch_server
+      --model-path /mnt/ai_models/airig-engines/models/Qwen/Qwen3-14B-AWQ
+      --served-model-name qwen3-14b
+      --context-length 17408 --mem-fraction-static 0.85 --disable-radix-cache
+      --max-running-requests 1 --cuda-graph-max-bs-decode 1 --disable-prefill-cuda-graph
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "AWQ fallback row. GCC 14 env as in tools/seed/run_sglang.py (JIT kernels need it). Radix cache disabled."
+
+  - id: sglang-qwen3-14b-nvfp4-single
+    engine: SGLang
+    engine_version: "1.0.0"
+    model_label: qwen3-14b
+    format: nvfp4
+    config: single
+    env:
+      HF_HOME: /mnt/ai_models/airig-engines/hf
+      SGLANG_DISABLE_CUDNN_CHECK: "1"
+      CC: /mnt/ai_models/airig-engines/gcc14/bin/gcc
+      CXX: /mnt/ai_models/airig-engines/gcc14/bin/g++
+      CUDAHOSTCXX: /mnt/ai_models/airig-engines/gcc14/bin/g++
+      NVCC_APPEND_FLAGS: "-allow-unsupported-compiler -ccbin /mnt/ai_models/airig-engines/gcc14/bin/g++"
+    launch: >-
+      env PATH=/mnt/ai_models/airig-engines/gcc14/bin:$PATH
+      /mnt/ai_models/airig-engines/sglang/bin/python -m sglang.launch_server
+      --model-path /home/user/ai-models/airig-sweep/nvidia__Qwen3-14B-NVFP4
+      --quantization modelopt_fp4 --served-model-name qwen3-14b
+      --context-length 17408 --mem-fraction-static 0.85 --disable-radix-cache
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: false
+    prefix_cache: "off"
+    notes: "Disabled: SGLang 1.0.0 has no sm_120 NVFP4 path (modelopt_quant.py skips the fp4 quant fake on sm120; the fp4 MoE path requires Blackwell). SWEEP-servers.md leans no. Use the vLLM nightly NVFP4 rows instead."
+
+  - id: vllm-qwen3-14b-nvfp4-single
+    engine: vLLM
+    engine_version: "0.35.0"
+    model_label: qwen3-14b
+    format: nvfp4
+    config: single
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm/bin/vllm serve /home/user/ai-models/airig-sweep/nvidia__Qwen3-14B-NVFP4
+      --served-model-name qwen3-14b --max-model-len 14336 --max-num-seqs 1 --gpu-memory-utilization 0.94 --no-enable-prefix-caching
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "Context 14336 (the 16k-depth prompt is ~13.6k tokens) and one sequence: 17152 left 0.6 GiB too little KV cache. Latest vLLM release (owner, 2026-12-16). Same flashinfer 0.7.6.post1 and JIT cache as the nightly row."
+
+  - id: vllm-nightly-qwen3-14b-nvfp4-single
+    engine: vLLM
+    engine_version: "0.36.0rc1.dev44"
+    model_label: qwen3-14b
+    format: nvfp4
+    config: single
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm-nightly/bin/vllm serve /home/user/ai-models/airig-sweep/nvidia__Qwen3-14B-NVFP4
+      --served-model-name qwen3-14b --max-model-len 14336 --max-num-seqs 1 --gpu-memory-utilization 0.94 --no-enable-prefix-caching
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "Context 14336 (the 16k-depth prompt is ~13.6k tokens) and one sequence: 17152 left 0.6 GiB too little KV cache. vLLM 0.36.0rc1.dev44 nightly (SWEEP-servers.md): Qwen4 yes; NVFP4 on sm_120 yes for dense linear. Dense NVFP4 single row. Prefix caching off in launch. Context 17152 covers the 16384 depth."
+
+  - id: vllm-nightly-qwen3-14b-awq-single
+    engine: vLLM
+    engine_version: "0.36.0rc1.dev44"
+    model_label: qwen3-14b
+    format: awq
+    config: single
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm-nightly/bin/vllm serve /mnt/ai_models/airig-engines/models/Qwen/Qwen3-14B-AWQ
+      --quantization awq --served-model-name qwen3-14b
+      --max-model-len 17152 --gpu-memory-utilization 0.92 --no-enable-prefix-caching
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "AWQ row on the vLLM nightly, paired with vllm-qwen3-14b-awq-single (0.35.0) to compare the two vLLM versions. Prefix caching off in launch."
+
+  - id: fastllm-qwen3-14b-q4km-single
+    engine: FastLLM
+    engine_version: "1.9.2"
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: single
+    launch: >-
+      env PYTHONPATH=/mnt/ai_models/airig-engines/ftllm-pkg /mnt/ai_models/airig-engines/ftllm-venv/bin/python -c
+      "import sys; sys.argv=['ftllm','server','/mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf','--device','cuda','--max_batch','1','--max_context_length','17408','--host','127.0.0.1','--port','{port}','--model_name','qwen3-14b']; from ftllm.cli import main; main()"
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen3-14b
+    startup_timeout_s: 600
+    enabled: false
+    prefix_cache: "on"
+    notes: "Disabled: 1.9.2 does not read these GGUF files (qwen3: arch not found; qwen4: GDN weight missing). FastLLM built (libfastllm_tools.so copied into ftllm-pkg). Launch not yet run on GPU; python3 must have the ftllm deps (unverified)."
+
+  - id: capy-qwen3.8-27b-3bit-single
+    engine: capy-flash
+    engine_version: "v0.17.5 (80ec3603)"
+    model_label: other
+    format: capy-3bit
+    config: single
+    launch: >-
+      /mnt/ai_models/llm-bench/engines/capy-flash/build/apps/ninfer-serve
+      /home/user/ai-models/airig-sweep/capy-flash/qwen3_8_27b_gsq3.ninfer
+      --profile 27b-16gb --host 127.0.0.1 --port {port} --model-id qwen3.8-27b
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3.8-27b
+    startup_timeout_s: 600
+    enabled: true
+    prefix_cache: "on"
+    notes: "model_label other, label qwen3.8-27b. Qwen3.8-27B 3-bit GSQ, profile 27b-16gb (device 0 = the lane's card). Not exclusive: if host RAM use is heavy when both lanes load, mark exclusive. No chat template passed (add --chat-template if the artifact lacks one)."
+
+  - id: basalt-inkling-2-mini-single
+    engine: Basalt
+    engine_version: "0.7.3"
+    model_label: other
+    format: basalt-mx8
+    config: single
+    launch: >-
+      /mnt/ai_models/airig-engines/basalt-0.7.3/basalt-v0.7.3-linux-x64/bin/basalt serve
+      /home/user/ai-models/basalt/Inkling-2-Mini-NVFP4-MX8.basalt
+      --python /mnt/ai_models/llm-bench/engines/basalt/venv/bin/python
+      --max-context 17408 --host 127.0.0.1 --port {port} --gpu 0 --alias inkling-2-mini
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: inkling-2-mini
+    startup_timeout_s: 720
+    enabled: true
+    prefix_cache: "on"
+    notes: "extra row. 19.6 GB MX8 pack; pack README says two cards, so one card is expected to oom. Drafter on/off: engine defaults, no flag."
+
+  # ---- Exclusive cells (run alone after both lanes drain). Dense first, then MoE ----
+
+  - id: llamacpp-qwen3-14b-q4km-layer-split
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: layer-split
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      -ngl 99 -sm layer -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 300
+    enabled: true
+    prefix_cache: "off"
+    notes: "llama.cpp -sm layer across both GPUs"
+
+  - id: llamacpp-qwen3-14b-q4km-row-split
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: row-split
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      -ngl 99 -sm row -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 300
+    enabled: false
+    prefix_cache: "off"
+    notes: "Disabled: b13335 says device CUDA0 does not support split buffers. llama.cpp -sm row across both GPUs"
+
+  - id: sglang-qwen3-14b-awq-tp2
+    engine: SGLang
+    engine_version: "1.0.0"
+    model_label: qwen3-14b
+    format: awq
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      HF_HOME: /mnt/ai_models/airig-engines/hf
+      SGLANG_DISABLE_CUDNN_CHECK: "1"
+      CC: /mnt/ai_models/airig-engines/gcc14/bin/gcc
+      CXX: /mnt/ai_models/airig-engines/gcc14/bin/g++
+      CUDAHOSTCXX: /mnt/ai_models/airig-engines/gcc14/bin/g++
+      NVCC_APPEND_FLAGS: "-allow-unsupported-compiler -ccbin /mnt/ai_models/airig-engines/gcc14/bin/g++"
+    launch: >-
+      env PATH=/mnt/ai_models/airig-engines/gcc14/bin:$PATH
+      /mnt/ai_models/airig-engines/sglang/bin/python -m sglang.launch_server
+      --model-path /mnt/ai_models/airig-engines/models/Qwen/Qwen3-14B-AWQ
+      --served-model-name qwen3-14b --tp 2
+      --context-length 17408 --mem-fraction-static 0.85 --disable-radix-cache
+      --max-running-requests 1 --cuda-graph-max-bs-decode 1 --disable-prefill-cuda-graph
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "SGLang tp=2 on AWQ (the tp2 comparison row)"
+
+  - id: vllm-qwen3-14b-nvfp4-tp2
+    engine: vLLM
+    engine_version: "0.35.0"
+    model_label: qwen3-14b
+    format: nvfp4
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm/bin/vllm serve /home/user/ai-models/airig-sweep/nvidia__Qwen3-14B-NVFP4
+      --tensor-parallel-size 2 --served-model-name qwen3-14b --max-model-len 17152
+      --gpu-memory-utilization 0.92 --no-enable-prefix-caching --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "Latest vLLM release (owner, 2026-12-16). Same flashinfer 0.7.6.post1 and JIT cache as the nightly row."
+
+  - id: vllm-nightly-qwen3-14b-nvfp4-tp2
+    engine: vLLM
+    engine_version: "0.36.0rc1.dev44"
+    model_label: qwen3-14b
+    format: nvfp4
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm-nightly/bin/vllm serve /home/user/ai-models/airig-sweep/nvidia__Qwen3-14B-NVFP4
+      --tensor-parallel-size 2 --served-model-name qwen3-14b --max-model-len 17152
+      --gpu-memory-utilization 0.92 --no-enable-prefix-caching --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "vLLM 0.36.0rc1.dev44 nightly, dense NVFP4 tp2 on both cards. Prefix caching off in launch."
+
+  - id: vllm-nightly-qwen4-35b-a3b-nvfp4-single
+    engine: vLLM
+    engine_version: "0.36.0rc1.dev44"
+    model_label: qwen4-35b-a3b
+    format: nvfp4
+    config: single
+    env:
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+    launch: >-
+      /mnt/ai_models/airig-engines/vllm-nightly/bin/vllm serve /home/user/ai-models/airig-sweep/nvidia__Qwen4-35B-NVFP4
+      --served-model-name qwen4-35b-a3b --max-model-len 17152 --gpu-memory-utilization 0.92 --no-enable-prefix-caching
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: false
+    prefix_cache: "off"
+    notes: "Disabled: no checkpoint downloaded (47 GB, does not fit 16 GB). Qwen4 MoE is supported on this nightly; the MoE NVFP4 sm_120 path is unverified. Path is a placeholder until the checkpoint is fetched."
+
+  - id: exllamav3-qwen3-14b-exl3-single
+    engine: ExLlamaV3
+    engine_version: "1.7.4"
+    model_label: qwen3-14b
+    format: exl3
+    config: single
+    cuda_visible: "0"
+    exclusive: true
+    bench_cmd: >-
+      /mnt/ai_models/airig-engines/exllamav3/bin/python tools/seed/run_exl3.py
+      --models Qwen/Qwen3-14B --configs gpu0 --depths 0,4096,16384
+      --out /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen3-14b-single.jsonl
+      && cat /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen3-14b-single.jsonl
+    parser: jsonl
+    ready_url: http://127.0.0.1:{port}/health  # unused: bench_cmd runs instead
+    api_model_name: qwen3-14b
+    startup_timeout_s: 600
+    enabled: true
+    prefix_cache: "on"
+    notes: "bench_cmd: run_exl3.py's own harness (no TabbyAPI installed). Runs on GPU 0 only (exclusive, so no lane clash). Its own child pins the GPU via gpu0; the cell's lane is not used."
+
+  - id: exllamav3-qwen3-14b-exl3-tp2
+    engine: ExLlamaV3
+    engine_version: "1.7.4"
+    model_label: qwen3-14b
+    format: exl3
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    bench_cmd: >-
+      /mnt/ai_models/airig-engines/exllamav3/bin/python tools/seed/run_exl3.py
+      --models Qwen/Qwen3-14B --configs split --depths 0,4096,16384
+      --out /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen3-14b-split.jsonl
+      && cat /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen3-14b-split.jsonl
+    parser: jsonl
+    ready_url: http://127.0.0.1:{port}/health  # unused: bench_cmd runs instead
+    api_model_name: qwen3-14b
+    startup_timeout_s: 600
+    enabled: true
+    prefix_cache: "on"
+    notes: "run_exl3.py config split (both cards). Labelled tp2 for the sweep; the split mode is the harness's own."
+
+  - id: exllamav3-qwen4-35b-a3b-exl3-single
+    engine: ExLlamaV3
+    engine_version: "1.7.4"
+    model_label: qwen4-35b-a3b
+    format: exl3
+    config: single
+    cuda_visible: "0"
+    exclusive: true
+    bench_cmd: >-
+      /mnt/ai_models/airig-engines/exllamav3/bin/python tools/seed/run_exl3.py
+      --models Qwen/Qwen4-35B-A3B --configs gpu0 --depths 0,4096,16384
+      --out /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen4-35b-a3b-single.jsonl
+      && cat /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen4-35b-a3b-single.jsonl
+    parser: jsonl
+    ready_url: http://127.0.0.1:{port}/health  # unused: bench_cmd runs instead
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 600
+    enabled: false
+    prefix_cache: "on"
+    notes: "Mia-AiLab/Qwen4-35B-A3B-EXL3-16GB (pinned sha 550992c5), downloading to /mnt/ai_models/airig-engines/models. Enabled only once the download is complete: the harness does NOT skip missing model paths. Runs on GPU 0 only (exclusive)."
+
+  - id: exllamav3-qwen4-35b-a3b-exl3-tp2
+    engine: ExLlamaV3
+    engine_version: "1.7.4"
+    model_label: qwen4-35b-a3b
+    format: exl3
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    bench_cmd: >-
+      /mnt/ai_models/airig-engines/exllamav3/bin/python tools/seed/run_exl3.py
+      --models Qwen/Qwen4-35B-A3B --configs split --depths 0,4096,16384
+      --out /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen4-35b-a3b-split.jsonl
+      && cat /mnt/ai_models/airig-engines/logs/sweep/exl3-qwen4-35b-a3b-split.jsonl
+    parser: jsonl
+    ready_url: http://127.0.0.1:{port}/health  # unused: bench_cmd runs instead
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 600
+    enabled: false
+    prefix_cache: "on"
+    notes: "Same Mia-AiLab EXL3 checkpoint, run_exl3.py config split (both cards; labelled tp2). Enabled only once the download is complete (the harness does NOT skip missing model paths)."
+
+  - id: llamacpp-qwen4-35b-q4km-expert-offload-single
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen4-35b-a3b
+    format: q4_k_m
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m /home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      -ngl 99 --n-cpu-moe 24 -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "unsloth UD-Q4_K_M (2 shards; llama.cpp reads the rest from the first). One card (GPU 0). --n-cpu-moe 24 is a sizing guess for 16 GB: adjust after the first load (look at VRAM peak)."
+
+  - id: llamacpp-qwen4-35b-nvfp4-expert-offload-single
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen4-35b-a3b
+    format: nvfp4
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m "$(ls /home/user/ai-models/airig-sweep/noctem-alveare__Qwen4-35B-A3B-NVFP4-GGUF/*.gguf | head -1)"
+      -ngl 99 --n-cpu-moe 24 -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "noctem NVFP4 GGUF (download in flight: the glob resolves at run time). NVFP4 native sm_120 path not verified in b13335. --n-cpu-moe 24 is a sizing guess."
+
+  - id: llamacpp-qwen4-35b-mxfp4-expert-offload-single
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen4-35b-a3b
+    format: mxfp4
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m "$(ls /home/user/ai-models/airig-sweep/FreedomAISVR__Qwen4-35B-A3B-MTP-MXFP4-MOE-GGUF/*.gguf | head -1)"
+      -ngl 99 --n-cpu-moe 24 -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "FreedomAISVR MXFP4 MoE GGUF (download in flight: glob resolves at run time). MTP tensors may be ignored by b13335. --n-cpu-moe 24 is a sizing guess."
+
+  - id: llamacpp-qwen4-35b-q4km-layer-split
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen4-35b-a3b
+    format: q4_k_m
+    config: layer-split
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m /home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      -ngl 99 -sm layer -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "no offload, both cards (-sm layer)"
+
+  - id: llamacpp-qwen4-35b-nvfp4-layer-split
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen4-35b-a3b
+    format: nvfp4
+    config: layer-split
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m "$(ls /home/user/ai-models/airig-sweep/noctem-alveare__Qwen4-35B-A3B-NVFP4-GGUF/*.gguf | head -1)"
+      -ngl 99 -sm layer -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "no offload, both cards; noctem NVFP4 GGUF (glob resolves at run time)"
+
+  - id: llamacpp-qwen4-35b-mxfp4-layer-split
+    engine: llama.cpp
+    engine_version: b13335
+    model_label: qwen4-35b-a3b
+    format: mxfp4
+    config: layer-split
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+    launch: >-
+      /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server
+      -m "$(ls /home/user/ai-models/airig-sweep/FreedomAISVR__Qwen4-35B-A3B-MTP-MXFP4-MOE-GGUF/*.gguf | head -1)"
+      -ngl 99 -sm layer -fa on -c 17408 -np 1 --no-cache-prompt
+      --host 127.0.0.1 --port {port} --no-webui
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "off"
+    notes: "no offload, both cards; FreedomAISVR MXFP4 GGUF (glob resolves at run time)"
+
+  - id: capy-qwen4-35b-nvfp4-tp2
+    engine: capy-flash
+    engine_version: "v0.17.5 (80ec3603)"
+    model_label: qwen4-35b-a3b
+    format: capy-nvfp4-a16
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    launch: >-
+      /mnt/ai_models/llm-bench/engines/capy-flash/build/apps/ninfer-serve
+      /mnt/ai_models/llm-bench/models/capy-flash/Qwen4-35B-A3B-NVFP4-capy-flash/qwen4_35b_a3b_nvfp4_a16_vision.ninfer
+      --profile 35b-a3b --host 127.0.0.1 --port {port} --model-id qwen4-35b-a3b
+    ready_url: http://127.0.0.1:{port}/health
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "profile 35b-a3b = --tp 2 --devices 0,1. Model is 42.8 GB across two cards; no chat template passed (add --chat-template if needed)."
+
+  - id: basalt-qwen4-35b-nvfp4-expert-offload-single
+    engine: Basalt
+    engine_version: "0.7.3"
+    model_label: qwen4-35b-a3b
+    format: basalt-nvfp4
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    launch: >-
+      /mnt/ai_models/airig-engines/basalt-0.7.3/basalt-v0.7.3-linux-x64/bin/basalt serve
+      /home/user/ai-models/qwen4/jesdga-2026-12-08/Qwen4-35B-A3B-NVFP4.basalt
+      --python /mnt/ai_models/llm-bench/engines/basalt/venv/bin/python
+      --max-context 17408 --host 127.0.0.1 --port {port} --gpu 0 --alias qwen4-35b-a3b
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "Basalt native expert offload, one card (GPU 0). Pack not load-verified yet (SWEEP-basalt.md). Drafter on/off: engine default."
+
+  - id: basalt-qwen4-35b-nvfp4-split
+    engine: Basalt
+    engine_version: "0.7.3"
+    model_label: qwen4-35b-a3b
+    format: basalt-nvfp4
+    config: layer-split
+    cuda_visible: "0,1"
+    exclusive: true
+    launch: >-
+      /mnt/ai_models/airig-engines/basalt-0.7.3/basalt-v0.7.3-linux-x64/bin/basalt serve
+      /home/user/ai-models/qwen4/jesdga-2026-12-08/Qwen4-35B-A3B-NVFP4.basalt
+      --python /mnt/ai_models/llm-bench/engines/basalt/venv/bin/python
+      --max-context 17408 --host 127.0.0.1 --port {port} --gpu 0,1 --gpu-mode split --alias qwen4-35b-a3b
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "Basalt --gpu-mode split (layers divided) over both cards"
+
+  - id: fastllm-qwen4-35b-q4km-expert-offload-single
+    engine: FastLLM
+    engine_version: "1.9.2"
+    model_label: qwen4-35b-a3b
+    format: q4_k_m
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    launch: >-
+      env PYTHONPATH=/mnt/ai_models/airig-engines/ftllm-pkg /mnt/ai_models/airig-engines/ftllm-venv/bin/python -c
+      "import sys; sys.argv=['ftllm','server','/home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf','--auto','--host','127.0.0.1','--port','{port}','--model_name','qwen4-35b-a3b']; from ftllm.cli import main; main()"
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: false
+    prefix_cache: "on"
+    notes: "Disabled: 1.9.2 does not read these GGUF files (qwen3: arch not found; qwen4: GDN weight missing). FastLLM hybrid offload (--auto), one card. Qwen4 GGUF in FastLLM unverified (docs say supported)."
+
+  - id: ollama-qwen4-35b-q4km-single
+    engine: Ollama
+    engine_version: v0.40.22
+    model_label: qwen4-35b-a3b
+    format: q4_k_m
+    config: single
+    launch: >-
+      /home/user/Documents/projects/proga/ai-rig-bench/tools/sweep/wrappers/ollama_serve.sh
+      {port} /home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf qwen4-35b-a3b
+    ready_url: http://127.0.0.1:{port}/v1/models/qwen4-35b-a3b
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: false
+    prefix_cache: "on"
+    notes: "TODO: Ollama v0.40.22 Qwen4 support unverified (SWEEP-ollama.md). Enable only if the import loads."
+
+  # ---- ik_llama.cpp (fdbc11b4). Single-card cells first, then multi-GPU and offload (exclusive) ----
+
+  - id: ik-llama-qwen3-14b-q4km-single
+    engine: ik_llama.cpp
+    engine_version: fdbc11b4
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: single
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+    launch: >-
+      /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server
+      -m /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      -ngl 99 -sm none -fa on -c 17152 -np 1
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "dense single card, one copy per GPU. -c 17152 (not 8192): the 16384-depth test needs it. -sm none. ik build has no --no-cache-prompt, so prefix cache stays on (harness varies the prompt)."
+
+  - id: ik-llama-qwen3-14b-q4km-layer-split
+    engine: ik_llama.cpp
+    engine_version: fdbc11b4
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: layer-split
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+    launch: >-
+      /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server
+      -m /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      -ngl 99 -sm layer -fa on -c 17152 -np 1
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "ik_llama.cpp -sm layer (its default) across both GPUs."
+
+  - id: ik-llama-qwen3-14b-q4km-graph-split
+    engine: ik_llama.cpp
+    engine_version: fdbc11b4
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: tp2
+    cuda_visible: "0,1"
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+    launch: >-
+      /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server
+      -m /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      -ngl 99 -sm graph -fa on -c 17152 -np 1
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "ik_llama.cpp -sm graph (tensor-parallel mode, closest schema name tp2). Both GPUs."
+
+  - id: ik-llama-qwen4-35b-q4km-expert-offload-single
+    engine: ik_llama.cpp
+    engine_version: fdbc11b4
+    model_label: qwen4-35b-a3b
+    format: q4_k_m
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+    launch: >-
+      /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server
+      -m /home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      -ngl 99 -ot exps=CPU -fa on -c 17152 -np 1
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "unsloth UD-Q4_K_M, first of two shards (the rest is loaded automatically). One card (GPU 0). All expert tensors on CPU (-ot exps=CPU) so the dense part fits 16 GB; check VRAM peak after the first load."
+
+  - id: ik-llama-qwen4-35b-mxfp4-expert-offload-single
+    engine: ik_llama.cpp
+    engine_version: fdbc11b4
+    model_label: qwen4-35b-a3b
+    format: mxfp4
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+    launch: >-
+      /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server
+      -m "$(ls /home/user/ai-models/airig-sweep/FreedomAISVR__Qwen4-35B-A3B-MTP-MXFP4-MOE-GGUF/*.gguf | head -1)"
+      -ngl 99 -ot exps=CPU -fa on -c 17152 -np 1
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    enabled: true
+    prefix_cache: "on"
+    notes: "FreedomAISVR MXFP4 MoE GGUF (download in flight: glob resolves at run time). Expert tensors on CPU (-ot exps=CPU). One card (GPU 0)."
+
+  - id: ik-llama-qwen4-35b-nvfp4-expert-offload-single
+    engine: ik_llama.cpp
+    engine_version: fdbc11b4
+    model_label: qwen4-35b-a3b
+    format: nvfp4
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    enabled: false
+    env:
+      LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+    launch: >-
+      /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server
+      -m "$(ls /home/user/ai-models/airig-sweep/noctem-alveare__Qwen4-35B-A3B-NVFP4-GGUF/*.gguf | head -1)"
+      -ngl 99 -ot exps=CPU -fa on -c 17152 -np 1
+      --host 127.0.0.1 --port {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    prefix_cache: "on"
+    notes: "Disabled: NVFP4 GGUF kernel unavailable on sm_120 in this ik_llama.cpp build (llama-bench: NVFP4 W4A4 MMQ unavailable). Skipped by design."
+
+  # ---- mistral.rs 0.9.5. Single-card cells, then Qwen4 ----
+
+  - id: mistralrs-qwen3-14b-q4km-single
+    engine: mistral.rs
+    engine_version: v0.9.5
+    model_label: qwen3-14b
+    format: q4_k_m
+    config: single
+    env:
+      HF_HUB_OFFLINE: "1"
+    launch: >-
+      /mnt/ai_models/airig-engines/mistralrs-0.9.5/bin/mistralrs serve --format gguf
+      -f /mnt/ai_models/airig-seed/models/Qwen3-14B-Q4_K_M.gguf
+      --max-seqs 1 --paged-attn off
+      --host 127.0.0.1 -p {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: true
+    depths: [0, 4096]
+    prefix_cache: "on"
+    notes: "PagedAttention off: with it on, every request is refused for lack of workspace memory. 16k depth runs out of VRAM, so it is left out. mistral.rs serve, GGUF, dense single card. Offline env set. Startup allowance is the 900 s cap (ISQ/loading can be slow)."
+
+  - id: mistralrs-qwen3-14b-nvfp4-single
+    engine: mistral.rs
+    engine_version: v0.9.5
+    model_label: qwen3-14b
+    format: nvfp4
+    config: single
+    env:
+      HF_HUB_OFFLINE: "1"
+    launch: >-
+      /mnt/ai_models/airig-engines/mistralrs-0.9.5/bin/mistralrs serve
+      -m /home/user/ai-models/airig-sweep/nvidia__Qwen3-14B-NVFP4
+      --host 127.0.0.1 -p {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen3-14b
+    startup_timeout_s: 900
+    enabled: false
+    prefix_cache: "on"
+    notes: "Disabled: needs a rebuild with the cutile feature (this binary has cuda only). HF safetensors NVFP4 (quant_algo NVFP4, group 16), the intended mistral.rs NVFP4 path. Dense single card. Offline env set."
+
+  - id: mistralrs-qwen4-35b-q4km-expert-offload-single
+    engine: mistral.rs
+    engine_version: v0.9.5
+    model_label: qwen4-35b-a3b
+    format: q4_k_m
+    config: expert-offload
+    cuda_visible: "0"
+    offload: true
+    exclusive: true
+    enabled: false
+    env:
+      HF_HUB_OFFLINE: "1"
+    launch: >-
+      /mnt/ai_models/airig-engines/mistralrs-0.9.5/bin/mistralrs serve --format gguf
+      -f "/home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf;/home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      --host 127.0.0.1 -p {port}
+    ready_url: http://127.0.0.1:{port}/v1/models
+    api_model_name: qwen4-35b-a3b
+    startup_timeout_s: 900
+    prefix_cache: "on"
+    notes: "Disabled: mistral.rs -n/--device-layers maps whole layers to ORD:NUM, not expert tensors, and no CPU expert offload is verified in SWEEP-mistralrs.md. Enable after a load test with an explicit layer split or a confirmed offload flag."

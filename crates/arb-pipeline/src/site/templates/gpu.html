@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}{% import "macros.html" as m %}
+<h1>{{ gpu.name }}</h1>
+<p class="meta">{{ gpu.vendor_label }} · {{ gpu.vram_gb }} GB VRAM</p>
+<h2>Runnable list</h2>
+<p class="meta">Reference host: this single card alone, 32 GB system RAM, DDR5-5600, not driving a display, Linux, all engines installable.</p>
+{% if gpu.list %}
+<div class="table-wrap">
+<table class="sortable">
+<thead><tr><th>Model</th><th class="num">Tokens/s</th><th>Quant</th><th>Mode</th><th>Engine</th><th>Tier</th><th class="num">Context</th><th class="num">File (GB)</th></tr></thead>
+<tbody>
+{% for r in gpu.list %}
+<tr><td>{{ r.model }}</td><td class="num" title="{{ r.title }}">{{ m.bar(r.bar) }}{{ r.tok_s }}{% if r.interval %} <span class="meta">({{ r.interval }})</span>{% endif %}</td><td>{{ r.quant }}</td><td>{{ r.mode }}</td><td>{{ r.engine }}</td><td>{{ r.tier }}</td><td class="num">{{ r.context }}</td><td class="num">{{ r.size_gb }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No runnable entries for this card yet.</p>
+{% endif %}
+{%- if gpu.engines %}
+<h2>Other engines, 4-bit (estimate)</h2>
+<p class="meta">Scaled from our runs on one or two RTX 5060 Ti. The engine must support the model, and a build in that format must exist.</p>
+{%- for t in gpu.engines %}
+<h3>{{ t.title }}: {{ t.model }}</h3>
+<div class="table-wrap">
+<table class="sortable">
+<thead><tr><th>Engine</th><th class="num">Tokens/s</th><th>Version tested</th><th>Format</th><th>With drafting</th></tr></thead>
+<tbody>
+{% for r in t.rows %}
+<tr><td>{{ r.engine }}</td><td class="num">{{ m.bar(r.bar) }}{{ r.tok_s }}{% if r.interval %} <span class="meta">({{ r.interval }})</span>{% endif %}</td><td>{{ r.version }}</td><td>{{ r.format }}</td><td>{{ r.drafting }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{%- endfor %}
+{%- endif %}
+<h2>Measured results</h2>
+{% for s in gpu.sections %}
+<h3>{{ s.title }}</h3>
+<div class="table-wrap">
+<table class="sortable">
+<thead><tr><th>Model</th><th class="num">Median tok/s</th><th>Quant</th><th>Test</th><th class="num">Tokens</th><th>API</th><th class="num">Results</th><th>Excluded</th><th class="num">Range tok/s</th></tr></thead>
+<tbody>
+{% for r in s.rows %}
+<tr><td><a href="/model/{{ r.model_slug }}/">{{ r.model }}</a></td><td class="num" data-v="{{ r.median }}">{{ m.bar(r.bar) }}{{ r.median }}</td><td>{{ r.quant }}</td><td>{{ r.test }}</td><td class="num">{{ r.tokens }}</td><td>{{ r.api }}</td><td class="num" data-v="{{ r.n }}">{{ r.n }}</td><td>{{ r.excluded }} excluded</td><td class="num">{{ r.range }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No measured results for this card yet.</p>
+{% endfor %}
+{% endblock %}

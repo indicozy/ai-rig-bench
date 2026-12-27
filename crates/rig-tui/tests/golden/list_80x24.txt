@@ -1,0 +1,24 @@
+╭ airig ───────────────────────────────────────────────────── PLACEHOLDER DATA ╮
+│GPUs 2x RTX 5060 Ti 16G · 150/180 W                                           │
+│CPU Intel Core i7-12700K · 64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭ Models ──────────────────────────────────────────────────────────────────────╮
+│19 models · sort rank · filter all                                            │
+│    Model▼                           Quant  tok/s            Ctx   Mode       │
+│> ● Qwen3 8B                         Q4_K_M     62 (55-68)   16k   1 GPU      │
+│  ● Qwen3 14B                        Q5_K_M     33 (29-37)   16k   1 GPU      │
+│  ◐ Qwen3 30B-A3B                    Q4_K_M    ~58           16k   2 GPUs     │
+│  ◐ Qwen3 30B-A3B                    Q3_K_M    ~64           16k   2 GPUs     │
+│  ◐ Qwen3 30B-A3B                    Q5_K_M    ~49           16k   2 GPUs     │
+│  ◐ Qwen3 32B                        Q4_K_M    ~17           8k    2 GPUs     │
+│  ● Gemma 3 4B                       Q8_0       96 (90-101)  32k   1 GPU      │
+│  ● Gemma 3 12B                      Q4_K_M     46 (40-52)   16k   1 GPU      │
+│  ◐ Gemma 3 27B                      Q4_K_M    ~21           8k    2 GPUs     │
+│  ● Llama 3.1 8B                     Q4_K_M     64 (58-70)   16k   1 GPU      │
+│  ◐ Llama 3.3 70B                    Q4_K_M   ~4.1           4k    GPU+RAM    │
+│  ◐ Mistral Small 3.2 24B            Q4_K_M    ~27           8k    2 GPUs     │
+│  ● gpt-oss-20b                      MXFP4     118 (109-124) 32k   1 GPU      │
+│  ◐ gpt-oss-120b                     MXFP4     ~14           8k    GPU+RAM    │
+│  ● DeepSeek-R1 Distill Qwen 14B     Q4_K_M     39 (34-44)   16k   1 GPU      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ j/k move  enter open  / search  s sort  f filter  i install  ? help  q quit

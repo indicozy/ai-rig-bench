@@ -1,0 +1,36 @@
+╭ airig ───────────────────────────────────────────────────────────────────────────────────────────── PLACEHOLDER DATA ╮
+│GPU0 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR ████████░░ 150/180 W  PCIe 4.0 x8   display                        │
+│GPU1 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR  180 W  PCIe 4.0 x4                                                │
+│CPU Intel Core i7-12700K · 64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                                                         │
+│! 3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave                         r details│
+│Linux   driver 580   engines: Ollama, llama.cpp                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Models ───────────────────╭ Help ────────────────────────────────────────────────────────╮5.0 GB ────────────────────╮
+│19 models · sort rank · fil│Move      j/k ↑/↓   g/G top/end     Open     enter            │                           │
+│    Model▼                 │Search    /         Sort  s / S     Filter   f                │                           │
+│> ● Qwen3 8B               │Install   i         Agent prompt p  Rig      r                │2 B params                 │
+│  ● Qwen3 14B              │Pane      tab       Back  esc       Quit     q                │                           │
+│  ◐ Qwen3 30B-A3B          │Uninstall u (installed models)                                │                           │
+│  ◐ Qwen3 30B-A3B          │                                                              │                           │
+│  ◐ Qwen3 30B-A3B          │● measured on this card     ● estimate, card seen in data     │                           │
+│  ◐ Qwen3 32B              │◐ rough estimate            ○ no data                         │7 machine(s) with this     │
+│  ● Gemma 3 4B             │                                                              │-68                        │
+│  ● Gemma 3 12B            │"8 of 10 similar runs": we hid runs from the model, asked     │───────────┤ 68            │
+│  ◐ Gemma 3 27B            │it to predict them, and 8 of 10 landed inside this range.     │an estimated adjustment for│
+│  ● Llama 3.1 8B           │"estimated adjustment": a correction for your rig's limits    │                           │
+│  ◐ Llama 3.3 70B          │that rests on few measurements.                               │ead                        │
+│  ◐ Mistral Small 3.2 24B  │                                                              │                           │
+│  ● gpt-oss-20b            │                                                              │                           │
+│  ◐ gpt-oss-120b           │no data pack   esc to close                                   │ W of 180 W: range widened │
+│  ● DeepSeek-R1 Distill Qwe│                                                              │                           │
+│  ● Qwen2.5 Coder 14B      │                                                              │· one card model, capped   │
+│  ● Phi-4 14B              │                                                              │s lost 8-18% decode, 33-39%│
+│  ● Llama 3.2 3B           │                                                              │                           │
+│  ● Llama 3.2 1B           ╰──────────────────────────────────────────────────────────────╯-power-150w-vs-180w.md)    │
+│                                                                    ││                                                │
+│                                                                    ││Fit at the recommended context                  │
+│                                                                    ││█ weights  ▓ KV  ▒ overhead  ░ free             │
+│                                                                    ││GPU0  [████████████▓▓▓▓▒▒░░░░░░░░░░░░░░░░░░░░░░]│
+│                                                                    ││7.1 / 16.0 GB used, 8.9 free (weights 4.9, KV   │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+ j/k move  enter open  tab pane  / search  s sort  f filter  i install  p prompt  r rig  ? help  q quit

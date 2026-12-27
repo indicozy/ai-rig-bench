@@ -1,0 +1,1406 @@
+{
+  "schema": "airig-list/1",
+  "rig": {
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_mb": 16384,
+        "pcie_gen": 4,
+        "pcie_width": 8,
+        "power_limit_w": 150,
+        "drives_display": true,
+        "power_default_limit_w": 180
+      },
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_mb": 16384,
+        "pcie_gen": 4,
+        "pcie_width": 4,
+        "power_limit_w": 180,
+        "drives_display": false
+      }
+    ],
+    "cpu": {
+      "name": "Intel Core i7-12700K",
+      "cores": 12,
+      "threads": 20
+    },
+    "ram_gb": 64.0,
+    "os": "Linux",
+    "driver": "580",
+    "cuda_runtimes": [
+      13
+    ],
+    "vulkan_loader": true,
+    "installed_engines": [
+      {
+        "name": "Ollama",
+        "version": "placeholder"
+      },
+      {
+        "name": "llama.cpp",
+        "version": "placeholder"
+      }
+    ],
+    "ram_speed_mts": 2933,
+    "ram_channels": 2,
+    "ram_modules": [
+      {
+        "size_gb": 16.0,
+        "kind": "DDR4",
+        "speed_mts": 2933,
+        "configured_mts": 2933,
+        "locator": "Controller0-DIMMA1"
+      },
+      {
+        "size_gb": 32.0,
+        "kind": "DDR4",
+        "speed_mts": 2933,
+        "configured_mts": 2933,
+        "locator": "Controller0-DIMMB1"
+      },
+      {
+        "size_gb": 16.0,
+        "kind": "DDR4",
+        "speed_mts": 2933,
+        "configured_mts": 2933,
+        "locator": "Controller1-DIMMA1"
+      }
+    ],
+    "cpu_state": {
+      "governor": "powersave",
+      "turbo": false,
+      "max_mhz": 5000,
+      "power_limit_w": null
+    },
+    "notes": [
+      "3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave"
+    ]
+  },
+  "entries": [
+    {
+      "model": "Qwen3 8B",
+      "params": 8.2,
+      "quant": "Q4_K_M",
+      "file_size_gb": 5.0,
+      "context": {
+        "max": 40960,
+        "recommended": 16384
+      },
+      "mode": "one_gpu",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 62,
+          "tier": "measured",
+          "interval": {
+            "low": 55,
+            "high": 68
+          },
+          "n_machines": 7,
+          "newest": "2026-10-15",
+          "range_kind": "spread",
+          "n_runs": 11
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 5030,
+        "kv_mb": 1640,
+        "overhead_mb": 620
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen3-8B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Fits one 16 GB card with room for a 16k context, and is the fastest Qwen3 that still answers well.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 5030,
+          "kv_mb": 1640,
+          "overhead_mb": 620
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen3-8B-GGUF",
+        "file": "Qwen3-8B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen3-8B-Q4_K_M.gguf",
+            "bytes": 5000000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "adjustments": [
+        {
+          "cause": "GPU power limit 150 W of 180 W",
+          "effect": "range widened down 15%",
+          "evidence": "one card model, capped and clock-limited runs lost 8-18% decode, 33-39% prompt reading (docs/seed/2026-12-16-power-150w-vs-180w.md)",
+          "applied": true
+        }
+      ]
+    },
+    {
+      "model": "Qwen3 14B",
+      "params": 14.8,
+      "quant": "Q5_K_M",
+      "file_size_gb": 10.5,
+      "context": {
+        "max": 24576,
+        "recommended": 16384
+      },
+      "mode": "one_gpu",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 33,
+          "tier": "near",
+          "interval": {
+            "low": 29,
+            "high": 37
+          },
+          "n_machines": 5,
+          "newest": "2026-10-15",
+          "range_kind": "typical",
+          "n_runs": 6
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 10500,
+        "kv_mb": 2100,
+        "overhead_mb": 700
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen3-14B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Q5 keeps more precision than Q4 and still fits one 16 GB card at a 16k context.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 10500,
+          "kv_mb": 2100,
+          "overhead_mb": 700
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen3-14B-GGUF",
+        "file": "Qwen3-14B-Q5_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen3-14B-Q5_K_M.gguf",
+            "bytes": 10500000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "adjustments": [
+        {
+          "cause": "PCIe x4 link on GPU1",
+          "effect": "slower model load, same speed once loaded",
+          "evidence": "a x4 link loads weights more slowly; decode is unchanged once the model is in VRAM",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen3 30B-A3B",
+      "alternatives": [
+        {
+          "quant": "Q3_K_M",
+          "file_gb": 14.3,
+          "mode": "one_gpu",
+          "ctx_recommended": 16384,
+          "prose": "fits one GPU at 16k context"
+        },
+        {
+          "quant": "Q5_K_M",
+          "file_gb": 21.7,
+          "mode": "layer_split",
+          "ctx_recommended": 8192,
+          "prose": "split across GPUs at 8k context"
+        }
+      ],
+      "params": 30.5,
+      "quant": "Q4_K_M",
+      "file_size_gb": 18.6,
+      "context": {
+        "max": 40960,
+        "recommended": 16384
+      },
+      "mode": "layer_split",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 58,
+          "tier": "rough",
+          "interval": null,
+          "n_machines": 4,
+          "newest": "2026-10-15",
+          "range_kind": "guess",
+          "n_runs": null
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 18600,
+        "kv_mb": 3300,
+        "overhead_mb": 1100
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Too big for one 16 GB card, so the layers are split across both cards, and the mixture-of-experts keeps it fast.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 9300,
+          "kv_mb": 1650,
+          "overhead_mb": 660
+        },
+        {
+          "weights_mb": 9300,
+          "kv_mb": 1650,
+          "overhead_mb": 440
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+        "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+            "bytes": 18600000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Qwen3 30B-A3B",
+      "params": 30.5,
+      "quant": "Q3_K_M",
+      "file_size_gb": 14.3,
+      "context": {
+        "max": 40960,
+        "recommended": 16384
+      },
+      "mode": "layer_split",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 64,
+          "tier": "rough",
+          "interval": null,
+          "n_machines": 2,
+          "newest": "2026-10-12",
+          "range_kind": "guess",
+          "n_runs": null
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 14300,
+        "kv_mb": 3300,
+        "overhead_mb": 1100
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "The smallest quant of the 30B model, split across both cards with the most headroom for context.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 7150,
+          "kv_mb": 1650,
+          "overhead_mb": 660
+        },
+        {
+          "weights_mb": 7150,
+          "kv_mb": 1650,
+          "overhead_mb": 440
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+        "file": "Qwen3-30B-A3B-Q3_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen3-30B-A3B-Q3_K_M.gguf",
+            "bytes": 14300000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Qwen3 30B-A3B",
+      "params": 30.5,
+      "quant": "Q5_K_M",
+      "file_size_gb": 21.7,
+      "context": {
+        "max": 40960,
+        "recommended": 16384
+      },
+      "mode": "layer_split",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 49,
+          "tier": "rough",
+          "interval": null,
+          "n_machines": 2,
+          "newest": "2026-09-03",
+          "range_kind": "guess",
+          "n_runs": null
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 21700,
+        "kv_mb": 3300,
+        "overhead_mb": 1100
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Higher precision than Q4 at the cost of split layers and the least free VRAM of the three quants.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 10850,
+          "kv_mb": 1650,
+          "overhead_mb": 660
+        },
+        {
+          "weights_mb": 10850,
+          "kv_mb": 1650,
+          "overhead_mb": 440
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+        "file": "Qwen3-30B-A3B-Q5_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen3-30B-A3B-Q5_K_M.gguf",
+            "bytes": 21700000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Qwen3 32B",
+      "params": 32.8,
+      "quant": "Q4_K_M",
+      "file_size_gb": 19.8,
+      "context": {
+        "max": 32768,
+        "recommended": 8192
+      },
+      "mode": "layer_split",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 17,
+          "tier": "rough",
+          "interval": null,
+          "n_machines": 3,
+          "newest": "2026-10-15",
+          "range_kind": "guess",
+          "n_runs": null
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 19800,
+        "kv_mb": 2800,
+        "overhead_mb": 1200
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Dense 32B weights need both cards, so the layers are split and speed is limited by the link between them.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 9900,
+          "kv_mb": 1400,
+          "overhead_mb": 720
+        },
+        {
+          "weights_mb": 9900,
+          "kv_mb": 1400,
+          "overhead_mb": 480
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen3-32B-GGUF",
+        "file": "Qwen3-32B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen3-32B-Q4_K_M.gguf",
+            "bytes": 19800000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Gemma 3 4B",
+      "params": 4.3,
+      "quant": "Q8_0",
+      "file_size_gb": 4.2,
+      "context": {
+        "max": 131072,
+        "recommended": 32768
+      },
+      "mode": "one_gpu",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 96,
+          "tier": "measured",
+          "interval": {
+            "low": 90,
+            "high": 101
+          },
+          "n_machines": 12,
+          "newest": "2026-10-15",
+          "range_kind": "spread",
+          "n_runs": 9
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 4200,
+        "kv_mb": 1400,
+        "overhead_mb": 500
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/gemma34b"
+      ],
+      "placeholder": true,
+      "why": "Small enough to run at near-lossless Q8 on one card with the full 32k recommended context.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 4200,
+          "kv_mb": 1400,
+          "overhead_mb": 500
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "gemma3:4b-it-q8_0"
+      }
+    },
+    {
+      "model": "Gemma 3 12B",
+      "params": 12.2,
+      "quant": "Q4_K_M",
+      "file_size_gb": 8.1,
+      "context": {
+        "max": 131072,
+        "recommended": 16384
+      },
+      "mode": "one_gpu",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 46,
+          "tier": "near",
+          "interval": {
+            "low": 40,
+            "high": 52
+          },
+          "n_machines": 6,
+          "newest": "2026-10-15",
+          "range_kind": "checked",
+          "n_runs": 1843
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 8100,
+        "kv_mb": 2300,
+        "overhead_mb": 800
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/gemma312b"
+      ],
+      "placeholder": true,
+      "why": "Fits one card at Q4 with a 16k context and good prose quality.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 8100,
+          "kv_mb": 2300,
+          "overhead_mb": 800
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "gemma3:12b-it-q4_K_M"
+      }
+    },
+    {
+      "model": "Gemma 3 27B",
+      "params": 27.2,
+      "quant": "Q4_K_M",
+      "file_size_gb": 16.5,
+      "context": {
+        "max": 131072,
+        "recommended": 8192
+      },
+      "mode": "layer_split",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 21,
+          "tier": "rough",
+          "interval": null,
+          "n_machines": null,
+          "newest": "2026-10-15",
+          "range_kind": "guess",
+          "n_runs": null
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 16500,
+        "kv_mb": 3900,
+        "overhead_mb": 1300
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/gemma327b"
+      ],
+      "placeholder": true,
+      "why": "Needs both cards at Q4, and the context is limited to 8k to keep the split fitting.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 8250,
+          "kv_mb": 1950,
+          "overhead_mb": 780
+        },
+        {
+          "weights_mb": 8250,
+          "kv_mb": 1950,
+          "overhead_mb": 520
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "gemma3:27b-it-q4_K_M"
+      }
+    },
+    {
+      "model": "Llama 3.1 8B",
+      "params": 8.0,
+      "quant": "Q4_K_M",
+      "file_size_gb": 4.9,
+      "context": {
+        "max": 131072,
+        "recommended": 16384
+      },
+      "mode": "one_gpu",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 64,
+          "tier": "measured",
+          "interval": {
+            "low": 58,
+            "high": 70
+          },
+          "n_machines": 15,
+          "newest": "2026-10-15",
+          "range_kind": "spread",
+          "n_runs": 7
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 4900,
+        "kv_mb": 2000,
+        "overhead_mb": 600
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/llama3.18b"
+      ],
+      "placeholder": true,
+      "why": "Fits one card easily, with a 16k context and a fast prose speed.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 4900,
+          "kv_mb": 2000,
+          "overhead_mb": 600
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "llama3.1:8b-instruct-q4_K_M"
+      }
+    },
+    {
+      "model": "Llama 3.3 70B",
+      "params": 70.6,
+      "quant": "Q4_K_M",
+      "file_size_gb": 42.5,
+      "context": {
+        "max": 131072,
+        "recommended": 4096
+      },
+      "mode": "partial_offload",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 4.1,
+          "tier": "rough",
+          "interval": {
+            "low": 3.0,
+            "high": 5.5
+          },
+          "n_machines": null,
+          "newest": "2026-10-15"
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 13800,
+        "kv_mb": 1000,
+        "overhead_mb": 900
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Weights do not fit in VRAM, so part of the model runs from system RAM, which makes it slow.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 13800,
+          "kv_mb": 1000,
+          "overhead_mb": 900
+        }
+      ],
+      "artifact": {
+        "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+        "file": "Llama-3.3-70B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Llama-3.3-70B-Q4_K_M.gguf",
+            "bytes": 42500000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Mistral Small 3.2 24B",
+      "params": 23.6,
+      "quant": "Q4_K_M",
+      "file_size_gb": 14.3,
+      "context": {
+        "max": 131072,
+        "recommended": 8192
+      },
+      "mode": "layer_split",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 27,
+          "tier": "rough",
+          "interval": null,
+          "n_machines": 4,
+          "newest": "2026-10-15",
+          "range_kind": "guess",
+          "n_runs": null
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 14300,
+        "kv_mb": 2600,
+        "overhead_mb": 1000
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/bartowski/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Split across both cards at Q4; the 8k context keeps the KV cache inside the free VRAM.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 7150,
+          "kv_mb": 1300,
+          "overhead_mb": 600
+        },
+        {
+          "weights_mb": 7150,
+          "kv_mb": 1300,
+          "overhead_mb": 400
+        }
+      ],
+      "artifact": {
+        "repo": "bartowski/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+        "file": "Mistral-Small-3.2-24B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Mistral-Small-3.2-24B-Q4_K_M.gguf",
+            "bytes": 14300000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-oss-20b",
+      "params": 21.0,
+      "quant": "MXFP4",
+      "file_size_gb": 12.1,
+      "context": {
+        "max": 131072,
+        "recommended": 32768
+      },
+      "mode": "one_gpu",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 118,
+          "tier": "measured",
+          "interval": {
+            "low": 109,
+            "high": 124
+          },
+          "n_machines": 3,
+          "newest": "2026-10-15",
+          "range_kind": "spread",
+          "n_runs": 8
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 12100,
+        "kv_mb": 1900,
+        "overhead_mb": 700
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/gpt-oss-20b"
+      ],
+      "placeholder": true,
+      "why": "Native MXFP4 weights fit one card with a 32k context and a fast prose speed.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 12100,
+          "kv_mb": 1900,
+          "overhead_mb": 700
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "gpt-oss:20b"
+      }
+    },
+    {
+      "model": "gpt-oss-120b",
+      "params": 116.8,
+      "quant": "MXFP4",
+      "file_size_gb": 63.4,
+      "context": {
+        "max": 131072,
+        "recommended": 8192
+      },
+      "mode": "partial_offload",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 14,
+          "tier": "rough",
+          "interval": {
+            "low": 10,
+            "high": 19
+          },
+          "n_machines": null,
+          "newest": "2026-10-15"
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 14000,
+        "kv_mb": 1200,
+        "overhead_mb": 900
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Most weights run from system RAM; only the attention and KV cache sit on the GPU.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 14000,
+          "kv_mb": 1200,
+          "overhead_mb": 900
+        }
+      ],
+      "artifact": {
+        "repo": "ggml-org/gpt-oss-120b-GGUF",
+        "file": "gpt-oss-120b-MXFP4.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "gpt-oss-120b-MXFP4.gguf",
+            "bytes": 63400000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "DeepSeek-R1 Distill Qwen 14B",
+      "params": 14.8,
+      "quant": "Q4_K_M",
+      "file_size_gb": 9.0,
+      "context": {
+        "max": 32768,
+        "recommended": 16384
+      },
+      "mode": "one_gpu",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 39,
+          "tier": "near",
+          "interval": {
+            "low": 34,
+            "high": 44
+          },
+          "n_machines": 5,
+          "newest": "2026-10-15",
+          "range_kind": "checked",
+          "n_runs": 1843
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 9000,
+        "kv_mb": 2000,
+        "overhead_mb": 700
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Fits one card at Q4 with a 16k context, but reasoning output makes the answers long.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 9000,
+          "kv_mb": 2000,
+          "overhead_mb": 700
+        }
+      ],
+      "artifact": {
+        "repo": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+        "file": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+            "bytes": 9000000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Qwen2.5 Coder 14B",
+      "params": 14.8,
+      "quant": "Q4_K_M",
+      "file_size_gb": 9.0,
+      "context": {
+        "max": 32768,
+        "recommended": 16384
+      },
+      "mode": "one_gpu",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 40,
+          "tier": "near",
+          "interval": {
+            "low": 35,
+            "high": 45
+          },
+          "n_machines": 5,
+          "newest": "2026-10-15",
+          "range_kind": "typical",
+          "n_runs": 4
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": 47,
+          "tier": "measured",
+          "interval": {
+            "low": 44,
+            "high": 50
+          },
+          "n_machines": 8,
+          "range_kind": "spread",
+          "n_runs": 5
+        }
+      },
+      "basis": "calibrated",
+      "vram": {
+        "weights_mb": 9000,
+        "kv_mb": 2000,
+        "overhead_mb": 700
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calibrated",
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Fits one card at Q4 and has its own code speed figure, measured on coding prompts.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 9000,
+          "kv_mb": 2000,
+          "overhead_mb": 700
+        }
+      ],
+      "artifact": {
+        "repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+        "file": "Qwen2.5-Coder-14B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Qwen2.5-Coder-14B-Q4_K_M.gguf",
+            "bytes": 9000000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Phi-4 14B",
+      "params": 14.7,
+      "quant": "Q4_K_M",
+      "file_size_gb": 9.1,
+      "context": {
+        "max": 16384,
+        "recommended": 8192
+      },
+      "mode": "one_gpu",
+      "engine": "llama.cpp",
+      "speed": {
+        "prose": {
+          "tok_s": 38,
+          "tier": "near",
+          "interval": {
+            "low": 34,
+            "high": 42
+          },
+          "n_machines": 3,
+          "newest": "2026-10-15",
+          "range_kind": "typical",
+          "n_runs": 5
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 9100,
+        "kv_mb": 1300,
+        "overhead_mb": 700
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://huggingface.co/bartowski/phi-4-GGUF"
+      ],
+      "placeholder": true,
+      "why": "Fits one 16 GB card with room for a 16k context; speed is near the measured rate of similar 14B models.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 9100,
+          "kv_mb": 1300,
+          "overhead_mb": 700
+        }
+      ],
+      "artifact": {
+        "repo": "bartowski/phi-4-GGUF",
+        "file": "Phi-4-14B-Q4_K_M.gguf",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "files": [
+          {
+            "file": "Phi-4-14B-Q4_K_M.gguf",
+            "bytes": 9100000000,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "model": "Llama 3.2 3B",
+      "params": 3.2,
+      "quant": "Q8_0",
+      "file_size_gb": 3.4,
+      "context": {
+        "max": 131072,
+        "recommended": 32768
+      },
+      "mode": "one_gpu",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 110,
+          "tier": "measured",
+          "interval": {
+            "low": 101,
+            "high": 118
+          },
+          "n_machines": 4,
+          "newest": "2026-10-15",
+          "range_kind": "spread",
+          "n_runs": 12
+        },
+        "json": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        },
+        "code": {
+          "tok_s": null,
+          "tier": "unknown",
+          "interval": null,
+          "n_machines": null
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 3400,
+        "kv_mb": 1200,
+        "overhead_mb": 500
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/llama3.23b"
+      ],
+      "placeholder": true,
+      "why": "Small model at Q8 that fits one card with a 32k context and a fast prose speed.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 3400,
+          "kv_mb": 1200,
+          "overhead_mb": 500
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "llama3.2:3b-instruct-q8_0"
+      }
+    },
+    {
+      "model": "Llama 3.2 1B",
+      "params": 1.2,
+      "quant": "Q8_0",
+      "file_size_gb": 1.3,
+      "context": {
+        "max": 131072,
+        "recommended": 8192
+      },
+      "mode": "one_gpu",
+      "engine": "Ollama",
+      "speed": {
+        "prose": {
+          "tok_s": 200,
+          "tier": "measured",
+          "interval": {
+            "low": 190,
+            "high": 210
+          },
+          "n_machines": 3,
+          "newest": "2026-11-02",
+          "range_kind": "spread",
+          "n_runs": 10
+        },
+        "json": {
+          "tok_s": 205,
+          "tier": "measured",
+          "interval": {
+            "low": 196,
+            "high": 214
+          },
+          "n_machines": 2,
+          "newest": "2026-10-28",
+          "range_kind": "spread",
+          "n_runs": 10
+        },
+        "code": {
+          "tok_s": 188,
+          "tier": "near",
+          "interval": {
+            "low": 176,
+            "high": 198
+          },
+          "n_machines": 2,
+          "newest": "2026-10-28",
+          "range_kind": "typical",
+          "n_runs": 7
+        }
+      },
+      "basis": "calculated",
+      "vram": {
+        "weights_mb": 1300,
+        "kv_mb": 300,
+        "overhead_mb": 200
+      },
+      "sources": [
+        "catalog: GGUF file size and architecture",
+        "fit: calculated",
+        "https://ollama.com/library/llama3.21b"
+      ],
+      "placeholder": true,
+      "why": "Tiny model at Q8 that fits one card and is the fastest entry on this rig.",
+      "vram_per_gpu": [
+        {
+          "weights_mb": 1300,
+          "kv_mb": 300,
+          "overhead_mb": 200
+        }
+      ],
+      "artifact": {
+        "ollama_tag": "llama3.2:1b-instruct-q8_0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+╭ airig ───────────────────────────────────────────────────────────────────────────────────────────── PLACEHOLDER DATA ╮
+│GPU0 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR ████████░░ 150/180 W  PCIe 4.0 x8   display                        │
+│GPU1 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR  180 W  PCIe 4.0 x4                                                │
+│CPU Intel Core i7-12700K · 64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                                                         │
+│! 3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave                         r details│
+│Linux   driver 580   engines: Ollama, llama.cpp                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Detail: Qwen3 30B-A3B Q4_K_M ────────────────────────────────────────────────────────────────────────────────────────╮
+│PLACEHOLDER DATA                                                                                                      │
+│Model     Qwen3 30B-A3B                                                                                               │
+│Quant     Q4_K_M   30.5 B params                                                                                      │
+│File      18.6 GB                                                                                                     │
+│                                                                                                                      │
+│Speed                                                                                                                 │
+│Rough guess ~58 tok/s                                                                                                 │
+│too few runs like this to give a checked range                                                                        │
+│faster than you can read                                                                                              │
+│                                                                                                                      │
+│Fit at the recommended context                                                                                        │
+│█ weights  ▓ KV  ▒ overhead  ░ free                                                                                   │
+│GPU0  [███████████████████████▓▓▓▓▒▒░░░░░░░░░░░] 11.3 / 16.0 GB used, 4.7 free (weights 9.1, KV 1.6, overhead 0.6)    │
+│GPU1  [███████████████████████▓▓▓▓▒░░░░░░░░░░░░] 11.1 / 16.0 GB used, 4.9 free (weights 9.1, KV 1.6, overhead 0.4)    │
+│Context   16k tokens recommended                                                                                      │
+│Max ctx   40k tokens                                                                                                  │
+│Engine    llama.cpp                                                                                                   │
+│Mode      2 GPUs                                                                                                      │
+│Basis     calibrated                                                                                                  │
+│                                                                                                                      │
+│Why this mode                                                                                                         │
+│Too big for one 16 GB card, so the layers are split across both cards, and the mixture-of-experts keeps it fast.      │
+│                                                                                                                      │
+│Other quants that fit                                                                                                 │
+│Q3_K_M     14.3 GB  1 GPU           fits one GPU at 16k context                                                       │
+│Q5_K_M     21.7 GB  GPU split       split across GPUs at 8k context                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ esc back to models   q quit

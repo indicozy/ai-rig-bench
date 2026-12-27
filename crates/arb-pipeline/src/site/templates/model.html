@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}{% import "macros.html" as m %}
+<h1>{{ model.label }}</h1>
+<p class="meta">{{ model.results }} measured results</p>
+<h2>Measured results by GPU</h2>
+{% if model.lines %}
+<div class="table-wrap">
+<table class="sortable">
+<thead><tr><th>GPU</th><th class="num">Median tok/s</th><th class="num">Cards</th><th>Quant</th><th>Test</th><th class="num">Tokens</th><th>API</th><th class="num">Results</th><th>Excluded</th><th class="num">Range tok/s</th></tr></thead>
+<tbody>
+{% for r in model.lines %}
+<tr><td><a href="/gpu/{{ r.gpu_slug }}/">{{ r.gpu }}</a></td><td class="num" data-v="{{ r.median }}">{{ m.bar(r.bar) }}{{ r.median }}</td><td class="num">{% if r.devices == 1 %}one card{% else %}{{ r.devices }} cards{% endif %}</td><td>{{ r.quant }}</td><td>{{ r.test }}</td><td class="num">{{ r.tokens }}</td><td>{{ r.api }}</td><td class="num" data-v="{{ r.n }}">{{ r.n }}</td><td>{{ r.excluded }} excluded</td><td class="num">{{ r.range }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No measured results for this model yet.</p>
+{% endif %}
+{% endblock %}

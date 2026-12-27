@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/rig-types",
+    "crates/rig-detect",
+    "crates/rig-predict",
+    "crates/rig-tui",
+    "crates/rig-pack",
+    "crates/rig-list",
+    "crates/rig-probe",
+    "crates/airig",
+    "crates/arb-import",
+    "crates/rig-install",
+    "crates/arb-db", "crates/arb-pipeline",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+rig-types = { path = "crates/rig-types" }
+rig-detect = { path = "crates/rig-detect" }
+rig-predict = { path = "crates/rig-predict" }
+rig-tui = { path = "crates/rig-tui" }

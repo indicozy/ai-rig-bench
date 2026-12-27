@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pick your GPU</h1>
+<p>Each card links to a runnable list and its measured results.</p>
+<div class="table-wrap">
+<table class="sortable">
+<thead><tr><th>GPU</th><th>Vendor</th><th class="num">VRAM (GB)</th><th class="num">Runnable entries</th><th class="num">Measured results</th></tr></thead>
+<tbody>
+{% for g in gpus if g.indexable %}
+<tr><td><a href="/gpu/{{ g.slug }}/">{{ g.name }}</a></td><td>{{ g.vendor_label }}</td><td class="num" data-v="{{ g.vram_gb }}">{{ g.vram_gb }}</td><td class="num" data-v="{{ g.list_count }}">{{ g.list_count }}</td><td class="num" data-v="{{ g.result_count }}">{{ g.result_count }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<details>
+<summary>more cards (estimates only)</summary>
+<div class="table-wrap">
+<table class="sortable">
+<thead><tr><th>GPU</th><th>Vendor</th><th class="num">VRAM (GB)</th><th class="num">Runnable entries</th><th class="num">Measured results</th></tr></thead>
+<tbody>
+{% for g in gpus if not g.indexable %}
+<tr><td><a href="/gpu/{{ g.slug }}/">{{ g.name }}</a></td><td>{{ g.vendor_label }}</td><td class="num" data-v="{{ g.vram_gb }}">{{ g.vram_gb }}</td><td class="num" data-v="{{ g.list_count }}">{{ g.list_count }}</td><td class="num" data-v="{{ g.result_count }}">{{ g.result_count }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endblock %}

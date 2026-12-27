@@ -1,0 +1,5 @@
+1 libs found in cache `/etc/ld.so.cache'
+	libvulkan.so.1 (libc6,x86-64) => /lib64/libvulkan.so.1
+	libcudart.so.13 (libc6,x86-64) => /usr/local/cuda/lib64/libcudart.so.13
+	libcublas.so.13 (libc6,x86-64) => /usr/local/cuda/lib64/libcublas.so.13
+	libcublasLt.so.13 (libc6,x86-64) => /usr/local/cuda/lib64/libcublasLt.so.13

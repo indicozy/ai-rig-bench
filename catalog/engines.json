@@ -1,0 +1,111 @@
+{
+  "llama_cpp": {
+    "tag": "b12887",
+    "published_at": "2026-12-01T03:26:43Z",
+    "assets": [
+      {
+        "name": "llama-b12887-bin-macos-arm64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-macos-arm64.tar.gz",
+        "size": 16978103,
+        "sha256": "d850c2c7d0a38ff672b1f205e9ad00d1ce8988a20096f712afeccd7ee32b0d8a",
+        "os": "macos",
+        "arch": "arm64",
+        "backend": "metal",
+        "server_path": "llama-b12887/llama-server",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-cuda-12.8-x64.tar.gz",
+        "size": 227455075,
+        "sha256": "0093f3cfd7d5151dfb840f91577c46a12b35adfa8ce516b6b43892c9924d23eb",
+        "os": "linux",
+        "arch": "x64",
+        "backend": "cuda",
+        "cuda_version": "12.8",
+        "server_path": "llama-b12887/llama-server",
+        "server_path_verified": true
+      },
+      {
+        "name": "llama-b12887-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "size": 231545949,
+        "sha256": "251fef84f0012090c87ba75c52618519fb3661244e39e1217794800c58f4e8b1",
+        "os": "linux",
+        "arch": "x64",
+        "backend": "cuda",
+        "cuda_version": "13.5",
+        "server_path": "llama-b12887/llama-server",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-ubuntu-vulkan-x64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-vulkan-x64.tar.gz",
+        "size": 38168758,
+        "sha256": "e8016eeb45998af2df5bbc9cbdce58a01593c30f369426b6588c7d6dd20af77b",
+        "os": "linux",
+        "arch": "x64",
+        "backend": "vulkan",
+        "server_path": "llama-b12887/llama-server",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-ubuntu-x64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-x64.tar.gz",
+        "size": 23611552,
+        "sha256": "f4c45856f2afe0505333cd04893526c506ba76b90a98a32ce56319cfb517b620",
+        "os": "linux",
+        "arch": "x64",
+        "backend": "cpu",
+        "server_path": "llama-b12887/llama-server",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-win-cpu-x64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-win-cpu-x64.zip",
+        "size": 25430120,
+        "sha256": "540f7319af587d106f64de930eeb6707d3a32a08b87becfddeb08e6068f47c4e",
+        "os": "windows",
+        "arch": "x64",
+        "backend": "cpu",
+        "server_path": "llama-server.exe",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-win-cuda-12.4-x64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-win-cuda-12.4-x64.zip",
+        "size": 371732618,
+        "sha256": "cb3eda7d79195217f498ea0e85d2ed1580cc48c3d3fe55e963a78831b2cbc311",
+        "os": "windows",
+        "arch": "x64",
+        "backend": "cuda",
+        "cuda_version": "12.4",
+        "server_path": "llama-server.exe",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-win-cuda-13.5-x64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-win-cuda-13.5-x64.zip",
+        "size": 232623888,
+        "sha256": "950ed8364637491be72ba39fcc0f701d978177670229d71665cd391e75a180af",
+        "os": "windows",
+        "arch": "x64",
+        "backend": "cuda",
+        "cuda_version": "13.5",
+        "server_path": "llama-server.exe",
+        "server_path_verified": false
+      },
+      {
+        "name": "llama-b12887-bin-win-vulkan-x64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-win-vulkan-x64.zip",
+        "size": 40125428,
+        "sha256": "5dfb1ec69c76bfdc967092fb48f9f6c320ddd04f487f5fa5cc89a272798f246e",
+        "os": "windows",
+        "arch": "x64",
+        "backend": "vulkan",
+        "server_path": "llama-server.exe",
+        "server_path_verified": false
+      }
+    ]
+  }
+}

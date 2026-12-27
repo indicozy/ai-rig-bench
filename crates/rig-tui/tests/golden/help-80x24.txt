@@ -1,0 +1,24 @@
+╭ airig ───────────────────────────────────────────────────── PLACEHOLDER DATA ╮
+│GPUs 2x╭ Help ────────────────────────────────────────────────────────╮       │
+│CPU Int│Move      j/k ↑/↓   g/G top/end     Open     enter            │       │
+╰───────│Search    /         Sort  s / S     Filter   f                │───────╯
+╭ Models│Install   i         Agent prompt p  Rig      r                │───────╮
+│19 mode│Pane      tab       Back  esc       Quit     q                │       │
+│    Mod│Uninstall u (installed models)                                │       │
+│> ● Qwe│                                                              │U      │
+│  ● Qwe│● measured on this card     ● estimate, card seen in data     │U      │
+│  ◐ Qwe│◐ rough estimate            ○ no data                         │Us     │
+│  ◐ Qwe│                                                              │Us     │
+│  ◐ Qwe│"8 of 10 similar runs": we hid runs from the model, asked     │Us     │
+│  ◐ Qwe│it to predict them, and 8 of 10 landed inside this range.     │Us     │
+│  ● Gem│"estimated adjustment": a correction for your rig's limits    │U      │
+│  ● Gem│that rests on few measurements.                               │U      │
+│  ◐ Gem│                                                              │Us     │
+│  ● Lla│                                                              │U      │
+│  ◐ Lla│no data pack   esc to close                                   │RAM    │
+│  ◐ Mis│                                                              │Us     │
+│  ● gpt│                                                              │U      │
+│  ◐ gpt│                                                              │RAM    │
+│  ● Dee│                                                              │U      │
+╰───────╰──────────────────────────────────────────────────────────────╯───────╯
+ j/k move  enter open  / search  s sort  f filter  i install  ? help  q quit

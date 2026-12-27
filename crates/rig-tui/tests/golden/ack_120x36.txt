@@ -1,0 +1,36 @@
+╭ airig ───────────────────────────────────────────────────────────────────────────────────────────── PLACEHOLDER DATA ╮
+│GPU0 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR ████████░░ 150/180 W  PCIe 4.0 x8   display                        │
+│GPU1 RTX 5060 Ti 16G  VRAM ░░░░░░░░░░ -/16 GB  PWR  180 W  PCIe 4.0 x4                                                │
+│CPU Intel Core i7-12700K · 64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                                                         │
+│! 3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave                         r details│
+│Linux   driver 580   engines: Ollama, llama.cpp                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Install plan (dry run): Qwen3 8B Q4_K_M ─────────────────────────────────────────────────────────────────────────────╮
+│Dry run: nothing is downloaded or written until you confirm the real install.                                         │
+│                                                                                                                      │
+│Engine: llama.cpp installed, version placeholder                                                                      │
+│Disk: 5.2 GB needed, free space not measured                                                                          │
+│Mode: one GPU, context 16384 tokens                                                                                   │
+│                       ╭ Disclaimer ──────────────────────────────────────────────────────────╮                       │
+│Steps                  │airig runs heavy benchmarks and installs software. You use it at your │                       │
+│1. [download] llama.cpp│own risk; the authors are not liable for damage to hardware, data loss│                       │
+│     size 0.2 GB, sha25│or costs. Full text: DISCLAIMER.md.                                   │                       │
+│     to /home/user/.loc│                                                                      │                       │
+│2. [extract] extract /h│[y] I understand  [n] cancel                                          │x64.tar.gz into        │
+│/home/user/.local/share│                                                                      │                       │
+│3. [download] model Qwe│                                                                      │                       │
+│     size 5.0 GB, sha25╰──────────────────────────────────────────────────────────────────────╯                       │
+│     to /home/user/.local/share/airig/models/Qwen3-8B-Q4_K_M.gguf                                                     │
+│4. [write_file] write ~/.config/systemd/user/airig-qwen3-8b-q4-k-m.service                                            │
+│     ExecStart=/home/user/.local/share/airig/engines/llama.cpp-b12887-cuda13.5/llama-b12887/llama-server -m           │
+│/home/user/.local/share/airig/models/Qwen3-8B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -ngl 99 --split-mode none      │
+│--main-gpu 0 -c 16384 -fa on                                                                                          │
+│     file ~/.config/systemd/user/airig-qwen3-8b-q4-k-m.service                                                        │
+│5. [run] systemctl --user daemon-reload                                                                               │
+│                                                                                                                      │
+│No admin rights needed: everything goes in your user folders, nothing runs as root.                                   │
+│                                                                                                                      │
+│Uninstall                                                                                                             │
+│  removes the model file /home/user/.local/share/airig/models/Qwen3-8B-Q4_K_M.gguf                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ [enter] install (dry run)   j/k scroll   esc back   q quit   At your own risk: see DISCLAIMER.md

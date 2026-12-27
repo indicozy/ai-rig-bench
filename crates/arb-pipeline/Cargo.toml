@@ -1,0 +1,22 @@
+[package]
+name = "arb-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "arb-pipeline"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+arb-db = { path = "../arb-db" }
+clap = { version = "4.6.10", features = ["derive"] }
+csv = "1"
+minijinja = { version = "3", features = ["serde"] }
+rig-types = { path = "../rig-types" }
+rig-list = { path = "../rig-list" }
+rig-pack = { path = "../rig-pack" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

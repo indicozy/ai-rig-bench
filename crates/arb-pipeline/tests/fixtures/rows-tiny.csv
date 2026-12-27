@@ -1,0 +1,8 @@
+comment_id,created_at,build_number,test_kind,tokens,depth_b,fa,tps,size_gib,model_raw,model_id,family,size,quant,backend_raw,api,gpu,gpu_config,gpu_vendor,resolve_rule,n_devices,drop_reason,usable,is_outlier
+c1,2026-01-01T00:00:00Z,1,tg,128,0,on,30.5,8.1,<script>alert(1)</script>,Qwen/Qwen2.5-14B-Instruct,qwen2,14b,Q4_K_M,CUDA,CUDA,Synthetic Card A,,,,1,,True,False
+c2,2026-01-02T00:00:00Z,2,tg,128,0,on,31.5,8.1,qwen 14B Q4_K_M,Qwen/Qwen2.5-14B-Instruct,qwen2,14b,Q4_K_M,CUDA,CUDA,Synthetic Card A,,,,1,,True,False
+c3,2026-01-03T00:00:00Z,3,tg,128,0,on,29.0,8.1,qwen 14B Q4_K_M,Qwen/Qwen2.5-14B-Instruct,qwen2,14b,Q4_K_M,CUDA,CUDA,Synthetic Card A,,,,1,,True,False
+c4,2026-01-04T00:00:00Z,4,tg,128,0,on,900.0,8.1,qwen 14B Q4_K_M,Qwen/Qwen2.5-14B-Instruct,qwen2,14b,Q4_K_M,CUDA,CUDA,Synthetic Card A,,,,1,,True,True
+c5,2026-01-05T00:00:00Z,5,tg,128,0,unknown,12.0,3.5,llama 7B Q4_0,llama-7b,llama,7b,Q4_0,Vulkan,Vulkan,Synthetic Card B,,,,1,,True,False
+c6,2026-01-06T00:00:00Z,6,pp,512,0,unknown,410.0,3.5,llama 7B Q4_0,llama-7b,llama,7b,Q4_0,Vulkan,Vulkan,Synthetic Card A,,,,2,,True,False
+c7,2026-01-07T00:00:00Z,7,tg,128,0,unknown,15.0,3.5,llama 7B Q4_0,llama-7b,llama,7b,Q4_0,Vulkan,Vulkan,Unknown Card Z,,,,1,unresolved_gpu,False,False

@@ -1,0 +1,234 @@
+GPU alias check: hardware_mentions in data/parsed/llamacpp.jsonl matched against catalog/gpus.json
+occurrences=8042 distinct=204
+catalog entries: amd=236, apple=71, intel=26, nvidia=334
+
+Match rate per class (occurrences, matched, rate):
+  nvidia   3195  3187   99.7%
+  apple     626   626  100.0%
+  amd      3428  3411   99.5%
+  intel     620   600   96.8%
+  other     173    90   52.0%
+NVIDIA+Apple occurrences=3821 matched=3813 rate=99.8%
+ALL occurrences=8042 matched=7914 rate=98.4%
+
+TOP 15 UNMATCHED, all classes (count, mention, class)
+     32  Jetson AGX Orin              other
+     21  Snapdragon X Elite           other
+     19  Snapdragon X                 other
+     17  Radeon 660M                  amd
+      8  Arc B60                      intel
+      8  Iris Xe                      intel
+      4  Tesla T10                    nvidia
+      4  Arc B50                      intel
+      4  GH200                        nvidia
+      4  Jetson AGX Thor              other
+      4  Jetson Orin                  other
+      3  Snapdragon                   other
+
+ALL UNMATCHED (count, mention, class)
+     32  Jetson AGX Orin              other
+     21  Snapdragon X Elite           other
+     19  Snapdragon X                 other
+     17  Radeon 660M                  amd
+      8  Arc B60                      intel
+      8  Iris Xe                      intel
+      4  Tesla T10                    nvidia
+      4  Arc B50                      intel
+      4  GH200                        nvidia
+      4  Jetson AGX Thor              other
+      4  Jetson Orin                  other
+      3  Snapdragon                   other
+
+MATCHED (count, mention -> canonical_id)
+    458  RX 7900 XTX                  -> amd-rx-7900-xtx-24gb
+    458  Radeon RX 7900 XTX           -> amd-rx-7900-xtx-24gb
+    352  RTX 3090                     -> nvidia-rtx-3090-24gb
+    198  RX 9070 XT                   -> amd-rx-9070-xt-16gb
+    190  A100                         -> nvidia-a100-80gb
+    187  Arc A770                     -> intel-arc-a770-16gb
+    186  V100                         -> nvidia-v100-32gb
+    182  Radeon RX 9070 XT            -> amd-rx-9070-xt-16gb
+    178  GB10                         -> nvidia-gb10-128gb
+    169  Arc Pro B70                  -> intel-arc-pro-b70-32gb
+    151  RTX 5060 Ti                  -> nvidia-rtx-5060-ti-16gb
+    148  H100                         -> nvidia-h100-96gb
+    136  Arc Pro B60                  -> intel-arc-pro-b60-24gb
+    134  RTX 4090                     -> nvidia-rtx-4090-24gb
+    125  Radeon 8060S                 -> amd-radeon-8060s
+    124  RX 7800 XT                   -> amd-rx-7800-xt-16gb
+    124  Radeon RX 7800 XT            -> amd-rx-7800-xt-16gb
+    122  Tesla V100                   -> nvidia-v100-32gb
+    102  Strix Halo                   -> amd-radeon-8060s
+     94  DGX Spark                    -> nvidia-gb10-128gb
+     92  RX 9060 XT                   -> amd-rx-9060-xt-16gb
+     92  RTX 5090                     -> nvidia-rtx-5090-32gb
+     88  RTX 3060                     -> nvidia-rtx-3060-12gb
+     87  RX 6900 XT                   -> amd-rx-6900-xt-16gb
+     87  Radeon RX 6900 XT            -> amd-rx-6900-xt-16gb
+     80  Radeon 890M                  -> amd-radeon-890m
+     78  M2                           -> apple-m2-24gb
+     72  Radeon RX 9060 XT            -> amd-rx-9060-xt-16gb
+     72  H200                         -> nvidia-h200-141gb
+     68  RTX 5080                     -> nvidia-rtx-5080-16gb
+     66  RX 6800 XT                   -> amd-rx-6800-xt-16gb
+     66  Radeon RX 6800 XT            -> amd-rx-6800-xt-16gb
+     66  GTX 1070                     -> nvidia-gtx-1070-8gb
+     64  RTX 5060                     -> nvidia-rtx-5060-8gb
+     64  RTX PRO 6000                 -> nvidia-rtx-pro-6000-96gb
+     52  RX 470                       -> amd-rx-470-8gb
+     52  RX 7900 XT                   -> amd-rx-7900-xt-20gb
+     52  Radeon RX 7900 XT            -> amd-rx-7900-xt-20gb
+     50  M4 Max                       -> apple-m4-max-128gb
+     49  RTX 3080                     -> nvidia-rtx-3080-12gb
+     48  GTX 980                      -> nvidia-gtx-980-8gb
+     48  RX 480                       -> amd-rx-480-8gb
+     48  Radeon RX 480                -> amd-rx-480-8gb
+     44  GTX 1650                     -> nvidia-gtx-1650-4gb
+     44  Tesla P40                    -> nvidia-p40-24gb
+     44  RTX PRO 4500                 -> nvidia-rtx-pro-4500-32gb
+     42  RX 7600 XT                   -> amd-rx-7600-xt-16gb
+     42  Radeon RX 7600 XT            -> amd-rx-7600-xt-16gb
+     42  Tesla P100                   -> nvidia-p100-16gb
+     42  RTX A4000                    -> nvidia-rtx-a4000-16gb
+     40  Tesla M40                    -> nvidia-m40-24gb
+     40  M5                           -> apple-m5-32gb
+     38  Radeon RX 470                -> amd-rx-470-8gb
+     38  RTX 5070 Ti                  -> nvidia-rtx-5070-ti-16gb
+     38  Arc A380                     -> intel-arc-a380-6gb
+     36  RX 7900 GRE                  -> amd-rx-7900-gre-16gb
+     36  Radeon RX 7900 GRE           -> amd-rx-7900-gre-16gb
+     36  Radeon 680M                  -> amd-radeon-680m
+     36  M1 Max                       -> apple-m1-max-64gb
+     34  RX 6600                      -> amd-rx-6600-8gb
+     34  Radeon RX 6600               -> amd-rx-6600-8gb
+     34  RX 6800                      -> amd-rx-6800-16gb
+     33  RTX 4060                     -> nvidia-rtx-4060-8gb
+     32  RTX A5000                    -> nvidia-rtx-a5000-24gb
+     32  RTX 4060 Ti                  -> nvidia-rtx-4060-ti-16gb
+     32  M3 Max                       -> apple-m3-max-128gb
+     30  GTX 1660 Ti                  -> nvidia-gtx-1660-ti-6gb
+     30  M1                           -> apple-m1-16gb
+     30  M3                           -> apple-m3-24gb
+     30  M4                           -> apple-m4-32gb
+     30  M5 Pro                       -> apple-m5-pro-64gb
+     28  RX 5700 XT                   -> amd-rx-5700-xt-8gb
+     28  Radeon RX 5700 XT            -> amd-rx-5700-xt-8gb
+     28  GTX 1070 Ti                  -> nvidia-gtx-1070-ti-8gb
+     28  RTX 6000                     -> nvidia-quadro-rtx-6000-24gb
+     28  RTX PRO 4000                 -> nvidia-rtx-pro-4000-24gb
+     26  Radeon RX 6800               -> amd-rx-6800-16gb
+     26  RTX A4500                    -> nvidia-rtx-a4500-20gb
+     24  Radeon 780M                  -> amd-radeon-780m
+     24  M3 Ultra                     -> apple-m3-ultra-512gb
+     24  RX 580                       -> amd-rx-580-8gb
+     24  Radeon RX 580                -> amd-rx-580-8gb
+     24  Radeon RX 6800M              -> amd-rx-6800m-12gb
+     24  A6000                        -> nvidia-rtx-a6000-48gb
+     24  RTX A6000                    -> nvidia-rtx-a6000-48gb
+     24  RTX PRO 5000                 -> nvidia-rtx-pro-5000-72gb
+     24  MI100                        -> amd-instinct-mi100-32gb
+     24  Arc B580                     -> intel-arc-b580-12gb
+     24  RTX 3080 Ti                  -> nvidia-rtx-3080-ti-20gb
+     24  M2 Max                       -> apple-m2-max-96gb
+     24  M5 Max                       -> apple-m5-max-128gb
+     22  M3 Pro                       -> apple-m3-pro-36gb
+     22  M2 Pro                       -> apple-m2-pro-32gb
+     22  RTX 4000                     -> nvidia-quadro-rtx-4000-8gb
+     21  RX 6950 XT                   -> amd-rx-6950-xt-16gb
+     21  Radeon RX 6950 XT            -> amd-rx-6950-xt-16gb
+     20  Arc B570                     -> intel-arc-b570-10gb
+     20  Tesla K80                    -> nvidia-k80-12gb
+     20  RTX 4070 Ti                  -> nvidia-rtx-4070-ti-12gb
+     20  M1 Ultra                     -> apple-m1-ultra-128gb
+     18  RTX 3060 Ti                  -> nvidia-rtx-3060-ti-8gb
+     18  MI210                        -> amd-instinct-mi210-64gb
+     18  M1 Pro                       -> apple-m1-pro-32gb
+     18  A17 Pro                      -> apple-a17-pro-8gb
+     16  RTX 3070                     -> nvidia-rtx-3070-8gb
+     16  RX 9070                      -> amd-rx-9070-16gb
+     16  Radeon RX 9070               -> amd-rx-9070-16gb
+     16  GTX 1080 Ti                  -> nvidia-gtx-1080-ti-11gb
+     16  RX 6700 XT                   -> amd-rx-6700-xt-12gb
+     16  Radeon RX 6700 XT            -> amd-rx-6700-xt-12gb
+     16  GTX 1050 Ti                  -> nvidia-gtx-1050-ti-4gb
+     16  RX 7600                      -> amd-rx-7600-8gb
+     16  Radeon RX 7600               -> amd-rx-7600-8gb
+     16  RTX3090                      -> nvidia-rtx-3090-24gb
+     16  RTX 5000                     -> nvidia-quadro-rtx-5000-16gb
+     16  RTX A5500                    -> nvidia-rtx-a5500-24gb
+     16  RTX 3050                     -> nvidia-rtx-3050-8gb
+     16  MI300X                       -> amd-instinct-mi300x-192gb
+     16  A15                          -> apple-a15-6gb
+     14  Arc Pro B50                  -> intel-arc-pro-b50-16gb
+     14  A19 Pro                      -> apple-a19-pro-12gb
+     12  RX 6650 XT                   -> amd-rx-6650-xt-8gb
+     12  RX 6750 XT                   -> amd-rx-6750-xt-12gb
+     12  Radeon RX 6650 XT            -> amd-rx-6650-xt-8gb
+     12  Radeon RX 6750 XT            -> amd-rx-6750-xt-12gb
+     12  GTX 1060                     -> nvidia-gtx-1060-6gb
+     12  RTX 4080 SUPER               -> nvidia-rtx-4080-super-16gb
+     12  Radeon 880M                  -> amd-radeon-880m
+     12  Arc A750                     -> intel-arc-a750-8gb
+     12  Radeon 840M                  -> amd-radeon-840m
+     12  RTX5090                      -> nvidia-rtx-5090-32gb
+     12  Radeon 8050S                 -> amd-radeon-8050s
+     12  StrixHalo                    -> amd-radeon-8060s
+     12  Titan Xp                     -> nvidia-titan-xp-12gb
+     12  A19                          -> apple-a19-8gb
+     12  M4 Pro                       -> apple-m4-pro-64gb
+     12  A14                          -> apple-a14-4gb
+     10  M2 Ultra                     -> apple-m2-ultra-192gb
+     10  A16                          -> apple-a16-6gb
+      9  RTX 4000 Ada                 -> nvidia-rtx-4000-ada-20gb
+      8  Radeon 760M                  -> amd-radeon-760m
+      8  Ryzen AI Max+ 395            -> amd-radeon-8060s
+      8  RTX A2000                    -> nvidia-rtx-a2000-12gb
+      8  RTX 2080 Ti                  -> nvidia-rtx-2080-ti-11gb
+      8  RX 7900XT                    -> amd-rx-7900-xt-20gb
+      8  RX 5700XT                    -> amd-rx-5700-xt-8gb
+      8  RX 7800XT                    -> amd-rx-7800-xt-16gb
+      8  Radeon RX 5700XT             -> amd-rx-5700-xt-8gb
+      8  Radeon RX 7800XT             -> amd-rx-7800-xt-16gb
+      8  RX 9060                      -> amd-rx-9060-8gb
+      8  RX 570                       -> amd-rx-570-8gb
+      8  Radeon RX 570                -> amd-rx-570-8gb
+      8  RTX 3090 Ti                  -> nvidia-rtx-3090-ti-24gb
+      8  RTX 4080                     -> nvidia-rtx-4080-16gb
+      8  RTX 2000 Ada                 -> nvidia-rtx-2000-ada-16gb
+      8  RTX 3500 Ada                 -> nvidia-rtx-3500-ada-12gb
+      8  GTX 970                      -> nvidia-gtx-970-4gb
+      8  RX9070                       -> amd-rx-9070-16gb
+      7  Titan V                      -> nvidia-titan-v-12gb
+      6  RX 6600 XT                   -> amd-rx-6600-xt-8gb
+      6  Radeon RX 6600 XT            -> amd-rx-6600-xt-8gb
+      6  RTX 2070 SUPER               -> nvidia-rtx-2070-super-8gb
+      6  M2Max                        -> apple-m2-max-96gb
+      6  M5 Ultra                     -> apple-m5-ultra-512gb
+      6  M6                           -> apple-m6-32gb
+      4  RTX 4050                     -> nvidia-rtx-4050-6gb
+      4  RTX 5060Ti                   -> nvidia-rtx-5060-ti-16gb
+      4  GTX1070                      -> nvidia-gtx-1070-8gb
+      4  RX480                        -> amd-rx-480-8gb
+      4  Tesla K40                    -> nvidia-tesla-k40-12gb
+      4  RTX 4070 SUPER               -> nvidia-rtx-4070-super-12gb
+      4  RTX 2060 SUPER               -> nvidia-rtx-2060-super-8gb
+      4  GTX 1660                     -> nvidia-gtx-1660-6gb
+      4  RTX 5070                     -> nvidia-rtx-5070-12gb
+      4  RTX 8000                     -> nvidia-quadro-rtx-8000-48gb
+      4  RTX 6000 Ada                 -> nvidia-rtx-6000-ada-48gb
+      4  L40                          -> nvidia-l40-48gb
+      4  B200                         -> nvidia-b200-180gb
+      4  RTX 4500 Ada                 -> nvidia-rtx-4500-ada-24gb
+      4  Titan RTX                    -> nvidia-titan-rtx-24gb
+      4  GTX 1080                     -> nvidia-gtx-1080-8gb
+      4  RTX PRO 500                  -> nvidia-rtx-pro-500-6gb
+      4  GTX 1050                     -> nvidia-gtx-1050-3gb
+      4  A10                          -> nvidia-a10-24gb
+      4  RTX A1000                    -> nvidia-rtx-a1000-8gb
+      4  Radeon RX 7600S              -> amd-rx-7600s-8gb
+      2  RX470                        -> amd-rx-470-8gb
+      2  Radeon RX 6600M              -> amd-rx-6600m-8gb
+      2  RX 6500 XT                   -> amd-rx-6500-xt-8gb
+      2  Radeon RX 6500 XT            -> amd-rx-6500-xt-8gb
+      2  RX 550                       -> amd-rx-550-4gb
+      2  Radeon RX 550                -> amd-rx-550-4gb

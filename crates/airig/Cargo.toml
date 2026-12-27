@@ -1,0 +1,22 @@
+[package]
+name = "airig"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+rig-tui = { version = "0.1.0", path = "../rig-tui" }
+rig-install = { version = "0.1.0", path = "../rig-install" }
+rig-probe = { version = "0.1.0", path = "../rig-probe" }
+rig-types = { version = "0.1.0", path = "../rig-types" }
+rig-detect = { version = "0.1.0", path = "../rig-detect" }
+rig-list = { version = "0.1.0", path = "../rig-list" }
+rig-pack = { version = "0.1.0", path = "../rig-pack" }
+serde_json = "1.0.157"
+rmcp = { version = "=3.12.0", default-features = false, features = ["server", "macros", "transport-io"] }
+rmcp-macros = "=3.12.0"
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "macros", "io-std"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }

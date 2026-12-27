@@ -1,0 +1,808 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 93.9,
+        "low": 91.0,
+        "tier": "measured",
+        "tps": 92.52
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": false,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 3150.0,
+        "low": 3090.0,
+        "tier": "measured",
+        "tps": 3120.4
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 82.7,
+        "low": 80.1,
+        "tier": "measured",
+        "tps": 81.48
+      },
+      "query": {
+        "backend": "Vulkan",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "cuda",
+        "depth": 0,
+        "fa": true,
+        "gpu": "NVIDIA GeForce RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 1410.0,
+        "low": 1390.0,
+        "tier": "measured",
+        "tps": 1400.0
+      },
+      "query": {
+        "backend": "ROCm",
+        "depth": 0,
+        "fa": true,
+        "gpu": "Radeon RX 7900 XTX",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 960.0,
+        "name": "Radeon RX 7900 XTX",
+        "vendor": "amd"
+      }
+    },
+    {
+      "expected": {
+        "high": 96.2,
+        "low": 93.1,
+        "tier": "measured",
+        "tps": 94.7
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": null
+    },
+    {
+      "expected": {
+        "high": 43.86379091729954,
+        "low": 35.0304720537531,
+        "tier": "near",
+        "tps": 39.19909822814972
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "nvidia geforce rtx 5060ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 42.0105754385215,
+        "low": 33.55045831847622,
+        "tier": "near",
+        "tps": 37.542962858374885
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 43.14310535169201,
+        "low": 34.454918618046726,
+        "tier": "near",
+        "tps": 38.55505393359429
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": false,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 82.98340154282909,
+        "low": 66.27214994144451,
+        "tier": "near",
+        "tps": 74.1585357844764
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": 256
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 27.960949257463874,
+        "low": 22.330155033948408,
+        "tier": "near",
+        "tps": 24.98744348298827
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 8192,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 39.819628738764415,
+        "low": 31.800725896082383,
+        "tier": "near",
+        "tps": 35.58501227771619
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 16000,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 27.960949257463874,
+        "low": 22.330155033948408,
+        "tier": "near",
+        "tps": 24.98744348298827
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 4000,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 62.34132916759926,
+        "low": 49.78699158303067,
+        "tier": "near",
+        "tps": 55.711643581411316
+      },
+      "query": {
+        "backend": "ROCm",
+        "depth": 0,
+        "fa": null,
+        "gpu": "Radeon RX 7900 XTX",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 960.0,
+        "name": "Radeon RX 7900 XTX",
+        "vendor": "amd"
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": null
+    },
+    {
+      "expected": {
+        "high": 175.08533883563047,
+        "low": 125.08547217024233,
+        "tier": "rough",
+        "tps": 147.9886221246137
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 1008.0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 74.72268416960539,
+        "low": 53.3838086806209,
+        "tier": "rough",
+        "tps": 63.15838405004259
+      },
+      "query": {
+        "backend": "Vulkan",
+        "depth": 0,
+        "fa": null,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "pp",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 1008.0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 56.501883719911035,
+        "low": 40.36639989741349,
+        "tier": "rough",
+        "tps": 47.757487718629896
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 8192,
+        "fa": null,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 1008.0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": {
+        "high": 59.88860777479828,
+        "low": 42.78596272507886,
+        "tier": "rough",
+        "tps": 50.620072500040806
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": null,
+        "gpu": "Fixture GPU C",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 360.0,
+        "name": "Fixture GPU C",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "Intel Arc",
+        "vendor": "intel"
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CPU",
+        "depth": 0,
+        "fa": true,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 1008.0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "vendor": "nvidia"
+      }
+    },
+    {
+      "expected": null,
+      "query": {
+        "backend": "CUDA",
+        "depth": 0,
+        "fa": true,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model_bytes": 3822520893,
+        "model_family": "llama",
+        "params_b": 7.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": null
+    },
+    {
+      "expected": {
+        "high": 27.960949257463874,
+        "low": 22.330155033948408,
+        "tier": "near",
+        "tps": 24.98744348298827
+      },
+      "query": {
+        "backend": "CUDA",
+        "depth": 4000,
+        "fa": true,
+        "gpu": "RTX 5060 Ti",
+        "model_bytes": 7408818586,
+        "model_family": "llama",
+        "params_b": 13.0,
+        "quant": "Q4_0",
+        "test_kind": "tg",
+        "tokens": null
+      },
+      "spec": {
+        "bandwidth_gbs": 448.0,
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vendor": "nvidia"
+      }
+    }
+  ],
+  "pack": {
+    "aliases": {
+      "fixturegpua": "fixture-gpu-a",
+      "fixturegpub": "fixture-gpu-b",
+      "fixturegpuc": "fixture-gpu-c",
+      "radeonrx7900xtx": "fixture-gpu-b",
+      "rtx5060ti": "fixture-gpu-a",
+      "rx7900xtx": "fixture-gpu-b"
+    },
+    "backtest": {
+      "cv10": {
+        "overall": {
+          "pred1": {
+            "coverage": 0.992,
+            "group": "",
+            "mdape": 0.119,
+            "n_heldout": 620,
+            "n_predicted": 615,
+            "p90_ape": 0.37
+          }
+        }
+      },
+      "folds": 10,
+      "logo": {
+        "overall": {
+          "pred1": {
+            "coverage": 0.992,
+            "group": "",
+            "mdape": 0.1831,
+            "n_heldout": 620,
+            "n_predicted": 615,
+            "p90_ape": 0.37
+          }
+        }
+      }
+    },
+    "cells": {
+      "fixture-gpu-a": [
+        {
+          "api": "CUDA",
+          "depth_b": 0,
+          "fa": "1",
+          "model_id": "llama-7b",
+          "n_comments": 3,
+          "n_outliers": 0,
+          "n_rows": 5,
+          "newest_build": 6101,
+          "newest_date": "2026-10-02",
+          "quant": "Q4_0",
+          "sources": [
+            "https://example.invalid/fixture/fixture-gpu-a-CUDA-llama-7b-tg-1"
+          ],
+          "test_kind": "tg",
+          "tokens": 128,
+          "tps_median": 94.7,
+          "tps_p25": 93.1,
+          "tps_p75": 96.2
+        },
+        {
+          "api": "CUDA",
+          "depth_b": 0,
+          "fa": "0",
+          "model_id": "llama-7b",
+          "n_comments": 2,
+          "n_outliers": 0,
+          "n_rows": 2,
+          "newest_build": null,
+          "newest_date": "2026-09-11",
+          "quant": "Q4_0",
+          "sources": [
+            "https://example.invalid/fixture/fixture-gpu-a-CUDA-llama-7b-tg-0"
+          ],
+          "test_kind": "tg",
+          "tokens": 128,
+          "tps_median": 92.52,
+          "tps_p25": 91.0,
+          "tps_p75": 93.9
+        },
+        {
+          "api": "CUDA",
+          "depth_b": 0,
+          "fa": "1",
+          "model_id": "llama-7b",
+          "n_comments": 3,
+          "n_outliers": 0,
+          "n_rows": 6,
+          "newest_build": null,
+          "newest_date": "2026-10-02",
+          "quant": "Q4_0",
+          "sources": [
+            "https://example.invalid/fixture/fixture-gpu-a-CUDA-llama-7b-pp-1"
+          ],
+          "test_kind": "pp",
+          "tokens": 512,
+          "tps_median": 3120.4,
+          "tps_p25": 3090.0,
+          "tps_p75": 3150.0
+        },
+        {
+          "api": "Vulkan",
+          "depth_b": 0,
+          "fa": "unknown",
+          "model_id": "llama-7b",
+          "n_comments": 2,
+          "n_outliers": 0,
+          "n_rows": 2,
+          "newest_build": null,
+          "newest_date": "2026-06-20",
+          "quant": "Q4_0",
+          "sources": [
+            "https://example.invalid/fixture/fixture-gpu-a-Vulkan-llama-7b-tg-unknown"
+          ],
+          "test_kind": "tg",
+          "tokens": 128,
+          "tps_median": 81.48,
+          "tps_p25": 80.1,
+          "tps_p75": 82.7
+        }
+      ],
+      "fixture-gpu-b": [
+        {
+          "api": "ROCm",
+          "depth_b": 0,
+          "fa": "1",
+          "model_id": "llama-7b",
+          "n_comments": 2,
+          "n_outliers": 0,
+          "n_rows": 3,
+          "newest_build": null,
+          "newest_date": "2026-07-14",
+          "quant": "Q4_0",
+          "sources": [
+            "https://example.invalid/fixture/fixture-gpu-b-ROCm-llama-7b-pp-1"
+          ],
+          "test_kind": "pp",
+          "tokens": 512,
+          "tps_median": 1400.0,
+          "tps_p25": 1390.0,
+          "tps_p75": 1410.0
+        }
+      ]
+    },
+    "fixture": true,
+    "generated_at": "2026-12-01T00:00:00+00:00",
+    "gpus": [
+      {
+        "bandwidth_gbs": 448.0,
+        "canonical_id": "fixture-gpu-a",
+        "efficiency_term": 0.12,
+        "n": 9,
+        "name": "Fixture GPU A",
+        "vendor": "nvidia",
+        "vram_gb": 8.0
+      },
+      {
+        "bandwidth_gbs": 960.0,
+        "canonical_id": "fixture-gpu-b",
+        "efficiency_term": -0.2,
+        "n": 4,
+        "name": "Fixture GPU B",
+        "vendor": "amd",
+        "vram_gb": 24.0
+      },
+      {
+        "bandwidth_gbs": 360.0,
+        "canonical_id": "fixture-gpu-c",
+        "efficiency_term": null,
+        "n": 0,
+        "name": "Fixture GPU C",
+        "vendor": "nvidia",
+        "vram_gb": 12.0
+      }
+    ],
+    "input": {
+      "file": "fixture",
+      "rows": 0,
+      "sha256": null
+    },
+    "model": {
+      "depth": {
+        "16384": -0.09672919637165751,
+        "8192": -0.4502803041352907
+      },
+      "fa": {
+        "0": -0.016566549989743648,
+        "unknown": -0.04316778873435394
+      },
+      "intercept": -0.580852957611478,
+      "log_size_slope": 0.03658335391330539,
+      "reference_size_gib": 3.56,
+      "references": {
+        "depth_b": "0",
+        "fa": "1"
+      }
+    },
+    "vendor_api_means": {
+      "amd|ROCm": {
+        "efficiency_mean": 0.5352,
+        "rows": 40
+      },
+      "nvidia|CUDA": {
+        "efficiency_mean": 0.5612,
+        "rows": 120
+      },
+      "nvidia|Vulkan": {
+        "efficiency_mean": 0.4731,
+        "rows": 30
+      }
+    },
+    "version": "v1"
+  }
+}

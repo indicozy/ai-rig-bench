@@ -1,0 +1,13 @@
+{
+ "9b": [
+  "Basalt 0.8.0 with a small patch for this model size; we converted the model ourselves. capy-flash does not support this size.",
+  "SGLang uses AWQ because it cannot run NVFP4 on these cards."
+ ],
+ "27b": [
+  "mistral.rs is missing: it cannot read a number format (IQ4_XS) used in this GGUF file. SGLang uses AWQ because it cannot run NVFP4 on these cards."
+ ],
+ "qwen4": [
+  "On one GPU, part of the model stays in system RAM. vLLM, SGLang, ExLlamaV3 and the others have no bars: no suitable model file, no support, or not enough RAM.",
+  "llama.cpp Q4_K_M on one card left about 4 GB of the card free. With the card full it wrote about 42 tok/s at 4k context."
+ ]
+}

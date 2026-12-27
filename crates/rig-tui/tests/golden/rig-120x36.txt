@@ -1,0 +1,36 @@
+╭ Rig ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│GPUs                                                                                                                  │
+│GPU 0  NVIDIA GeForce RTX 5060 Ti  16 GB VRAM  temp n/a                                                               │
+│  power now 150 W · min n/a · default 180 W · max n/a                                                                 │
+│  max clocks mem n/a · sm n/a                                                                                         │
+│  PCIe gen4 x8 max · now n/a                                                                                          │
+│  active clock limits: none                                                                                           │
+│GPU 1  NVIDIA GeForce RTX 5060 Ti  16 GB VRAM  temp n/a                                                               │
+│  power now 180 W · min n/a · default 0 W · max n/a                                                                   │
+│  max clocks mem n/a · sm n/a                                                                                         │
+│  PCIe gen4 x4 max · now n/a                                                                                          │
+│  active clock limits: none                                                                                           │
+│                                                                                                                      │
+│RAM                                                                                                                   │
+│64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                                                                                    │
+│  Controller0-DIMMA1       16 GB  DDR4    rated 2933 MT/s  running 2933 MT/s                                          │
+│  Controller0-DIMMB1       32 GB  DDR4    rated 2933 MT/s  running 2933 MT/s                                          │
+│  Controller1-DIMMA1       16 GB  DDR4    rated 2933 MT/s  running 2933 MT/s                                          │
+│                                                                                                                      │
+│CPU                                                                                                                   │
+│Intel Core i7-12700K  12 cores / 20 threads                                                                           │
+│  governor powersave · turbo off · max 5000 MHz · package power limit n/a                                             │
+│                                                                                                                      │
+│Software                                                                                                              │
+│Linux   driver 580   kernel n/a                                                                                       │
+│engines: Ollama, llama.cpp   disk n/a GB free                                                                         │
+│                                                                                                                      │
+│Notes                                                                                                                 │
+│! 3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave                                  │
+│                                                                                                                      │
+│esc or q to close                                                                                                     │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

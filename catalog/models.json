@@ -1,0 +1,4915 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-15T00:40:30Z",
+ "source": "huggingface.co (api/models, resolve/main/config.json, api/models/<repo>/tree/main)",
+ "user_agent": "airig-catalog/0.1",
+ "model_count": 62,
+ "models": [
+  {
+   "hf_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 8.191,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 36,
+   "hidden_size": 4096,
+   "intermediate_size": 12288,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "DeepSeek-R1-0528-Qwen3-8B-Q3_K_M.gguf",
+      "bytes": 4124162560,
+      "shards": 1,
+      "sha256": "750c8e88c22ab8ef5f1acb6bb0eb10dc186a64b83c4e67dfe4d06a30a6fc8121"
+     },
+     "Q4_K_M": {
+      "file": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf",
+      "bytes": 5027785216,
+      "shards": 1,
+      "sha256": "a86349a4180c4e6bb43f874c29c404fa2be3f90b15509bd6d86f697dba724ec1"
+     },
+     "Q5_K_M": {
+      "file": "DeepSeek-R1-0528-Qwen3-8B-Q5_K_M.gguf",
+      "bytes": 5851113984,
+      "shards": 1,
+      "sha256": "044519a2d9821f9a91fbc8bda4eb2333180842bf56845d130e71144c11a1140e"
+     },
+     "Q6_K": {
+      "file": "DeepSeek-R1-0528-Qwen3-8B-Q6_K.gguf",
+      "bytes": 6725900800,
+      "shards": 1,
+      "sha256": "a012051e59aec617951defa167d3e3658196fe32a8842df4f2d1e2678b30ab40"
+     },
+     "Q8_0": {
+      "file": "DeepSeek-R1-0528-Qwen3-8B-Q8_0.gguf",
+      "bytes": 8709519872,
+      "shards": 1,
+      "sha256": "8d6f3bdd8853aa5af98412f2d001c4cc4d33e1ffb85a8361963e79b5573f4856"
+     }
+    },
+    "revision": "eb48357c179d34dbf515983f798dfb8752a0f261"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+  },
+  {
+   "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+   "family": "llama",
+   "architectures": [
+    "LlamaForCausalLM"
+   ],
+   "params_b": 8.03,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 32,
+   "hidden_size": 4096,
+   "intermediate_size": 14336,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 128256,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "DeepSeek-R1-Distill-Llama-8B-Q3_K_M.gguf",
+      "bytes": 4018920896,
+      "shards": 1,
+      "sha256": "b472323613ea8fd028c72ff2c85bde9ca6f162379d5651d3fe77393bb7dd1747"
+     },
+     "Q4_K_M": {
+      "file": "DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf",
+      "bytes": 4920737216,
+      "shards": 1,
+      "sha256": "0addb1339a82385bcd973186cd80d18dcc71885d45eabd899781a118d03827d9"
+     },
+     "Q5_K_M": {
+      "file": "DeepSeek-R1-Distill-Llama-8B-Q5_K_M.gguf",
+      "bytes": 5732990400,
+      "shards": 1,
+      "sha256": "dcf118abe847f21160cb87a3d44ee500f370be7f9f6d347da7e8405a9294a214"
+     },
+     "Q6_K": {
+      "file": "DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf",
+      "bytes": 6596009408,
+      "shards": 1,
+      "sha256": "403a545b2dce6dfbc3022c9613c06ce1dd80a9288ba4259bfe495e42ec015ec7"
+     },
+     "Q8_0": {
+      "file": "DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf",
+      "bytes": 8540773088,
+      "shards": 1,
+      "sha256": "8c6e3924d662d3f24a96b228a5c317510c27e91c587e71e78877ed18a875ec82"
+     }
+    },
+    "revision": "615f8936e16dfde29dcc00be71145d4d5ce8ed53"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+  },
+  {
+   "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 14.77,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 48,
+   "hidden_size": 5120,
+   "intermediate_size": 13824,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q3_K_M.gguf",
+      "bytes": 7339203744,
+      "shards": 1,
+      "sha256": "2b3ee8773eed0104717cfce14f32afcab252fa973ad76e2d7373a696e4f87820"
+     },
+     "Q4_K_M": {
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+      "bytes": 8988109984,
+      "shards": 1,
+      "sha256": "67a7933cf2ad596a393c8e13b30bc4da2d50b283e250b78554aed18817eca31c"
+     },
+     "Q5_K_M": {
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q5_K_M.gguf",
+      "bytes": 10508872864,
+      "shards": 1,
+      "sha256": "a4881d266de97cc5fedeac12ec92846b0a0c6f76da8a777eb6b6e57d5b80d644"
+     },
+     "Q6_K": {
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q6_K.gguf",
+      "bytes": 12124683424,
+      "shards": 1,
+      "sha256": "278c3d9ff5710f9e54db3b09dff5aa7c3f969526241284e36a1eb73119b30d2d"
+     },
+     "Q8_0": {
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q8_0.gguf",
+      "bytes": 15701597344,
+      "shards": 1,
+      "sha256": "9be78e224d99535ad81f192bf993bdd01f78e7cc611642b64fd545e10fdb3fc4"
+     }
+    },
+    "revision": "7b05b58b41f623e66fc74cd27b35475267b2f3e3"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+  },
+  {
+   "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 32.764,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 27648,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q3_K_M.gguf",
+      "bytes": 15935047584,
+      "shards": 1,
+      "sha256": "618f96af5fb0df73093d49ff9b611aab2ec3fe878c8fb5db9787c50a4b37a9bd"
+     },
+     "Q4_K_M": {
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf",
+      "bytes": 19851335584,
+      "shards": 1,
+      "sha256": "ca171ca03554ee20cf67ad6b540610ae7eabb95af00c0abd36bb73542e140fb5"
+     },
+     "Q5_K_M": {
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q5_K_M.gguf",
+      "bytes": 23262156704,
+      "shards": 1,
+      "sha256": "7bccf89aff91ed6ab4f870d9523b477d1a51c033fc7ec1c9e5a99fb8b95b39f5"
+     },
+     "Q6_K": {
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q6_K.gguf",
+      "bytes": 26886154144,
+      "shards": 1,
+      "sha256": "1da08f75e205e607ed6a504dfcb1006548d1182553cb0e5d755c69d5179fa57c"
+     },
+     "Q8_0": {
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q8_0.gguf",
+      "bytes": 34820884384,
+      "shards": 1,
+      "sha256": "e74588a163eb2f861e5b298c0975101cf02ec7b10784832b8feab2abbf3090a7"
+     }
+    },
+    "revision": "1938d05cc893a60f37be1dc16e7465038f4fca63"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+  },
+  {
+   "hf_id": "google/gemma-3-12b-it",
+   "family": "gemma3",
+   "architectures": [
+    "Gemma3ForConditionalGeneration"
+   ],
+   "params_b": 12.187,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 48,
+   "hidden_size": 3840,
+   "intermediate_size": 15360,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 1024,
+   "vocab_size": 262208,
+   "tie_word_embeddings": null,
+   "license": "gemma",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-3-12b-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-3-12b-it-Q3_K_M.gguf",
+      "bytes": 6008818016,
+      "shards": 1,
+      "sha256": "d8ab409bfc66b1d48ed7d651cc1a8c56fcc9b347d03aa0ee833f5654b576a885"
+     },
+     "Q4_K_M": {
+      "file": "gemma-3-12b-it-Q4_K_M.gguf",
+      "bytes": 7300778336,
+      "shards": 1,
+      "sha256": "15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff"
+     },
+     "Q5_K_M": {
+      "file": "gemma-3-12b-it-Q5_K_M.gguf",
+      "bytes": 8445036896,
+      "shards": 1,
+      "sha256": "ea6d227c4983534b4661a0ada08328c21afa07c1e3c316fb55c172776cc808b3"
+     },
+     "Q6_K": {
+      "file": "gemma-3-12b-it-Q6_K.gguf",
+      "bytes": 9660811616,
+      "shards": 1,
+      "sha256": "5a99903816f50b6b7d63fe96e1ed51d6e03c795051e99146719f3e066a863069"
+     },
+     "Q8_0": {
+      "file": "gemma-3-12b-it-Q8_0.gguf",
+      "bytes": 12510212576,
+      "shards": 1,
+      "sha256": "a774cd9c6f289a6159f4a3f92a7ebca887e15073f92016d53c3593cb440a5982"
+     }
+    },
+    "revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d"
+   },
+   "extra": {
+    "attention_bias": false,
+    "attn_logit_softcapping": null,
+    "final_logit_softcapping": null,
+    "layer_types_count": {
+     "sliding_attention": 40,
+     "full_attention": 8
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-3-12b-it"
+  },
+  {
+   "hf_id": "google/gemma-3-1b-it",
+   "family": "gemma3_text",
+   "architectures": [
+    "Gemma3ForCausalLM"
+   ],
+   "params_b": 1.0,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 26,
+   "hidden_size": 1152,
+   "intermediate_size": 6912,
+   "num_attention_heads": 4,
+   "num_key_value_heads": 1,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 32768,
+   "sliding_window": 512,
+   "vocab_size": 262144,
+   "tie_word_embeddings": null,
+   "license": "gemma",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-3-1b-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-3-1b-it-Q3_K_M.gguf",
+      "bytes": 722416160,
+      "shards": 1,
+      "sha256": "8e7b279535cdf39e322d6cdf1b10941a80807a96b851fb8aa22176425e8f9755"
+     },
+     "Q4_K_M": {
+      "file": "gemma-3-1b-it-Q4_K_M.gguf",
+      "bytes": 806058272,
+      "shards": 1,
+      "sha256": "8270790f3ab69fdfe860b7b64008d9a19986d8df7e407bb018184caa08798ebd"
+     },
+     "Q5_K_M": {
+      "file": "gemma-3-1b-it-Q5_K_M.gguf",
+      "bytes": 851345696,
+      "shards": 1,
+      "sha256": "0da75a587ce0be8ea0281d5c6453822c3c347ce524b6cc14b129fb137caa8a6a"
+     },
+     "Q6_K": {
+      "file": "gemma-3-1b-it-Q6_K.gguf",
+      "bytes": 1011738656,
+      "shards": 1,
+      "sha256": "078d867f4c0d46ba6249987a8ab80ebff766415e10899522a359a48cefd035f7"
+     },
+     "Q8_0": {
+      "file": "gemma-3-1b-it-Q8_0.gguf",
+      "bytes": 1069306400,
+      "shards": 1,
+      "sha256": "616dfb049ad14288d971d96f5ca4953fdebbf1e3cd407ad159f3bfd47090201d"
+     }
+    },
+    "revision": "f0b45be0aac41bd6a100a4b5734cad5f67255bfb"
+   },
+   "extra": {
+    "attention_bias": false,
+    "attn_logit_softcapping": null,
+    "final_logit_softcapping": null,
+    "layer_types_count": {
+     "sliding_attention": 22,
+     "full_attention": 4
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-3-1b-it"
+  },
+  {
+   "hf_id": "google/gemma-3-27b-it",
+   "family": "gemma3",
+   "architectures": [
+    "Gemma3ForConditionalGeneration"
+   ],
+   "params_b": 27.432,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 62,
+   "hidden_size": 5376,
+   "intermediate_size": 21504,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 16,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 1024,
+   "vocab_size": 262208,
+   "tie_word_embeddings": null,
+   "license": "gemma",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/gemma-3-27b-it-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-3-27b-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-3-27b-it-Q3_K_M.gguf",
+      "bytes": 13437640416,
+      "shards": 1,
+      "sha256": "420e19687b659001342275dc6712eaa96dabbc065ebee5efba265e39985e3903"
+     },
+     "Q4_K_M": {
+      "file": "gemma-3-27b-it-Q4_K_M.gguf",
+      "bytes": 16546688736,
+      "shards": 1,
+      "sha256": "f1b699659942c777bd3ec0bcb527d6ebf34ae14ca76e3af103d58d0c9cbdadee"
+     },
+     "Q5_K_M": {
+      "file": "gemma-3-27b-it-Q5_K_M.gguf",
+      "bytes": 19271675616,
+      "shards": 1,
+      "sha256": "f63ac2bd81ce436aa780e400c22cb8510820991606613aa8d97afb2bb3c862e4"
+     },
+     "Q6_K": {
+      "file": "gemma-3-27b-it-Q6_K.gguf",
+      "bytes": 22166974176,
+      "shards": 1,
+      "sha256": "844f0142c76a14a035fa38b802525c4eef447e25efb66eeabc9212a8d019900b"
+     },
+     "Q8_0": {
+      "file": "gemma-3-27b-it-Q8_0.gguf",
+      "bytes": 28707972192,
+      "shards": 1,
+      "sha256": "4f8cb99283aa9ed7926280a372e0b04224d2be0b790a03b5ad85d25a18906499"
+     }
+    },
+    "revision": "7cd0121f2530b00e42c4df952d4cad4418c0b3c1"
+   },
+   "extra": {
+    "attention_bias": false,
+    "attn_logit_softcapping": null,
+    "final_logit_softcapping": null,
+    "layer_types_count": {
+     "sliding_attention": 52,
+     "full_attention": 10
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-3-27b-it"
+  },
+  {
+   "hf_id": "google/gemma-3-4b-it",
+   "family": "gemma3",
+   "architectures": [
+    "Gemma3ForConditionalGeneration"
+   ],
+   "params_b": 4.3,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 34,
+   "hidden_size": 2560,
+   "intermediate_size": 10240,
+   "num_attention_heads": 8,
+   "num_key_value_heads": 4,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 1024,
+   "vocab_size": 262208,
+   "tie_word_embeddings": null,
+   "license": "gemma",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-3-4b-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-3-4b-it-Q3_K_M.gguf",
+      "bytes": 2098459776,
+      "shards": 1,
+      "sha256": "cd0dc2ce517f0c2764a7a7d1274c935335fa56092bb62b39e06546fb599c382d"
+     },
+     "Q4_K_M": {
+      "file": "gemma-3-4b-it-Q4_K_M.gguf",
+      "bytes": 2489894016,
+      "shards": 1,
+      "sha256": "04a43a22e8d2003deda5acc262f68ec1005fa76c735a9962a8c77042a74a7d19"
+     },
+     "Q5_K_M": {
+      "file": "gemma-3-4b-it-Q5_K_M.gguf",
+      "bytes": 2829698176,
+      "shards": 1,
+      "sha256": "974e5c2f13c321fc3258b6fbf2ce326a09d8ace511aa6846df1db62baf7df7d4"
+     },
+     "Q6_K": {
+      "file": "gemma-3-4b-it-Q6_K.gguf",
+      "bytes": 3190740096,
+      "shards": 1,
+      "sha256": "df3fb9a1449296d26258c0771d5280ceb71559ad98e2db658799a05218ed9fa1"
+     },
+     "Q8_0": {
+      "file": "gemma-3-4b-it-Q8_0.gguf",
+      "bytes": 4130402176,
+      "shards": 1,
+      "sha256": "81bf0583ab5bad155a5a3b15d155a880a1a1e4f7de2de5c06f10f64ac49f8336"
+     }
+    },
+    "revision": "5a3566e716d80f709ed7b79817eaf7733d2a1fce"
+   },
+   "extra": {
+    "attention_bias": false,
+    "attn_logit_softcapping": null,
+    "final_logit_softcapping": null,
+    "layer_types_count": {
+     "sliding_attention": 29,
+     "full_attention": 5
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-3-4b-it"
+  },
+  {
+   "hf_id": "google/gemma-4-26B-A4B-it",
+   "family": "gemma4",
+   "architectures": [
+    "Gemma4ForConditionalGeneration"
+   ],
+   "params_b": 25.806,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 4.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 128,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 30,
+   "hidden_size": 2816,
+   "intermediate_size": 2112,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": 1024,
+   "vocab_size": 262144,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+    "quants": {
+     "MXFP4_MOE": {
+      "file": "gemma-4-26B-A4B-it-MXFP4_MOE.gguf",
+      "bytes": 16551048928,
+      "shards": 1,
+      "sha256": "a8908250f2a72a5824382d488158f12b65effa24e6c6b1244e5b4818ac0a1459"
+     },
+     "Q3_K_M": {
+      "file": "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+      "bytes": 12728497888,
+      "shards": 1,
+      "sha256": "811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052"
+     },
+     "Q4_K_M": {
+      "file": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+      "bytes": 16947541728,
+      "shards": 1,
+      "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f"
+     },
+     "Q5_K_M": {
+      "file": "gemma-4-26B-A4B-it-UD-Q5_K_M.gguf",
+      "bytes": 21150365408,
+      "shards": 1,
+      "sha256": "769d386a69d43782321c1bad04d41d29a2e84b2c06e6a277cd99fd6265ec0e80"
+     },
+     "Q6_K": {
+      "file": "gemma-4-26B-A4B-it-UD-Q6_K.gguf",
+      "bytes": 23172478688,
+      "shards": 1,
+      "sha256": "76bf3eee49cca5b076b34a4b575ecd505dabc470512b46f1207b4f9da08385f0"
+     },
+     "Q8_0": {
+      "file": "gemma-4-26B-A4B-it-Q8_0.gguf",
+      "bytes": 26859861728,
+      "shards": 1,
+      "sha256": "5f7cbd0f4564e84342fc34321a09acb54b1a3da9215124e5bf444baa6dda152c"
+     }
+    },
+    "revision": "c099eb48e663fd284577b04978a94ffccb261841"
+   },
+   "extra": {
+    "global_head_dim": 512,
+    "num_global_key_value_heads": 2,
+    "attention_k_eq_v": true,
+    "moe_intermediate_size": 704,
+    "attention_bias": false,
+    "final_logit_softcapping": 30.0,
+    "layer_types_count": {
+     "sliding_attention": 25,
+     "full_attention": 5
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 2578662336,
+    "expert_bytes": 14353054720
+   }
+  },
+  {
+   "hf_id": "google/gemma-4-31B-it",
+   "family": "gemma4",
+   "architectures": [
+    "Gemma4ForConditionalGeneration"
+   ],
+   "params_b": 31.273,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 60,
+   "hidden_size": 5376,
+   "intermediate_size": 21504,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 16,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": 1024,
+   "vocab_size": 262144,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/google/gemma-4-31B-it/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-4-31B-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-4-31B-it-Q3_K_M.gguf",
+      "bytes": 14736608192,
+      "shards": 1,
+      "sha256": "d2d7a0f9117eb1a9a4b8b68bbb53c1ce5d1f602c45b9028dc12add0d0056f4fd"
+     },
+     "Q4_K_M": {
+      "file": "gemma-4-31B-it-Q4_K_M.gguf",
+      "bytes": 18323733440,
+      "shards": 1,
+      "sha256": "38bd64c852c4b460434cc7162fa9bdcf242faf86502581a754cb72956bb17f84"
+     },
+     "Q5_K_M": {
+      "file": "gemma-4-31B-it-Q5_K_M.gguf",
+      "bytes": 21658401728,
+      "shards": 1,
+      "sha256": "95192e41190ef5eb72db92b669cea0ed733049c2265a03a64ac5a080d8605958"
+     },
+     "Q6_K": {
+      "file": "gemma-4-31B-it-Q6_K.gguf",
+      "bytes": 25201486784,
+      "shards": 1,
+      "sha256": "4660692bca96f1d9d19c550641088789c8c0c25bb07965a1e2798e3cb16885fb"
+     },
+     "Q8_0": {
+      "file": "gemma-4-31B-it-Q8_0.gguf",
+      "bytes": 32635677632,
+      "shards": 1,
+      "sha256": "d5808e5874e660a85ab45b2da00c9e3b4a003621249a333772232d1a703e4d67"
+     }
+    },
+    "revision": "c1ac76e99d5513b141e8adde7288b85c3f9c32ec"
+   },
+   "extra": {
+    "global_head_dim": 512,
+    "num_global_key_value_heads": 4,
+    "attention_k_eq_v": true,
+    "attention_bias": false,
+    "final_logit_softcapping": 30.0,
+    "layer_types_count": {
+     "sliding_attention": 50,
+     "full_attention": 10
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-4-31B-it"
+  },
+  {
+   "hf_id": "google/gemma-4-E2B-it",
+   "family": "gemma4",
+   "architectures": [
+    "Gemma4ForConditionalGeneration"
+   ],
+   "params_b": 5.123,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 35,
+   "hidden_size": 1536,
+   "intermediate_size": 6144,
+   "num_attention_heads": 8,
+   "num_key_value_heads": 1,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 512,
+   "vocab_size": 262144,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/google/gemma-4-E2B-it/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-4-E2B-it-Q3_K_M.gguf",
+      "bytes": 2536786016,
+      "shards": 1,
+      "sha256": "086e2f5ba85057f8f19712e3160a644728f74f323c9feeac4cd73fab11b43085"
+     },
+     "Q4_K_M": {
+      "file": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "bytes": 3106738272,
+      "shards": 1,
+      "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8"
+     },
+     "Q5_K_M": {
+      "file": "gemma-4-E2B-it-Q5_K_M.gguf",
+      "bytes": 3356037216,
+      "shards": 1,
+      "sha256": "90293b8cdaf9c973012bf4df8a1e92bde7d74ad66a4fe56cf905ccd563d660c5"
+     },
+     "Q6_K": {
+      "file": "gemma-4-E2B-it-Q6_K.gguf",
+      "bytes": 4501721184,
+      "shards": 1,
+      "sha256": "f7b8980ecc1c115898fd8d9a3d421d90becbac984194a44b478669c26815843d"
+     },
+     "Q8_0": {
+      "file": "gemma-4-E2B-it-Q8_0.gguf",
+      "bytes": 5048352864,
+      "shards": 1,
+      "sha256": "605d3c2647d7c58c1e4b5375ccb5702acf94c2611b4c8d4877812f8fdd32d053"
+     }
+    },
+    "revision": "0314792d7f1f7e229411f620751375812bb9faf2"
+   },
+   "extra": {
+    "global_head_dim": 512,
+    "num_global_key_value_heads": null,
+    "attention_k_eq_v": false,
+    "attention_bias": false,
+    "final_logit_softcapping": 30.0,
+    "layer_types_count": {
+     "sliding_attention": 28,
+     "full_attention": 7
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-4-E2B-it"
+  },
+  {
+   "hf_id": "google/gemma-4-E4B-it",
+   "family": "gemma4",
+   "architectures": [
+    "Gemma4ForConditionalGeneration"
+   ],
+   "params_b": 7.996,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 42,
+   "hidden_size": 2560,
+   "intermediate_size": 10240,
+   "num_attention_heads": 8,
+   "num_key_value_heads": 2,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 512,
+   "vocab_size": 262144,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/google/gemma-4-E4B-it/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gemma-4-E4B-it-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gemma-4-E4B-it-Q3_K_M.gguf",
+      "bytes": 4058137728,
+      "shards": 1,
+      "sha256": "0980898d0e7d9c75cea05141bf4010393312101ef6cf5b31f8197e0de18655f4"
+     },
+     "Q4_K_M": {
+      "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "bytes": 4977171584,
+      "shards": 1,
+      "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87"
+     },
+     "Q5_K_M": {
+      "file": "gemma-4-E4B-it-Q5_K_M.gguf",
+      "bytes": 5481798784,
+      "shards": 1,
+      "sha256": "a5d6e634db151368d2caa4270fd32ab604d96c2d1291950586989f46d8e17d36"
+     },
+     "Q6_K": {
+      "file": "gemma-4-E4B-it-Q6_K.gguf",
+      "bytes": 7074929792,
+      "shards": 1,
+      "sha256": "fd83f3ef44d22e00ff0f638753dde9a66a83e8ccf79c11024f47d383c489531b"
+     },
+     "Q8_0": {
+      "file": "gemma-4-E4B-it-Q8_0.gguf",
+      "bytes": 8192953472,
+      "shards": 1,
+      "sha256": "f8854aa4480df62585a279e7ca0a881554fc18a41c59c4f62642d16a2ae47012"
+     }
+    },
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3"
+   },
+   "extra": {
+    "global_head_dim": 512,
+    "num_global_key_value_heads": null,
+    "attention_k_eq_v": false,
+    "attention_bias": false,
+    "final_logit_softcapping": 30.0,
+    "layer_types_count": {
+     "sliding_attention": 35,
+     "full_attention": 7
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/google/gemma-4-E4B-it"
+  },
+  {
+   "hf_id": "HuggingFaceTB/SmolLM3-3B",
+   "family": "smollm3",
+   "architectures": [
+    "SmolLM3ForCausalLM"
+   ],
+   "params_b": 3.075,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 36,
+   "hidden_size": 2048,
+   "intermediate_size": 11008,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 65536,
+   "sliding_window": null,
+   "vocab_size": 128256,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/SmolLM3-3B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "SmolLM3-3B-Q3_K_M.gguf",
+      "bytes": 1571070496,
+      "shards": 1,
+      "sha256": "d9709768b02f4952ddea7481e34c0950a98a41229b1653d5a4476f7cf525f815"
+     },
+     "Q4_K_M": {
+      "file": "SmolLM3-3B-Q4_K_M.gguf",
+      "bytes": 1915306528,
+      "shards": 1,
+      "sha256": "4de907d2d388a5508fb7cb443a06effe14cce3518b0a78d3bdd9e74d9edce989"
+     },
+     "Q5_K_M": {
+      "file": "SmolLM3-3B-Q5_K_M.gguf",
+      "bytes": 2213757472,
+      "shards": 1,
+      "sha256": "b8018a9870aa26be4f61f7b8bbc100c11750104b27de3578cc39f2f88cc8b229"
+     },
+     "Q6_K": {
+      "file": "SmolLM3-3B-Q6_K.gguf",
+      "bytes": 2530861600,
+      "shards": 1,
+      "sha256": "e11c5af94a7beb95dc1352f8395d47a50ea12d017f979e29945b08e496f9096b"
+     },
+     "Q8_0": {
+      "file": "SmolLM3-3B-Q8_0.gguf",
+      "bytes": 3275575840,
+      "shards": 1,
+      "sha256": "5bd828e684d883459a03ce1eec9dc9044345c6da64075d9ae7e890dedc68de28"
+     }
+    },
+    "revision": "a7bc17204c8a326d6bd6e466e076959eddae2025"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false,
+    "layer_types_count": {
+     "full_attention": 36
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+  },
+  {
+   "hf_id": "ibm-granite/granite-4.0-h-small",
+   "family": "granitemoehybrid",
+   "architectures": [
+    "GraniteMoeHybridForCausalLM"
+   ],
+   "params_b": 32.207,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": 72,
+   "num_experts_per_tok": 10,
+   "num_hidden_layers": 40,
+   "hidden_size": 4096,
+   "intermediate_size": 768,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 100352,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/ibm-granite/granite-4.0-h-small/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/granite-4.0-h-small-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "granite-4.0-h-small-Q3_K_M.gguf",
+      "bytes": 15490280352,
+      "shards": 1,
+      "sha256": "63b12fd01bd0ed3fc4437f5f5ea6dfd1834501217fa710af5850898fc6a61cf3"
+     },
+     "Q4_K_M": {
+      "file": "granite-4.0-h-small-Q4_K_M.gguf",
+      "bytes": 19571977120,
+      "shards": 1,
+      "sha256": "b61f1ad43e8ce9af0fa68251a4c6df6ee633ec377c0b7601d9123f31d2b7fce5"
+     },
+     "Q5_K_M": {
+      "file": "granite-4.0-h-small-Q5_K_M.gguf",
+      "bytes": 22949964704,
+      "shards": 1,
+      "sha256": "6f81cbe9dac79383cea4417b166c523bac92ded39c8e34f327532589560e0191"
+     },
+     "Q6_K": {
+      "file": "granite-4.0-h-small-Q6_K.gguf",
+      "bytes": 26529000352,
+      "shards": 1,
+      "sha256": "a277cc07c3bae0513f493fecceefca38776e733befeb30bf0e3cc3029caf4ff8"
+     },
+     "Q8_0": {
+      "file": "granite-4.0-h-small-Q8_0.gguf",
+      "bytes": 34264886176,
+      "shards": 1,
+      "sha256": "5da614248c4874750f8150a73e885e37c6f9ab423e8bbc1ad8242abf9997e8f1"
+     }
+    },
+    "revision": "4e408856bc7365edd7ea293f376b99bef81a45f4"
+   },
+   "extra": {
+    "attention_bias": false,
+    "layer_types_count": {
+     "mamba": 36,
+     "attention": 4
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/ibm-granite/granite-4.0-h-small",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 3112298496,
+    "expert_bytes": 16456089600
+   }
+  },
+  {
+   "hf_id": "ibm-granite/granite-4.1-30b",
+   "family": "granite",
+   "architectures": [
+    "GraniteForCausalLM"
+   ],
+   "params_b": 28.866,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 4096,
+   "intermediate_size": 32768,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 100352,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/ibm-granite/granite-4.1-30b/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/granite-4.1-30b-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "granite-4.1-30b-Q3_K_M.gguf",
+      "bytes": 13956540352,
+      "shards": 1,
+      "sha256": "cfc468edaf5534dd6a4dc109ca879fc57c0f1204a480a6a1904f895bc60d3fc1"
+     },
+     "Q4_K_M": {
+      "file": "granite-4.1-30b-Q4_K_M.gguf",
+      "bytes": 17490241472,
+      "shards": 1,
+      "sha256": "fe10086814c28839f5f3c5a1b9de20b8f81e5c60939a65971ca67c15dd3d25c2"
+     },
+     "Q5_K_M": {
+      "file": "granite-4.1-30b-Q5_K_M.gguf",
+      "bytes": 20493363136,
+      "shards": 1,
+      "sha256": "4e3a1c257a8c048776d679751395a666eaa3f671f5b33fea184884c65196862c"
+     },
+     "Q6_K": {
+      "file": "granite-4.1-30b-Q6_K.gguf",
+      "bytes": 23684179904,
+      "shards": 1,
+      "sha256": "216ec61037f1302bc3ccc9fa371faf0b5e3eae6fbe329c277fa1dad7bbe735d6"
+     },
+     "Q8_0": {
+      "file": "granite-4.1-30b-Q8_0.gguf",
+      "bytes": 30674970560,
+      "shards": 1,
+      "sha256": "91757ee4f434693eddb901a67afec5d6f85c130cd0dbf64309b13f2b3195a4a8"
+     }
+    },
+    "revision": "6cb34f31b11ca4c1433de1af7391dac46de4e666"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/ibm-granite/granite-4.1-30b"
+  },
+  {
+   "hf_id": "ibm-granite/granite-4.1-8b",
+   "family": "granite",
+   "architectures": [
+    "GraniteForCausalLM"
+   ],
+   "params_b": 8.792,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 4096,
+   "intermediate_size": 12800,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 100352,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/ibm-granite/granite-4.1-8b/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/granite-4.1-8b-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "granite-4.1-8b-Q3_K_M.gguf",
+      "bytes": 4347049344,
+      "shards": 1,
+      "sha256": "170d197f021db40ac208a1327fa305f7b299fff00138d7dc0a6e98a630bee88b"
+     },
+     "Q4_K_M": {
+      "file": "granite-4.1-8b-Q4_K_M.gguf",
+      "bytes": 5347915136,
+      "shards": 1,
+      "sha256": "0f45c1af986e9900bb3b6ba46a25937e1bb80426935bc242d88c9ca90e9f5c88"
+     },
+     "Q5_K_M": {
+      "file": "granite-4.1-8b-Q5_K_M.gguf",
+      "bytes": 6253884800,
+      "shards": 1,
+      "sha256": "4449463ec311c289a0d084aa9f95b8b7289bce7aa2959726e755c71614834cd4"
+     },
+     "Q6_K": {
+      "file": "granite-4.1-8b-Q6_K.gguf",
+      "bytes": 7216477568,
+      "shards": 1,
+      "sha256": "17faed942e1363e0deda704068b698c6ab411899b4756cd96471168db272ec63"
+     },
+     "Q8_0": {
+      "file": "granite-4.1-8b-Q8_0.gguf",
+      "bytes": 9345611136,
+      "shards": 1,
+      "sha256": "ac2ad3e017fa98aecac34ac8b5d6996faca82919030cea4fcd6bb1444e82edda"
+     }
+    },
+    "revision": "6f9671f73eb03273bc09319194b8a4e810e03a8f"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/ibm-granite/granite-4.1-8b"
+  },
+  {
+   "hf_id": "LGAI-EXAONE/EXAONE-4.0-32B",
+   "family": "exaone4",
+   "architectures": [
+    "Exaone4ForCausalLM"
+   ],
+   "params_b": 32.003,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 27392,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 4096,
+   "vocab_size": 102400,
+   "tie_word_embeddings": false,
+   "license": "other",
+   "gated": false,
+   "config_source": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B/resolve/main/config.json",
+   "gguf": null,
+   "extra": {
+    "layer_types_count": {
+     "sliding_attention": 48,
+     "full_attention": 16
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "family": "llama",
+   "architectures": [
+    "LlamaForCausalLM"
+   ],
+   "params_b": 8.03,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 32,
+   "hidden_size": 4096,
+   "intermediate_size": 14336,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 128256,
+   "tie_word_embeddings": false,
+   "license": "llama3.1",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/Llama-3.1-8B-Instruct-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Llama-3.1-8B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Llama-3.1-8B-Instruct-Q3_K_M.gguf",
+      "bytes": 4018922880,
+      "shards": 1,
+      "sha256": "71daf40611ec04009c25d81764dc242abcc2d991c801a60f58c19ad856c500fd"
+     },
+     "Q4_K_M": {
+      "file": "Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "bytes": 4920739200,
+      "shards": 1,
+      "sha256": "b3bdbf23b47d7e6bb791c99b206deb169cd5a96362a9e3399028df2faacdc506"
+     },
+     "Q5_K_M": {
+      "file": "Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+      "bytes": 5732992384,
+      "shards": 1,
+      "sha256": "bc945542131dc588ba0b896701311add406a229104125f7ee2786d95a21df949"
+     },
+     "Q6_K": {
+      "file": "Llama-3.1-8B-Instruct-Q6_K.gguf",
+      "bytes": 6596011392,
+      "shards": 1,
+      "sha256": "61feef661e081cbe00f1c8cc0d5565d0884c651491a908bdc1124f580eb9ae41"
+     }
+    },
+    "revision": "600b0020115fd6b17f0752848fe7b5a1be686bcd"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.2-1B-Instruct",
+   "family": "llama",
+   "architectures": [
+    "LlamaForCausalLM"
+   ],
+   "params_b": 1.236,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 16,
+   "hidden_size": 2048,
+   "intermediate_size": 8192,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 64,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 128256,
+   "tie_word_embeddings": true,
+   "license": "llama3.2",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/Llama-3.2-1B-Instruct-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Llama-3.2-1B-Instruct-Q3_K_M.gguf",
+      "bytes": 690843680,
+      "shards": 1,
+      "sha256": "38b98a4abebe441bbb52c6364a79abe026593516df25424e0ef2410d38db715e"
+     },
+     "Q4_K_M": {
+      "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+      "bytes": 807694368,
+      "shards": 1,
+      "sha256": "3f5a22426976ab26cfe84dba63c1d08391717abb1af893e10f1b2968d862dcc1"
+     },
+     "Q5_K_M": {
+      "file": "Llama-3.2-1B-Instruct-Q5_K_M.gguf",
+      "bytes": 911503392,
+      "shards": 1,
+      "sha256": "69dce91345442121eb3195370337eefa02cf076c7d84bd39adc0ce9552ccdfef"
+     },
+     "Q6_K": {
+      "file": "Llama-3.2-1B-Instruct-Q6_K.gguf",
+      "bytes": 1021800480,
+      "shards": 1,
+      "sha256": "663ac8413e6d64a1412840c76bd1300ac19293454ae6802ff3c9b5543f93b531"
+     },
+     "Q8_0": {
+      "file": "Llama-3.2-1B-Instruct-Q8_0.gguf",
+      "bytes": 1321082528,
+      "shards": 1,
+      "sha256": "3f87a880027e7b9ea8e0da9e4009584336f352af444a0e6e5c20721ac4c7ffd1"
+     }
+    },
+    "revision": "b69aef112e9f895e6f98d7ae0949f72ff09aa401"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.2-3B-Instruct",
+   "family": "llama",
+   "architectures": [
+    "LlamaForCausalLM"
+   ],
+   "params_b": 3.213,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 28,
+   "hidden_size": 3072,
+   "intermediate_size": 8192,
+   "num_attention_heads": 24,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 128256,
+   "tie_word_embeddings": true,
+   "license": "llama3.2",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/Llama-3.2-3B-Instruct-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Llama-3.2-3B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Llama-3.2-3B-Instruct-Q3_K_M.gguf",
+      "bytes": 1687159232,
+      "shards": 1,
+      "sha256": "aa48f1dfafebc0bd0631ffff625804e3641f5e61e8c91c465a556195fbd80376"
+     },
+     "Q4_K_M": {
+      "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "bytes": 2019377600,
+      "shards": 1,
+      "sha256": "6c99cc00ae910f6a532a80022cb4bc1939094527a089c29294b841c0bd87f74d"
+     },
+     "Q5_K_M": {
+      "file": "Llama-3.2-3B-Instruct-Q5_K_M.gguf",
+      "bytes": 2322153920,
+      "shards": 1,
+      "sha256": "8d422c0d21ed241ed701e2a5d4a1d2b580b0d406ba8b3e09605ffe980f2836ed"
+     },
+     "Q6_K": {
+      "file": "Llama-3.2-3B-Instruct-Q6_K.gguf",
+      "bytes": 2643853760,
+      "shards": 1,
+      "sha256": "a48f9d72a278835e0b0c00c6c115a3edd1703f5f15713b5f3194bc8b392ea631"
+     },
+     "Q8_0": {
+      "file": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+      "bytes": 3421898816,
+      "shards": 1,
+      "sha256": "f34112a11b7dad74ab517dedf6dcf00d624c9adac2dc0c72c719ca0478554ef2"
+     }
+    },
+    "revision": "e7d0997e49c9cb00d88b4c1a6a16aa894b0bbc31"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.3-70B-Instruct",
+   "family": "llama",
+   "architectures": [
+    "LlamaForCausalLM"
+   ],
+   "params_b": 70.554,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 80,
+   "hidden_size": 8192,
+   "intermediate_size": 28672,
+   "num_attention_heads": 64,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 128256,
+   "tie_word_embeddings": false,
+   "license": "llama3.3",
+   "gated": "manual",
+   "config_source": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Llama-3.3-70B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Llama-3.3-70B-Instruct-Q3_K_M.gguf",
+      "bytes": 34267499104,
+      "shards": 1,
+      "sha256": "7f13297f95a1d2284c5d5b90e2cf3ba6b33f97b408d2af43a89ff3a42178a2f1"
+     },
+     "Q4_K_M": {
+      "file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+      "bytes": 42520398432,
+      "shards": 1,
+      "sha256": "d7f4f209208f984fe95af82d014171f9d05427029746b1ae08297f102a6ddee4"
+     },
+     "Q5_K_M": {
+      "file": "Llama-3.3-70B-Instruct-Q5_K_M.gguf",
+      "bytes": 49949821536,
+      "shards": 1,
+      "sha256": "ea8c6991077c3663b683d61eb166408bda4bba57cf890999a6e08ad6927e9fbf"
+     },
+     "Q6_K": {
+      "file": "Llama-3.3-70B-Instruct-Q6_K/Llama-3.3-70B-Instruct-Q6_K-00001-of-00002.gguf",
+      "bytes": 57888147872,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Llama-3.3-70B-Instruct-Q6_K/Llama-3.3-70B-Instruct-Q6_K-00001-of-00002.gguf",
+        "bytes": 29933778496,
+        "sha256": "77ebb031649ac7a16b89b4078feb197d56a61941b703a980233069a2670c811b"
+       },
+       {
+        "file": "Llama-3.3-70B-Instruct-Q6_K/Llama-3.3-70B-Instruct-Q6_K-00002-of-00002.gguf",
+        "bytes": 27954369376,
+        "sha256": "f50428a8c9912e949f5273174e66c9febdc7cd21617595de2dc0e5c9df536434"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf",
+      "bytes": 74975054240,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf",
+        "bytes": 39808940448,
+        "sha256": "4a051d70a5423eaa4dec3175faa6aca7d018490474fc2fc0cd9f032f0c8c2e18"
+       },
+       {
+        "file": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00002-of-00002.gguf",
+        "bytes": 35166113792,
+        "sha256": "f6333edfc153871aec562d490442331dcfff018396eae34908dd18853662f65d"
+       }
+      ]
+     }
+    },
+    "revision": "8f14c5c5d06fca109ff16f94496147a8479711de"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+  },
+  {
+   "hf_id": "microsoft/phi-4",
+   "family": "phi3",
+   "architectures": [
+    "Phi3ForCausalLM"
+   ],
+   "params_b": 14.66,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 5120,
+   "intermediate_size": 17920,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 10,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 16384,
+   "sliding_window": null,
+   "vocab_size": 100352,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/microsoft/phi-4/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/phi-4-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "phi-4-Q3_K_M.gguf",
+      "bytes": 7190834752,
+      "shards": 1,
+      "sha256": "128562e8e0f3bc3d05dbbdb6065995e1436ba91e6e260f368ae56865edea7ef5"
+     },
+     "Q4_K_M": {
+      "file": "phi-4-Q4_K_M.gguf",
+      "bytes": 8890306112,
+      "shards": 1,
+      "sha256": "01e1f25b3e6931054c6c2227b06f4969828434eebc299e8e171f55dab6814485"
+     },
+     "Q5_K_M": {
+      "file": "phi-4-Q5_K_M.gguf",
+      "bytes": 10412707392,
+      "shards": 1,
+      "sha256": "6eae537ae21292e8c8092dafe423ac019c1b5c210b39007f16b7b03b8194673c"
+     },
+     "Q6_K": {
+      "file": "phi-4-Q6_K.gguf",
+      "bytes": 12030258752,
+      "shards": 1,
+      "sha256": "71c576487f2ce6a72c2d4999ce7aad23236680b201cda02df67991c772dedaed"
+     },
+     "Q8_0": {
+      "file": "phi-4-Q8_0.gguf",
+      "bytes": 15580507712,
+      "shards": 1,
+      "sha256": "f7c4d1a18c24db12b981c6956581e3daac9bee064a373a46bd5e6ecbc2471b6d"
+     }
+    },
+    "revision": "5110b7771e8166d5530e73346a15aea096a8cb99"
+   },
+   "extra": {
+    "attention_bias": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/microsoft/phi-4"
+  },
+  {
+   "hf_id": "microsoft/Phi-4-mini-instruct",
+   "family": "phi3",
+   "architectures": [
+    "Phi3ForCausalLM"
+   ],
+   "params_b": 3.836,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 32,
+   "hidden_size": 3072,
+   "intermediate_size": 8192,
+   "num_attention_heads": 24,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 131072,
+   "sliding_window": 262144,
+   "vocab_size": 200064,
+   "tie_word_embeddings": true,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Phi-4-mini-instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Phi-4-mini-instruct-Q3_K_M.gguf",
+      "bytes": 2117532640,
+      "shards": 1,
+      "sha256": "8eb40b196ca664365bb0012eac556e9700345fcf68b41cfc35e8bf4a47687653"
+     },
+     "Q4_K_M": {
+      "file": "Phi-4-mini-instruct-Q4_K_M.gguf",
+      "bytes": 2491874272,
+      "shards": 1,
+      "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a"
+     },
+     "Q5_K_M": {
+      "file": "Phi-4-mini-instruct-Q5_K_M.gguf",
+      "bytes": 2848127968,
+      "shards": 1,
+      "sha256": "b5a981febb25f218762d52411f5a4af6aad8b3a203bb1004a576545350ad08e3"
+     },
+     "Q6_K": {
+      "file": "Phi-4-mini-instruct-Q6_K.gguf",
+      "bytes": 3155622880,
+      "shards": 1,
+      "sha256": "72b8446a3db55617950bef48d296659050867cca41bd7a7be4622010c9589400"
+     }
+    },
+    "revision": "78eb92a46fc37e6b524df991ed9aca9bc6aa7b80"
+   },
+   "extra": {
+    "attention_bias": false,
+    "partial_rotary_factor": 0.75
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+  },
+  {
+   "hf_id": "microsoft/Phi-4-reasoning",
+   "family": "phi3",
+   "architectures": [
+    "Phi3ForCausalLM"
+   ],
+   "params_b": 14.66,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 5120,
+   "intermediate_size": 17920,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 10,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": null,
+   "vocab_size": 100352,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Phi-4-reasoning-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "phi-4-reasoning-Q3_K_M.gguf",
+      "bytes": 7363271968,
+      "shards": 1,
+      "sha256": "d3bbbe04bd0ce7c2a02869eb98ac4db374713a2135300393b1cd3aacba244eb2"
+     },
+     "Q4_K_M": {
+      "file": "phi-4-reasoning-Q4_K_M.gguf",
+      "bytes": 9053117728,
+      "shards": 1,
+      "sha256": "960d3870b218f91116c55bf81dc313e6cdbce31b1047bb2bc8bc7ea47899b032"
+     },
+     "Q5_K_M": {
+      "file": "phi-4-reasoning-Q5_K_M.gguf",
+      "bytes": 10604191008,
+      "shards": 1,
+      "sha256": "44be21c9f051db243cee7864ad0226edbf7e36a3a4596208d0715b65c3d55568"
+     },
+     "Q6_K": {
+      "file": "phi-4-reasoning-Q6_K.gguf",
+      "bytes": 12030254368,
+      "shards": 1,
+      "sha256": "0dcf7f514398143eae035dc8d04cd746db4711ea6a87f58fa5ae1552f6d4674b"
+     },
+     "Q8_0": {
+      "file": "phi-4-reasoning-Q8_0.gguf",
+      "bytes": 15580503328,
+      "shards": 1,
+      "sha256": "36268b933686348ec2a984d65fe46dfd572dd1f26f29235e3306d2fb699470bd"
+     }
+    },
+    "revision": "4c494568ce4da7215fc0318e624210000c0b9604"
+   },
+   "extra": {
+    "attention_bias": false,
+    "partial_rotary_factor": 1.0
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/microsoft/Phi-4-reasoning"
+  },
+  {
+   "hf_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "family": "mistral3",
+   "architectures": [
+    "Mistral3ForConditionalGeneration"
+   ],
+   "params_b": 24.011,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 5120,
+   "intermediate_size": 32768,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 393216,
+   "sliding_window": null,
+   "vocab_size": 131072,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Devstral-Small-2-24B-Instruct-2512-Q3_K_M.gguf",
+      "bytes": 11474619552,
+      "shards": 1,
+      "sha256": "53466aa3e486e6f0068c2593d12aeb15fb079c1dfe443ab922c468c39761bd16"
+     },
+     "Q4_K_M": {
+      "file": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+      "bytes": 14334446752,
+      "shards": 1,
+      "sha256": "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496"
+     },
+     "Q5_K_M": {
+      "file": "Devstral-Small-2-24B-Instruct-2512-Q5_K_M.gguf",
+      "bytes": 16764521632,
+      "shards": 1,
+      "sha256": "2da6ca6c4ae387aa7f3f2f4a67bb3e1ca570ce0c69c21e26b8695e75172443b0"
+     },
+     "Q6_K": {
+      "file": "Devstral-Small-2-24B-Instruct-2512-Q6_K.gguf",
+      "bytes": 19346476192,
+      "shards": 1,
+      "sha256": "b04b3e19730d7a1e19530f40b947b69c028b090cb7c58c1515cf1fc2ece5f821"
+     },
+     "Q8_0": {
+      "file": "Devstral-Small-2-24B-Instruct-2512-Q8_0.gguf",
+      "bytes": 25055317152,
+      "shards": 1,
+      "sha256": "0760502e9228234f6cfa843f8870b8fc91c46a13664cf766c639229cccc80866"
+     }
+    },
+    "revision": "6e458b8add42681bfd023de5eab93637694aaf82"
+   },
+   "extra": {},
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+  },
+  {
+   "hf_id": "mistralai/Ministral-3-14B-Instruct-2512",
+   "family": "mistral3",
+   "architectures": [
+    "Mistral3ForConditionalGeneration"
+   ],
+   "params_b": 13.945,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 5120,
+   "intermediate_size": 16384,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 131072,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Ministral-3-14B-Instruct-2512-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Ministral-3-14B-Instruct-2512-Q3_K_M.gguf",
+      "bytes": 6682096320,
+      "shards": 1,
+      "sha256": "a7f595fd4a6923b59249ae4c83c2fd19fd92405538b571533dfd3c056fb565cc"
+     },
+     "Q4_K_M": {
+      "file": "Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+      "bytes": 8239067840,
+      "shards": 1,
+      "sha256": "76ce697c065f2e40f1e8e958118b02cab38e2c10a6015f7d7908036a292dc8c8"
+     },
+     "Q5_K_M": {
+      "file": "Ministral-3-14B-Instruct-2512-Q5_K_M.gguf",
+      "bytes": 9620566720,
+      "shards": 1,
+      "sha256": "4b97b4b19859f3959e9f80367bcb0ec31a3ab27ace99e37d9220dbebf09f3da9"
+     },
+     "Q6_K": {
+      "file": "Ministral-3-14B-Instruct-2512-Q6_K.gguf",
+      "bytes": 11088409280,
+      "shards": 1,
+      "sha256": "4052c1aa81dee9151efc51ccdc90de584e926bac487b5098f296fb440d990c73"
+     },
+     "Q8_0": {
+      "file": "Ministral-3-14B-Instruct-2512-Q8_0.gguf",
+      "bytes": 14359311040,
+      "shards": 1,
+      "sha256": "29b33688b32cd953d330554b1ef36e84ed1d37043d6ac805c842c43bfbd0f0da"
+     }
+    },
+    "revision": "9b948841b705cc11285ff274b84ba6c885908b19"
+   },
+   "extra": {},
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+  },
+  {
+   "hf_id": "mistralai/Ministral-3-3B-Instruct-2512",
+   "family": "mistral3",
+   "architectures": [
+    "Mistral3ForConditionalGeneration"
+   ],
+   "params_b": 3.849,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 26,
+   "hidden_size": 3072,
+   "intermediate_size": 9216,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 131072,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Ministral-3-3B-Instruct-2512-Q3_K_M.gguf",
+      "bytes": 1795552544,
+      "shards": 1,
+      "sha256": "91489d8d75b0a9e682e2f17ab9f25260ab935cddf6edc8f3510b8c691993c5d5"
+     },
+     "Q4_K_M": {
+      "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "bytes": 2146497824,
+      "shards": 1,
+      "sha256": "fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4"
+     },
+     "Q5_K_M": {
+      "file": "Ministral-3-3B-Instruct-2512-Q5_K_M.gguf",
+      "bytes": 2473653536,
+      "shards": 1,
+      "sha256": "8f208f4a8785aa1bdd8b506e36b036ac60c7f7a7fb144e3353781c74c58a33db"
+     },
+     "Q6_K": {
+      "file": "Ministral-3-3B-Instruct-2512-Q6_K.gguf",
+      "bytes": 2821256480,
+      "shards": 1,
+      "sha256": "ca22c676b97aad1d50952416f44ddd6d8130e24c11c474aed5e8865dd7e35297"
+     },
+     "Q8_0": {
+      "file": "Ministral-3-3B-Instruct-2512-Q8_0.gguf",
+      "bytes": 3651679520,
+      "shards": 1,
+      "sha256": "920163471715241a9d99367d507e2ad94d1ebc34d0d169d25e5d97a49ec72556"
+     }
+    },
+    "revision": "7564922f37fa5bbb62b87f09a55c12f1f91d7a6a"
+   },
+   "extra": {},
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+  },
+  {
+   "hf_id": "mistralai/Ministral-3-8B-Instruct-2512",
+   "family": "mistral3",
+   "architectures": [
+    "Mistral3ForConditionalGeneration"
+   ],
+   "params_b": 8.918,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 34,
+   "hidden_size": 4096,
+   "intermediate_size": 14336,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 131072,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Ministral-3-8B-Instruct-2512-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Ministral-3-8B-Instruct-2512-Q3_K_M.gguf",
+      "bytes": 4242052640,
+      "shards": 1,
+      "sha256": "1436595b3d6e6d6d6eeb9e194b435cf51218901f4ac3f4d3447ec7f80b4f5b7d"
+     },
+     "Q4_K_M": {
+      "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+      "bytes": 5198386720,
+      "shards": 1,
+      "sha256": "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"
+     },
+     "Q5_K_M": {
+      "file": "Ministral-3-8B-Instruct-2512-Q5_K_M.gguf",
+      "bytes": 6058743328,
+      "shards": 1,
+      "sha256": "5cab98d37c333fb4c59dabf7d2467e10d1dd6c7478e3db2284705b59bc6f10f8"
+     },
+     "Q6_K": {
+      "file": "Ministral-3-8B-Instruct-2512-Q6_K.gguf",
+      "bytes": 6972872224,
+      "shards": 1,
+      "sha256": "c2d0939ba8c980b445097ed00bd3029cfbb937185f3c9a31e26fb62f332c134b"
+     },
+     "Q8_0": {
+      "file": "Ministral-3-8B-Instruct-2512-Q8_0.gguf",
+      "bytes": 9028867616,
+      "shards": 1,
+      "sha256": "7fce9a253a25197d72ccc5898fe0789ac7fc7e17cbe7a62560b304163a894a92"
+     }
+    },
+    "revision": "3731507ec3e867db16d620f73e14d689125758f4"
+   },
+   "extra": {},
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+  },
+  {
+   "hf_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "family": "mistral3",
+   "architectures": [
+    "Mistral3ForConditionalGeneration"
+   ],
+   "params_b": 24.011,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 5120,
+   "intermediate_size": 32768,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 131072,
+   "tie_word_embeddings": null,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf",
+      "bytes": 11474095648,
+      "shards": 1,
+      "sha256": "830d8937494e80e64b0ab03ed69a7f29b80dbe5c4d0656517be6620f231a3fdd"
+     },
+     "Q4_K_M": {
+      "file": "Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf",
+      "bytes": 14333922848,
+      "shards": 1,
+      "sha256": "a3cc56310807ed0d145eaf9f018ccda9ae7ad8edb41ec870aa2454b0d4700b3c"
+     },
+     "Q5_K_M": {
+      "file": "Mistral-Small-3.2-24B-Instruct-2506-Q5_K_M.gguf",
+      "bytes": 16763997728,
+      "shards": 1,
+      "sha256": "423446013d1d9a63eb09d84f9d4fe0a1a81b57b6530260afd07a070b4e74845a"
+     },
+     "Q6_K": {
+      "file": "Mistral-Small-3.2-24B-Instruct-2506-Q6_K.gguf",
+      "bytes": 19345952288,
+      "shards": 1,
+      "sha256": "e92f341791f7da41021d9ae7fac00a1c02aa007a09cb2ecabea748f73a206217"
+     },
+     "Q8_0": {
+      "file": "Mistral-Small-3.2-24B-Instruct-2506-Q8_0.gguf",
+      "bytes": 25054793248,
+      "shards": 1,
+      "sha256": "b2a40e5ef4eab8837d0462c303e8147ec754e2963e41916b551107d2b0ca6527"
+     }
+    },
+    "revision": "b750ec2299225e492f1bd27cab88a0a595fa848f"
+   },
+   "extra": {},
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+  },
+  {
+   "hf_id": "mistralai/Mistral-Small-4-119B-2603",
+   "family": "mistral3",
+   "architectures": [
+    "Mistral3ForConditionalGeneration"
+   ],
+   "params_b": 119.401,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": 128,
+   "num_experts_per_tok": 4,
+   "num_hidden_layers": 36,
+   "hidden_size": 4096,
+   "intermediate_size": 12288,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 32,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 1048576,
+   "sliding_window": null,
+   "vocab_size": 131072,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Mistral-Small-4-119B-2603-GGUF",
+    "quants": {
+     "MXFP4_MOE": {
+      "file": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00001-of-00003.gguf",
+      "bytes": 71812829184,
+      "shards": 3,
+      "files": [
+       {
+        "file": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00001-of-00003.gguf",
+        "bytes": 7875616,
+        "sha256": "a46511af19832459a6a967c5a259d5b824c808017d33683d281fa0144c690009"
+       },
+       {
+        "file": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00002-of-00003.gguf",
+        "bytes": 48912374208,
+        "sha256": "89ab81ea411fff16829a2b79632225f844ca4b4386d5c5d25f1bc7d8d418a484"
+       },
+       {
+        "file": "MXFP4_MOE/Mistral-Small-4-119B-2603-MXFP4_MOE-00003-of-00003.gguf",
+        "bytes": 22892579360,
+        "sha256": "492313b6d897651cf917968d2e3b5ee66793a20cb35144752ffe7ca560679743"
+       }
+      ]
+     },
+     "Q3_K_M": {
+      "file": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00001-of-00003.gguf",
+      "bytes": 54372913152,
+      "shards": 3,
+      "files": [
+       {
+        "file": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00001-of-00003.gguf",
+        "bytes": 7875616,
+        "sha256": "ee3687eae34a3fb7069941925e165295c0e1cb6949fd8917f7b9251d6cac3983"
+       },
+       {
+        "file": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00002-of-00003.gguf",
+        "bytes": 49730924896,
+        "sha256": "72db18ed0285761398e342d7b7e9f649cae1a882e01fc912e72a3bcfa0f5efb6"
+       },
+       {
+        "file": "UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00003-of-00003.gguf",
+        "bytes": 4634112640,
+        "sha256": "5c748b8a3faf2db78942c346fb9484a8f8b93cf6946230b1472401c6e65ca1a5"
+       }
+      ]
+     },
+     "Q4_K_M": {
+      "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+      "bytes": 73763180544,
+      "shards": 3,
+      "files": [
+       {
+        "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+        "bytes": 7875616,
+        "sha256": "fd3cc46082e4e64eb623eea4611b02583d1de4c20a59411bf1820925d5117dfe"
+       },
+       {
+        "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+        "bytes": 49299298464,
+        "sha256": "f357d8dc029824fa4515ae60d7a8b7e108546763614f16c00a1b4ea0cd94145c"
+       },
+       {
+        "file": "UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf",
+        "bytes": 24456006464,
+        "sha256": "9dc960d67fb1ef23029d24878b4cf6c63b743ab26cf9137402549591bd770c50"
+       }
+      ]
+     },
+     "Q5_K_M": {
+      "file": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00001-of-00003.gguf",
+      "bytes": 89160470528,
+      "shards": 3,
+      "files": [
+       {
+        "file": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00001-of-00003.gguf",
+        "bytes": 7875616,
+        "sha256": "6d3a3d2428d254314a3305628afb4d27141be3597903fa5d61413b69b40e8e30"
+       },
+       {
+        "file": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00002-of-00003.gguf",
+        "bytes": 49748260960,
+        "sha256": "f1340e0d2e7aa979028edffbc344bd3c8e3d4b1f0f8dd267bd4094b676f44142"
+       },
+       {
+        "file": "UD-Q5_K_M/Mistral-Small-4-119B-2603-UD-Q5_K_M-00003-of-00003.gguf",
+        "bytes": 39404333952,
+        "sha256": "b6181cde0c0dd1e5823ec8abd51e705f98bec50e7be1e01eedb1239e1c9ac434"
+       }
+      ]
+     },
+     "Q6_K": {
+      "file": "UD-Q6_K/Mistral-Small-4-119B-2603-UD-Q6_K-00001-of-00004.gguf",
+      "bytes": 99428126848,
+      "shards": 4,
+      "files": [
+       {
+        "file": "UD-Q6_K/Mistral-Small-4-119B-2603-UD-Q6_K-00001-of-00004.gguf",
+        "bytes": 7875616,
+        "sha256": "793d292f8c5235e5aa82780e90bb08702b7152187656842b74299980b2c1ff1f"
+       },
+       {
+        "file": "UD-Q6_K/Mistral-Small-4-119B-2603-UD-Q6_K-00002-of-00004.gguf",
+        "bytes": 48249975072,
+        "sha256": "fac090a751b1e422db0f6b6958a0e46844a60af145db0c853988182af445a59e"
+       },
+       {
+        "file": "UD-Q6_K/Mistral-Small-4-119B-2603-UD-Q6_K-00003-of-00004.gguf",
+        "bytes": 49399738880,
+        "sha256": "454312436b12cf122b4ad5ee3ad6857c5118863f83fd2aff5deab350f501dfc3"
+       },
+       {
+        "file": "UD-Q6_K/Mistral-Small-4-119B-2603-UD-Q6_K-00004-of-00004.gguf",
+        "bytes": 1770537280,
+        "sha256": "73a0651f29d23e0de82ac9a9cd8c3ecb3bc838736cb992d10920c97559b9ca95"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf",
+      "bytes": 126472999072,
+      "shards": 4,
+      "files": [
+       {
+        "file": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00001-of-00004.gguf",
+        "bytes": 7875616,
+        "sha256": "204b226d54373fd36d1025565e0f607b002b8a56527751453bad6cac8ca3331e"
+       },
+       {
+        "file": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00002-of-00004.gguf",
+        "bytes": 49907902432,
+        "sha256": "01963f96cfb50f8f3e5fa08eaeb363830ae6e1066095ba46f11894085c7ad5c3"
+       },
+       {
+        "file": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00003-of-00004.gguf",
+        "bytes": 49897984704,
+        "sha256": "3b99675d4548b400da51a7b3a11404f8e5e87a850cbee69897107f76281b77d5"
+       },
+       {
+        "file": "Q8_0/Mistral-Small-4-119B-2603-Q8_0-00004-of-00004.gguf",
+        "bytes": 26659236320,
+        "sha256": "421701d8ee946edb30bc355bb5357c2f6fa9c55495a567de6b804af7a6234a85"
+       }
+      ]
+     }
+    },
+    "revision": "bd93c721735aa32c035c0f19e738cb3371fd56ff"
+   },
+   "extra": {
+    "moe_intermediate_size": 2048,
+    "attention_bias": false,
+    "kv_lora_rank": 256,
+    "q_lora_rank": 1024,
+    "qk_rope_head_dim": 64,
+    "qk_nope_head_dim": 64,
+    "v_head_dim": 128
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 3123187712,
+    "expert_bytes": 70632079360
+   }
+  },
+  {
+   "hf_id": "openai/gpt-oss-120b",
+   "family": "gpt_oss",
+   "architectures": [
+    "GptOssForCausalLM"
+   ],
+   "params_b": 116.829,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": 128,
+   "num_experts_per_tok": 4,
+   "num_hidden_layers": 36,
+   "hidden_size": 2880,
+   "intermediate_size": 2880,
+   "num_attention_heads": 64,
+   "num_key_value_heads": 8,
+   "head_dim": 64,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 128,
+   "vocab_size": 201088,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/openai/gpt-oss-120b/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gpt-oss-120b-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Q3_K_M/gpt-oss-120b-Q3_K_M-00001-of-00002.gguf",
+      "bytes": 62626843232,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q3_K_M/gpt-oss-120b-Q3_K_M-00001-of-00002.gguf",
+        "bytes": 49503953792,
+        "sha256": "eb8b9b38711e9d902ea12c1ba915a5112331d69d6d327fd046f48dd7e77acb8c"
+       },
+       {
+        "file": "Q3_K_M/gpt-oss-120b-Q3_K_M-00002-of-00002.gguf",
+        "bytes": 13122889440,
+        "sha256": "bbd3798f1f65423f369a2965530944e65b4ee7ccd5bced416e164e6034ba2d10"
+       }
+      ]
+     },
+     "Q4_K_M": {
+      "file": "Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
+      "bytes": 62768723552,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
+        "bytes": 49630904192,
+        "sha256": "b1d7474caa92717b8a7f75e3c1d1006eb40f3bd3591522e5a2b095f36b12757d"
+       },
+       {
+        "file": "Q4_K_M/gpt-oss-120b-Q4_K_M-00002-of-00002.gguf",
+        "bytes": 13137819360,
+        "sha256": "b7cc4f7dd8dfd252900d79ab462abc0ad4bf06e4bcf0e59e491b6625bfee36e6"
+       }
+      ]
+     },
+     "Q5_K_M": {
+      "file": "Q5_K_M/gpt-oss-120b-Q5_K_M-00001-of-00002.gguf",
+      "bytes": 62889522272,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q5_K_M/gpt-oss-120b-Q5_K_M-00001-of-00002.gguf",
+        "bytes": 49735482752,
+        "sha256": "e1ef438d377487c275133bbb716680827c81d0b30eaa7d3d0721fa32fd69050a"
+       },
+       {
+        "file": "Q5_K_M/gpt-oss-120b-Q5_K_M-00002-of-00002.gguf",
+        "bytes": 13154039520,
+        "sha256": "fda83a6e64d6a9263bbcc5b628f880c406dbb5a19e444d2f25c1d044227a3306"
+       }
+      ]
+     },
+     "Q6_K": {
+      "file": "Q6_K/gpt-oss-120b-Q6_K-00001-of-00002.gguf",
+      "bytes": 63284496960,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q6_K/gpt-oss-120b-Q6_K-00001-of-00002.gguf",
+        "bytes": 49524505312,
+        "sha256": "d587b3d0ee6facb24e232fa8a80ea595f3a07e5d2ccdb53713892d6aac42c97c"
+       },
+       {
+        "file": "Q6_K/gpt-oss-120b-Q6_K-00002-of-00002.gguf",
+        "bytes": 13759991648,
+        "sha256": "21d2eeab91956981335304e6f35c4cbcbe4556277a35efaf823a923ad1f82d67"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Q8_0/gpt-oss-120b-Q8_0-00001-of-00002.gguf",
+      "bytes": 63387347520,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q8_0/gpt-oss-120b-Q8_0-00001-of-00002.gguf",
+        "bytes": 49607357152,
+        "sha256": "2df55ef7d0ee02bd941f8b1190cf537bf5bc7d161ed4b7a369f58a022c77d6f3"
+       },
+       {
+        "file": "Q8_0/gpt-oss-120b-Q8_0-00002-of-00002.gguf",
+        "bytes": 13779990368,
+        "sha256": "0f6f066d1686419c28d771ef593f26e8b515e077c7b96542c13980f743c00eb3"
+       }
+      ]
+     }
+    },
+    "revision": "ff1a82da6ad466e32284fa3d2b86694db3204789"
+   },
+   "extra": {
+    "attention_bias": true,
+    "layer_types_count": {
+     "sliding_attention": 18,
+     "full_attention": 18
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/openai/gpt-oss-120b",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 1682373888,
+    "expert_bytes": 61073326080
+   }
+  },
+  {
+   "hf_id": "openai/gpt-oss-20b",
+   "family": "gpt_oss",
+   "architectures": [
+    "GptOssForCausalLM"
+   ],
+   "params_b": 20.915,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": 32,
+   "num_experts_per_tok": 4,
+   "num_hidden_layers": 24,
+   "hidden_size": 2880,
+   "intermediate_size": 2880,
+   "num_attention_heads": 64,
+   "num_key_value_heads": 8,
+   "head_dim": 64,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": 128,
+   "vocab_size": 201088,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/openai/gpt-oss-20b/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/gpt-oss-20b-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "gpt-oss-20b-Q3_K_M.gguf",
+      "bytes": 11506103488,
+      "shards": 1,
+      "sha256": "bc02b57e05cfef36b1f6f4a952666a76b26838f8cf431412cb0cd19f41cf8040"
+     },
+     "Q4_K_M": {
+      "file": "gpt-oss-20b-Q4_K_M.gguf",
+      "bytes": 11624759488,
+      "shards": 1,
+      "sha256": "c27536640e410032865dc68781d80a08b98f8db5e93575919af8ccc0568aeb4f"
+     },
+     "Q5_K_M": {
+      "file": "gpt-oss-20b-Q5_K_M.gguf",
+      "bytes": 11717357248,
+      "shards": 1,
+      "sha256": "9c3814533c5b4c84d42b5dce4376bbdfd7227e990b8733a3a1c4f741355b3e75"
+     },
+     "Q6_K": {
+      "file": "gpt-oss-20b-Q6_K.gguf",
+      "bytes": 12041000128,
+      "shards": 1,
+      "sha256": "f2ead52a7842a556ea10d5edd91a88e5af974856d2485ecaad3aade679832935"
+     },
+     "Q8_0": {
+      "file": "gpt-oss-20b-Q8_0.gguf",
+      "bytes": 12109567168,
+      "shards": 1,
+      "sha256": "bcd455d4034ec02f71a875b46cb17df44a97911d7258291973be4d21f98329f3"
+     }
+    },
+    "revision": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4"
+   },
+   "extra": {
+    "attention_bias": true,
+    "layer_types_count": {
+     "sliding_attention": 12,
+     "full_attention": 12
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/openai/gpt-oss-20b",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 1432862976,
+    "expert_bytes": 10178887680
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-14B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 14.77,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 48,
+   "hidden_size": 5120,
+   "intermediate_size": 13824,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "bartowski/Qwen2.5-14B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-14B-Instruct-Q3_K_M.gguf",
+      "bytes": 7339204736,
+      "shards": 1,
+      "sha256": "2f68ac3ba018f7de7641229f19adafde5e59d02bbf5651fdbcc510bb9f3facca"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-14B-Instruct-Q4_K_M.gguf",
+      "bytes": 8988110976,
+      "shards": 1,
+      "sha256": "e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-14B-Instruct-Q5_K_M.gguf",
+      "bytes": 10508873856,
+      "shards": 1,
+      "sha256": "48ad2dafedac636f62847f5338c356cd21f5cfa6b1e2c885360cb10c890b8cb2"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-14B-Instruct-Q6_K.gguf",
+      "bytes": 12124684416,
+      "shards": 1,
+      "sha256": "18cd6b7d5feb00c57ff81ede8f2164ffd86be90dbee9c05bf09ded1ab179740d"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-14B-Instruct-Q8_0.gguf",
+      "bytes": 15701598336,
+      "shards": 1,
+      "sha256": "23ca481b8226b2492ba8f3eb7af41e0f99d8605c16fb6dec7bc5cf6716b673cf"
+     }
+    },
+    "revision": "05244aa5d871c661c80082a15d3bce44714d068d"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-32B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 32.764,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 27648,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "bartowski/Qwen2.5-32B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-32B-Instruct-Q3_K_M.gguf",
+      "bytes": 15935048576,
+      "shards": 1,
+      "sha256": "c87acbeeba9fca2c92952fc94fb1691b07a0dc6b43cacf61e7f798f31414dd54"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-32B-Instruct-Q4_K_M.gguf",
+      "bytes": 19851336576,
+      "shards": 1,
+      "sha256": "2e5f6daea180dbc59f65a40641e94d3973b5dbaa32b3c0acf54647fa874e519e"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-32B-Instruct-Q5_K_M.gguf",
+      "bytes": 23262157696,
+      "shards": 1,
+      "sha256": "371c9d50b4c2db96c7b6695b81a23c03c10a0ee780a8c3fe9193aac148febdaf"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-32B-Instruct-Q6_K.gguf",
+      "bytes": 26886155136,
+      "shards": 1,
+      "sha256": "3393e05b12396e0e6c786f5fb99837eb77ef9eb0b30d940e30d94c2f5506054a"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-32B-Instruct-Q8_0.gguf",
+      "bytes": 34820885376,
+      "shards": 1,
+      "sha256": "fc5103335689b33d576ebe8bf50b35a5e04ca6f7cf0753c2f2df1079dabbb78f"
+     }
+    },
+    "revision": "2116cbb385b8ce3a4d28cf3bf1cd2039a55821a6"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-3B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 3.086,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 36,
+   "hidden_size": 2048,
+   "intermediate_size": 11008,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 2,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 32768,
+   "vocab_size": 151936,
+   "tie_word_embeddings": true,
+   "license": "other",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-3B-Instruct-Q3_K_M.gguf",
+      "bytes": 1590475936,
+      "shards": 1,
+      "sha256": "8eff4e0eb51a8148abdaa9849f14f187e5ac6cd7d795610caf996a287277c59d"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+      "bytes": 1929903264,
+      "shards": 1,
+      "sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-3B-Instruct-Q5_K_M.gguf",
+      "bytes": 2224815264,
+      "shards": 1,
+      "sha256": "e4180cbad78d8848bd10839e7fd07edd573c4a5b01148c2b3f7ce2763a2a0938"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-3B-Instruct-Q6_K.gguf",
+      "bytes": 2538159264,
+      "shards": 1,
+      "sha256": "97a1b3e9dbcc2053c3a2026a823b4a169ecd4095ca5b3fcc68ec109ea4501e93"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-3B-Instruct-Q8_0.gguf",
+      "bytes": 3285476512,
+      "shards": 1,
+      "sha256": "12491ec9f03aab7f0b96cdb7742695e6583d17ee129de48332d04b9cf6acd960"
+     }
+    },
+    "revision": "f302c64a2269a69fb27b2f9473b362f5bb8e78d8"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-72B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 72.706,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 80,
+   "hidden_size": 8192,
+   "intermediate_size": 29568,
+   "num_attention_heads": 64,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "other",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "bartowski/Qwen2.5-72B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-72B-Instruct-Q3_K_M.gguf",
+      "bytes": 37698725536,
+      "shards": 1,
+      "sha256": "52c15684755c9b5254ba11ff79c541134657d17592c6e1c302519ab1e36299c2"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-72B-Instruct-Q4_K_M.gguf",
+      "bytes": 47415715488,
+      "shards": 1,
+      "sha256": "e4c8fad16946be8cf0bbf67eb8f4e18fc7415a5a6d2854b4cda453edb4082545"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-72B-Instruct-Q5_K_M/Qwen2.5-72B-Instruct-Q5_K_M-00001-of-00002.gguf",
+      "bytes": 54447466336,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Qwen2.5-72B-Instruct-Q5_K_M/Qwen2.5-72B-Instruct-Q5_K_M-00001-of-00002.gguf",
+        "bytes": 39977562368,
+        "sha256": "9d9506399c6a510db40fa3b0dba0ac786ea22d7268a8598beb72909712570b0f"
+       },
+       {
+        "file": "Qwen2.5-72B-Instruct-Q5_K_M/Qwen2.5-72B-Instruct-Q5_K_M-00002-of-00002.gguf",
+        "bytes": 14469903968,
+        "sha256": "b00efe103bfed1fbe7f7277660b1941c3b59883c2d4c3ef0c7d3508356fe3daa"
+       }
+      ]
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-72B-Instruct-Q6_K/Qwen2.5-72B-Instruct-Q6_K-00001-of-00002.gguf",
+      "bytes": 64347629408,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Qwen2.5-72B-Instruct-Q6_K/Qwen2.5-72B-Instruct-Q6_K-00001-of-00002.gguf",
+        "bytes": 39970956992,
+        "sha256": "b8bed77aaaba2f87a9a5bcc58dfb6cf57d39588473a7127efca75e2675233f4e"
+       },
+       {
+        "file": "Qwen2.5-72B-Instruct-Q6_K/Qwen2.5-72B-Instruct-Q6_K-00002-of-00002.gguf",
+        "bytes": 24376672416,
+        "sha256": "2e7ee827faef6db8619ced69a84fec2b32c1749a8c3ea406c46da4946420df75"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-72B-Instruct-Q8_0/Qwen2.5-72B-Instruct-Q8_0-00001-of-00002.gguf",
+      "bytes": 77262612320,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Qwen2.5-72B-Instruct-Q8_0/Qwen2.5-72B-Instruct-Q8_0-00001-of-00002.gguf",
+        "bytes": 39984775136,
+        "sha256": "247f91fe6a9a8f36c67b97d803a4bbadf7c9a0752a8e9206e1768467a4190155"
+       },
+       {
+        "file": "Qwen2.5-72B-Instruct-Q8_0/Qwen2.5-72B-Instruct-Q8_0-00002-of-00002.gguf",
+        "bytes": 37277837184,
+        "sha256": "63e7e7af4c900dcca0b70ed48260fba5d434a983eb24fd83bb4dfa0114f42972"
+       }
+      ]
+     }
+    },
+    "revision": "d43fd973131bce821f41e2df3c78c6fe15c5627a"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 7.616,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 28,
+   "hidden_size": 3584,
+   "intermediate_size": 18944,
+   "num_attention_heads": 28,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-7B-Instruct-Q3_K_M.gguf",
+      "bytes": 3808391872,
+      "shards": 1,
+      "sha256": "6738a2d4f9b280c55b2a19a7ab27334a75d2cafc6ef82a11a075f4b5613eb736"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+      "bytes": 4683074240,
+      "shards": 1,
+      "sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-7B-Instruct-Q5_K_M.gguf",
+      "bytes": 5444831936,
+      "shards": 1,
+      "sha256": "2e998d7e181c8756c5ffc55231b9ee1cdc9d3acec4245d6e27d32bd8e738c474"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-7B-Instruct-Q6_K.gguf",
+      "bytes": 6254199488,
+      "shards": 1,
+      "sha256": "489138dfed4f04cd6dea56e5a8423e4aa05a0318cce2a4a72250fe1278e97cf8"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-7B-Instruct-Q8_0.gguf",
+      "bytes": 8098525888,
+      "shards": 1,
+      "sha256": "9c6a6e61664446321d9c0dd7ee28a0d03914277609e21bc0e1fce4abe780ce1b"
+     }
+    },
+    "revision": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 14.77,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 48,
+   "hidden_size": 5120,
+   "intermediate_size": 13824,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen2.5-Coder-14B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-Coder-14B-Instruct-Q3_K_M.gguf",
+      "bytes": 7339204000,
+      "shards": 1,
+      "sha256": "b6469809fa476619822216f01fed4bad83c9d4e1ee75e1b00a77fbb519e4af7a"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf",
+      "bytes": 8988110240,
+      "shards": 1,
+      "sha256": "13dec282d3ac9a87896248d5f69187102fad7c56315c553d2fab5403121702fe"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-Coder-14B-Instruct-Q5_K_M.gguf",
+      "bytes": 10508873120,
+      "shards": 1,
+      "sha256": "70ef39373ce052a895f6d7c2f2337f353ec6ddfe9bb14ed0d395832dae3686c2"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-Coder-14B-Instruct-Q6_K.gguf",
+      "bytes": 12124683680,
+      "shards": 1,
+      "sha256": "9650b0290e60aee15f79112acd3c5db00df14fc4a4d2a934d9b00ed59eda7c3c"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-Coder-14B-Instruct-Q8_0.gguf",
+      "bytes": 15701597600,
+      "shards": 1,
+      "sha256": "63347586768ee56033675ba87e1cb3321e51101f412117cbece02b59c184d2b1"
+     }
+    },
+    "revision": "388f3f20271ef903bb2dbe7d8236158903e7edb3"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 32.764,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 27648,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen2.5-Coder-32B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-Coder-32B-Instruct-Q3_K_M.gguf",
+      "bytes": 15935047840,
+      "shards": 1,
+      "sha256": "e2385fe681f780ec804225b6d3143647887752400e5dd1c8fe8ce28e51abb57f"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf",
+      "bytes": 19851335840,
+      "shards": 1,
+      "sha256": "77691d25d120a4708c4b301784e3527d2738024b1cddb7ccc08b8bfdc018aaa3"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-Coder-32B-Instruct-Q5_K_M.gguf",
+      "bytes": 23262156960,
+      "shards": 1,
+      "sha256": "2221eb5b73e0dde3bae2d699bf05050b451d619c675ab68235d731895764e9d9"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-Coder-32B-Instruct-Q6_K.gguf",
+      "bytes": 26886154400,
+      "shards": 1,
+      "sha256": "c31bdf2a6d5510a46c34274a5030970fec78e83f558d0ca8636aa2d69b25279c"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-Coder-32B-Instruct-Q8_0.gguf",
+      "bytes": 34820884640,
+      "shards": 1,
+      "sha256": "b4a94832d5a2a09410e7e9481860ad3cb150aaf95d4528f1aeb9c48e4f210ba0"
+     }
+    },
+    "revision": "638ed91307012a4234ffbec397be520624b4f8f3"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "family": "qwen2",
+   "architectures": [
+    "Qwen2ForCausalLM"
+   ],
+   "params_b": 7.616,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 28,
+   "hidden_size": 3584,
+   "intermediate_size": 18944,
+   "num_attention_heads": 28,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "hidden_size/num_attention_heads",
+   "max_position_embeddings": 32768,
+   "sliding_window": 131072,
+   "vocab_size": 152064,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen2.5-Coder-7B-Instruct-Q3_K_M.gguf",
+      "bytes": 3808391136,
+      "shards": 1,
+      "sha256": "b8d7b3a86dce436290afbf346ca4a05ca76298cc6abfa7f9b2aec2c60f1a4b7f"
+     },
+     "Q4_K_M": {
+      "file": "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf",
+      "bytes": 4683073504,
+      "shards": 1,
+      "sha256": "9a961bb225cb2b9fd84b2297df0d53089895c049d7d9dc5f5f8aebbcd3247872"
+     },
+     "Q5_K_M": {
+      "file": "Qwen2.5-Coder-7B-Instruct-Q5_K_M.gguf",
+      "bytes": 5444831200,
+      "shards": 1,
+      "sha256": "8a025f8bae85617ac95209d9211cbfb2a7142b129a201fa2c2c140ed34661113"
+     },
+     "Q6_K": {
+      "file": "Qwen2.5-Coder-7B-Instruct-Q6_K.gguf",
+      "bytes": 6254198752,
+      "shards": 1,
+      "sha256": "724b2b241230aad689f5b43fe8f22d452755bf98677fbcfaa36d2a1b6a89c140"
+     },
+     "Q8_0": {
+      "file": "Qwen2.5-Coder-7B-Instruct-Q8_0.gguf",
+      "bytes": 8098525152,
+      "shards": 1,
+      "sha256": "3b879bf3c429aeb01ae5edec57eb2e787b24eb317991dfe491d69357c7f02735"
+     }
+    },
+    "revision": "0ecf11859560b2bf42e703207f9371186d02245f"
+   },
+   "extra": {
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-0.6B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 0.752,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 28,
+   "hidden_size": 1024,
+   "intermediate_size": 3072,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-0.6B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-0.6B-Q3_K_M.gguf",
+      "bytes": 347127488,
+      "shards": 1,
+      "sha256": "30bb9f9222cf58c076277879881a24e7127a10be32076d76d8c70f8defc01f5d"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-0.6B-Q4_K_M.gguf",
+      "bytes": 396705472,
+      "shards": 1,
+      "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-0.6B-Q5_K_M.gguf",
+      "bytes": 444415680,
+      "shards": 1,
+      "sha256": "03c6e2127d155b89c21a512954010486b1e00e1a9eebdfad650d03b53ab4c74a"
+     },
+     "Q6_K": {
+      "file": "Qwen3-0.6B-Q6_K.gguf",
+      "bytes": 495107776,
+      "shards": 1,
+      "sha256": "1c15a88244c9e852516e5ba0e394fc97f2182f1f2757413fb99fe6a9214c033b"
+     },
+     "Q8_0": {
+      "file": "Qwen3-0.6B-Q8_0.gguf",
+      "bytes": 639447744,
+      "shards": 1,
+      "sha256": "e150ed544dfe6016930c026a93913a5e3184181ebfe6ab2223ae01dd0491784c"
+     }
+    },
+    "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-1.7B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 2.032,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 28,
+   "hidden_size": 2048,
+   "intermediate_size": 6144,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-1.7B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-1.7B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-1.7B-Q3_K_M.gguf",
+      "bytes": 939539008,
+      "shards": 1,
+      "sha256": "8070f21b9763ef653289e20252592d0aab6680948f36eb5b4362d403fef09170"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "bytes": 1107409472,
+      "shards": 1,
+      "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-1.7B-Q5_K_M.gguf",
+      "bytes": 1257880128,
+      "shards": 1,
+      "sha256": "b0949de5b2e06cbed6aa96517f9bd8afb334584b6f95ee83479292ff4bdd8ed3"
+     },
+     "Q6_K": {
+      "file": "Qwen3-1.7B-Q6_K.gguf",
+      "bytes": 1417755200,
+      "shards": 1,
+      "sha256": "6a9cadec4883df6f3efcf337103479dcc6a3efa9f5f8cc64a904dba57808207a"
+     },
+     "Q8_0": {
+      "file": "Qwen3-1.7B-Q8_0.gguf",
+      "bytes": 1834426944,
+      "shards": 1,
+      "sha256": "0becaa825564295d82e9af4d008bca5f8b7f5f73bf1c6a0b58f7c53ef26b47fd"
+     }
+    },
+    "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-1.7B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-14B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 14.768,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 40,
+   "hidden_size": 5120,
+   "intermediate_size": 17408,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-14B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-14B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-14B-Q3_K_M.gguf",
+      "bytes": 7321313664,
+      "shards": 1,
+      "sha256": "9694f1db203d5a18bea6f19a36be01b2d2c79bf9b7f8df553a4cc5cff870b47e"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-14B-Q4_K_M.gguf",
+      "bytes": 9001753984,
+      "shards": 1,
+      "sha256": "5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-14B-Q5_K_M.gguf",
+      "bytes": 10514570624,
+      "shards": 1,
+      "sha256": "305309039ea44df963c01f66d65e949f8eebca238554916df437f02295a3a413"
+     },
+     "Q6_K": {
+      "file": "Qwen3-14B-Q6_K.gguf",
+      "bytes": 12121938304,
+      "shards": 1,
+      "sha256": "c34d749069d5f19b998498ce84884975c551529548fa6a56b883345d166289c2"
+     },
+     "Q8_0": {
+      "file": "Qwen3-14B-Q8_0.gguf",
+      "bytes": 15698534784,
+      "shards": 1,
+      "sha256": "90224247d4a8076c0a689e833910f4291bce05dec81f472ebcba321607168ea1"
+     }
+    },
+    "revision": "a04a82c4739b3ef5fa6da7d10261db2c67dd1985"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-14B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-235B-A22B",
+   "family": "qwen3_moe",
+   "architectures": [
+    "Qwen3MoeForCausalLM"
+   ],
+   "params_b": 235.094,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 22.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 128,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 94,
+   "hidden_size": 4096,
+   "intermediate_size": 12288,
+   "num_attention_heads": 64,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-235B-A22B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Q3_K_M/Qwen3-235B-A22B-Q3_K_M-00001-of-00003.gguf",
+      "bytes": 112447380832,
+      "shards": 3,
+      "files": [
+       {
+        "file": "Q3_K_M/Qwen3-235B-A22B-Q3_K_M-00001-of-00003.gguf",
+        "bytes": 49807634784,
+        "sha256": "d24ecda8ba19d51319712a1bbd28818ee23d4059c41072f38d2a95dc0f8fcd8e"
+       },
+       {
+        "file": "Q3_K_M/Qwen3-235B-A22B-Q3_K_M-00002-of-00003.gguf",
+        "bytes": 49667089568,
+        "sha256": "679727e1c7551a0dc344962353f7bd0b9c0bc1d3e296372dace689d45c916cdd"
+       },
+       {
+        "file": "Q3_K_M/Qwen3-235B-A22B-Q3_K_M-00003-of-00003.gguf",
+        "bytes": 12972656480,
+        "sha256": "5c2a0245dae4bf61a3499ae98d0d0de7b7c6fa93b4427c71a23dee878675bd13"
+       }
+      ]
+     },
+     "Q4_K_M": {
+      "file": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00001-of-00003.gguf",
+      "bytes": 142154075488,
+      "shards": 3,
+      "files": [
+       {
+        "file": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00001-of-00003.gguf",
+        "bytes": 49944699648,
+        "sha256": "a8bc43ded2ef4868ea31302ddbfa8cd45dbbeecb476f4372337f41fe51b8a1cb"
+       },
+       {
+        "file": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00002-of-00003.gguf",
+        "bytes": 49930349824,
+        "sha256": "a1131375023518eb494c951708e79a3a82405e96ddc093c44994a96d0f001927"
+       },
+       {
+        "file": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00003-of-00003.gguf",
+        "bytes": 42279026016,
+        "sha256": "5d33367138d337305f8f12395f3f2ed850afa0935e98cfcf4d7247143599c500"
+       }
+      ]
+     },
+     "Q5_K_M": {
+      "file": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00001-of-00004.gguf",
+      "bytes": 166814158272,
+      "shards": 4,
+      "files": [
+       {
+        "file": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00001-of-00004.gguf",
+        "bytes": 49489346624,
+        "sha256": "e378819cdae9ea7a054860503ed2a2536ac5d16ccb608a53a8a60f4b5385d6e0"
+       },
+       {
+        "file": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00002-of-00004.gguf",
+        "bytes": 49566811136,
+        "sha256": "c0e4d1e9e009555ff98d9457f2859f97f9951873b96a4c30b1b25d5596bc6a23"
+       },
+       {
+        "file": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00003-of-00004.gguf",
+        "bytes": 49614014752,
+        "sha256": "4de8328e347acda1a1901b3388130d5fef6ac605dccd0810c4b62212d9abfc4f"
+       },
+       {
+        "file": "Q5_K_M/Qwen3-235B-A22B-Q5_K_M-00004-of-00004.gguf",
+        "bytes": 18143985760,
+        "sha256": "e6a43df7ad0f69b4523c10306035542de908090bb8ea11b74502362dede9a858"
+       }
+      ]
+     },
+     "Q6_K": {
+      "file": "Q6_K/Qwen3-235B-A22B-Q6_K-00001-of-00004.gguf",
+      "bytes": 193015496192,
+      "shards": 4,
+      "files": [
+       {
+        "file": "Q6_K/Qwen3-235B-A22B-Q6_K-00001-of-00004.gguf",
+        "bytes": 49384707392,
+        "sha256": "d29c75722dcaab2c95ddc15a711444d0e81b5cf3f83bd03b4d419f105b7b211b"
+       },
+       {
+        "file": "Q6_K/Qwen3-235B-A22B-Q6_K-00002-of-00004.gguf",
+        "bytes": 49737461088,
+        "sha256": "066941a537f59a82727726a893ab12b3c02a9ab4dfb1035208a12d88f5e34251"
+       },
+       {
+        "file": "Q6_K/Qwen3-235B-A22B-Q6_K-00003-of-00004.gguf",
+        "bytes": 49678952384,
+        "sha256": "2e866d8124e422331a77a9aef044cef7fcba9da13066afc9cccc28c3fb4f330a"
+       },
+       {
+        "file": "Q6_K/Qwen3-235B-A22B-Q6_K-00004-of-00004.gguf",
+        "bytes": 44214375328,
+        "sha256": "bec5bc8246739efd6758fc0197a844723ed555a456569d6746761eb57b9806fa"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00001-of-00006.gguf",
+      "bytes": 249940107008,
+      "shards": 6,
+      "files": [
+       {
+        "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00001-of-00006.gguf",
+        "bytes": 49866314176,
+        "sha256": "8cbe0259c2836e0460724c26648b869187824094b546056852ecfb3cdc901dac"
+       },
+       {
+        "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00002-of-00006.gguf",
+        "bytes": 49395663968,
+        "sha256": "296a0132c565dd03b6c51b1b2c82ac0f98285488709d6caefa18917114fdb9c7"
+       },
+       {
+        "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00003-of-00006.gguf",
+        "bytes": 49319886528,
+        "sha256": "58829ff719be38bb3ac87dfcb1a84eb60593bf5462acde94f1bee1cba6d02d94"
+       },
+       {
+        "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00004-of-00006.gguf",
+        "bytes": 49393550304,
+        "sha256": "37b328634196dd8454afccb884fc219fb8575dd2cc39ea09fdcb7544eb282e7a"
+       },
+       {
+        "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00005-of-00006.gguf",
+        "bytes": 49395663968,
+        "sha256": "56614cab9cf2a97b43983787d9d1fc47cd09c43fb9212771f9d12aaef369361b"
+       },
+       {
+        "file": "Q8_0/Qwen3-235B-A22B-Q8_0-00006-of-00006.gguf",
+        "bytes": 2569028064,
+        "sha256": "2a1034cb04dce212fff0273fa439529f2fde532d45ea86d9fe03fad262565983"
+       }
+      ]
+     }
+    },
+    "revision": "09e11417ffdc30c1c63d0296a40fd8fde0abb180"
+   },
+   "extra": {
+    "moe_intermediate_size": 1536,
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 4855916544,
+    "expert_bytes": 137292152832
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen3-30B-A3B",
+   "family": "qwen3_moe",
+   "architectures": [
+    "Qwen3MoeForCausalLM"
+   ],
+   "params_b": 30.532,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 3.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 128,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 48,
+   "hidden_size": 2048,
+   "intermediate_size": 6144,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-30B-A3B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-30B-A3B-Q3_K_M.gguf",
+      "bytes": 14711847488,
+      "shards": 1,
+      "sha256": "a63f06070fccd2e3a329f3bfe5e996709a7f305d04c6acf2c8ae900c4723fffa"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+      "bytes": 18556686912,
+      "shards": 1,
+      "sha256": "9f1a24700a339b09c06009b729b5c809e0b64c213b8af5b711b3dbdfd0c5ba48"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-30B-A3B-Q5_K_M.gguf",
+      "bytes": 21725581888,
+      "shards": 1,
+      "sha256": "908d429c894da1c3acb40203de254ea6e7837da621323f56801068346bd8f4e1"
+     },
+     "Q6_K": {
+      "file": "Qwen3-30B-A3B-Q6_K.gguf",
+      "bytes": 25092532800,
+      "shards": 1,
+      "sha256": "fe1523ba41af72ac07343c537bd55d7cd06ad88d8e8c1b044252d08e31f80cb2"
+     },
+     "Q8_0": {
+      "file": "Qwen3-30B-A3B-Q8_0.gguf",
+      "bytes": 32483932736,
+      "shards": 1,
+      "sha256": "a68fe7343b0c64567bde18e9292f05e9dc47f6cc4afb2225acbe74c220ff022a"
+     }
+    },
+    "revision": "d5b1d57bd0b504ac62ae6c725904e96ef228dc74"
+   },
+   "extra": {
+    "moe_intermediate_size": 768,
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 997554176,
+    "expert_bytes": 17553162240
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "family": "qwen3_moe",
+   "architectures": [
+    "Qwen3MoeForCausalLM"
+   ],
+   "params_b": 30.532,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 3.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 128,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 48,
+   "hidden_size": 2048,
+   "intermediate_size": 6144,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-30B-A3B-Instruct-2507-Q3_K_M.gguf",
+      "bytes": 14711847328,
+      "shards": 1,
+      "sha256": "e145c9d2f5d11c9583eb099aa75100b7ab943e77d5240c9a2cd936f81c89ef43"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+      "bytes": 18556686752,
+      "shards": 1,
+      "sha256": "6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-30B-A3B-Instruct-2507-Q5_K_M.gguf",
+      "bytes": 21725581728,
+      "shards": 1,
+      "sha256": "74cf6e525344a184e59f8dbd1d18e59587f1a03eaff66f6b1fbd0ee3a53a3d68"
+     },
+     "Q6_K": {
+      "file": "Qwen3-30B-A3B-Instruct-2507-Q6_K.gguf",
+      "bytes": 25092532640,
+      "shards": 1,
+      "sha256": "b1a3ed3bc584d58d25253c408cbbf894f974dffa2df74e016469289e686ef701"
+     },
+     "Q8_0": {
+      "file": "Qwen3-30B-A3B-Instruct-2507-Q8_0.gguf",
+      "bytes": 32483932576,
+      "shards": 1,
+      "sha256": "47514861adaa7ae7f32818fe54595c7cbed2753417ba78df53054fcf7b9dcd88"
+     }
+    },
+    "revision": "eea7b2be5805a5f151f8847ede8e5f9a9284bf77"
+   },
+   "extra": {
+    "moe_intermediate_size": 768,
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 997554176,
+    "expert_bytes": 17553162240
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen3-32B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 32.762,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 25600,
+   "num_attention_heads": 64,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-32B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-32B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-32B-Q3_K_M.gguf",
+      "bytes": 15971778208,
+      "shards": 1,
+      "sha256": "e0292684341bdb66d800f77985769d46af96089645ca3a05f1c71a7cd77d030b"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-32B-Q4_K_M.gguf",
+      "bytes": 19762150048,
+      "shards": 1,
+      "sha256": "8df67573b2c23484e02ec7af295e39bed7ee774f3771d5fda2978265b59370e7"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-32B-Q5_K_M.gguf",
+      "bytes": 23214832288,
+      "shards": 1,
+      "sha256": "bc96ba6bc5ed7d78540d2ca7fe66234c71b821480496c6ac8d12d8c406429446"
+     },
+     "Q6_K": {
+      "file": "Qwen3-32B-Q6_K.gguf",
+      "bytes": 26883307168,
+      "shards": 1,
+      "sha256": "47eb3b57d774b7c4f730d3ca1d63c987e03a4c19c925145b777fdd530da4c447"
+     },
+     "Q8_0": {
+      "file": "Qwen3-32B-Q8_0.gguf",
+      "bytes": 34817719968,
+      "shards": 1,
+      "sha256": "893a858c12e891a53219e59dab3238de0db61567e2fbd0487d2c6348572d78ff"
+     }
+    },
+    "revision": "931c84066f88693a02ab8de820cfcd066d913241"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-32B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-4B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 4.022,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 36,
+   "hidden_size": 2560,
+   "intermediate_size": 9728,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-4B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-4B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-4B-Q3_K_M.gguf",
+      "bytes": 2075618592,
+      "shards": 1,
+      "sha256": "e78ff54a67f3b3f57e637fbf0770d5b73c1e215ea7c0153980f1e8140c2b2486"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "bytes": 2497281312,
+      "shards": 1,
+      "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-4B-Q5_K_M.gguf",
+      "bytes": 2889514272,
+      "shards": 1,
+      "sha256": "37edbd37f5b7a4d4e7a766400c57def1f790e809de03513b86bf11bb06979695"
+     },
+     "Q6_K": {
+      "file": "Qwen3-4B-Q6_K.gguf",
+      "bytes": 3306261792,
+      "shards": 1,
+      "sha256": "002b8b61c298976afc2c9c3ca65f9dbb28deba22c4b6381853dfaa92b5690022"
+     },
+     "Q8_0": {
+      "file": "Qwen3-4B-Q8_0.gguf",
+      "bytes": 4280405792,
+      "shards": 1,
+      "sha256": "eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d"
+     }
+    },
+    "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-4B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-4B-Instruct-2507",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 4.022,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 36,
+   "hidden_size": 2560,
+   "intermediate_size": 9728,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-4B-Instruct-2507-Q3_K_M.gguf",
+      "bytes": 2075618400,
+      "shards": 1,
+      "sha256": "9c6e0763577125a994a9bea0bbd7a737ac4498b8a6a4e0f788727553af1806c9"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "bytes": 2497281120,
+      "shards": 1,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-4B-Instruct-2507-Q5_K_M.gguf",
+      "bytes": 2889514080,
+      "shards": 1,
+      "sha256": "5bde5e9d883622acb02bf77fe7dcbc56a8b9a9ad4be78a72ca23a532658b4ecb"
+     },
+     "Q6_K": {
+      "file": "Qwen3-4B-Instruct-2507-Q6_K.gguf",
+      "bytes": 3306261600,
+      "shards": 1,
+      "sha256": "cd7b21b38b3e71400587c184b6a9b04d3beb4d13fdae6464d4075dee4f1bc5ad"
+     },
+     "Q8_0": {
+      "file": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+      "bytes": 4280405600,
+      "shards": 1,
+      "sha256": "391c1e410fd9f4cf2de2b510273b56a84c19ce18f4fa3bfb3774031dac4ef068"
+     }
+    },
+    "revision": "a06e946bb6b655725eafa393f4a9745d460374c9"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-8B",
+   "family": "qwen3",
+   "architectures": [
+    "Qwen3ForCausalLM"
+   ],
+   "params_b": 8.191,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 36,
+   "hidden_size": 4096,
+   "intermediate_size": 12288,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 40960,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-8B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-8B-Q3_K_M.gguf",
+      "bytes": 4124161856,
+      "shards": 1,
+      "sha256": "4924cf38a3b3c4b27ead5ccb93e27027f9418738506ac50a24a70dfe8581a007"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-8B-Q4_K_M.gguf",
+      "bytes": 5027784512,
+      "shards": 1,
+      "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-8B-Q5_K_M.gguf",
+      "bytes": 5851113280,
+      "shards": 1,
+      "sha256": "159c694b93271e4edc1dc2a305b10cf981032c8f3035a7da00973312f0331504"
+     },
+     "Q6_K": {
+      "file": "Qwen3-8B-Q6_K.gguf",
+      "bytes": 6725900096,
+      "shards": 1,
+      "sha256": "0eaec718fdeab0f429dfa0ec481c090388811f5e63785ddb582292f4ef3c3827"
+     },
+     "Q8_0": {
+      "file": "Qwen3-8B-Q8_0.gguf",
+      "bytes": 8709519168,
+      "shards": 1,
+      "sha256": "0cfbf745760f07a76ddeb358dd025a27f2e11d1ca9c9a4169a373d52990fe86e"
+     }
+    },
+    "revision": "a6adef130ffb23ddaf1a62fec9dced968c9bc482"
+   },
+   "extra": {
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-8B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "family": "qwen3_moe",
+   "architectures": [
+    "Qwen3MoeForCausalLM"
+   ],
+   "params_b": 30.532,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 3.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 128,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 48,
+   "hidden_size": 2048,
+   "intermediate_size": 6144,
+   "num_attention_heads": 32,
+   "num_key_value_heads": 4,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-Coder-30B-A3B-Instruct-Q3_K_M.gguf",
+      "bytes": 14711850144,
+      "shards": 1,
+      "sha256": "30c83da425db2324444b6a6cecaf4c410038a2ec73a78de2436879dc0316a371"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "bytes": 18556689568,
+      "shards": 1,
+      "sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3-Coder-30B-A3B-Instruct-Q5_K_M.gguf",
+      "bytes": 21725584544,
+      "shards": 1,
+      "sha256": "4b78837bbec5ee248e4a5642bf608b6793721af41b92589e40c8da0bce58b907"
+     },
+     "Q6_K": {
+      "file": "Qwen3-Coder-30B-A3B-Instruct-Q6_K.gguf",
+      "bytes": 25092535456,
+      "shards": 1,
+      "sha256": "100b5121d09553fb1af3b873b21fb3ec3da5c306fc5cb09bd338c48e21b10875"
+     },
+     "Q8_0": {
+      "file": "Qwen3-Coder-30B-A3B-Instruct-Q8_0.gguf",
+      "bytes": 32483935392,
+      "shards": 1,
+      "sha256": "4ff1cff607804037bf6d2168249c570baa4e1621292b159c0e06591e0d7c3066"
+     }
+    },
+    "revision": "b17cb02dd882d5b6ab62fc777ad2995f19668350"
+   },
+   "extra": {
+    "moe_intermediate_size": 768,
+    "attention_bias": false,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 997554176,
+    "expert_bytes": 17553162240
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "family": "qwen3_next",
+   "architectures": [
+    "Qwen3NextForCausalLM"
+   ],
+   "params_b": 81.325,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 3.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 512,
+   "num_experts_per_tok": 10,
+   "num_hidden_layers": 48,
+   "hidden_size": 2048,
+   "intermediate_size": 5120,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 2,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 151936,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3-Next-80B-A3B-Instruct-Q3_K_M.gguf",
+      "bytes": 38299874080,
+      "shards": 1,
+      "sha256": "7705e294047a8c285b5f86556bef81e12bc9309988a9ad7e806e81cb730a86ee"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3-Next-80B-A3B-Instruct-Q4_K_M.gguf",
+      "bytes": 48506100512,
+      "shards": 1,
+      "sha256": "f73551b55e3796526c37772c96227151fa11af328802b8f9865d635104e280fd"
+     },
+     "Q5_K_M": {
+      "file": "Q5_K_M/Qwen3-Next-80B-A3B-Instruct-Q5_K_M-00001-of-00002.gguf",
+      "bytes": 56807578592,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q5_K_M/Qwen3-Next-80B-A3B-Instruct-Q5_K_M-00001-of-00002.gguf",
+        "bytes": 49575036512,
+        "sha256": "50e962664e0a4696cdddc4fe5d7e89b1417f9b2937f73bc88409bf418d8b0eb5"
+       },
+       {
+        "file": "Q5_K_M/Qwen3-Next-80B-A3B-Instruct-Q5_K_M-00002-of-00002.gguf",
+        "bytes": 7232542080,
+        "sha256": "9ec34786463bf64d7beb918c91f9a9b90920e7db43543ecd7b3b378f786778ac"
+       }
+      ]
+     },
+     "Q6_K": {
+      "file": "Q6_K/Qwen3-Next-80B-A3B-Instruct-Q6_K-00001-of-00002.gguf",
+      "bytes": 65540654048,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q6_K/Qwen3-Next-80B-A3B-Instruct-Q6_K-00001-of-00002.gguf",
+        "bytes": 49746770368,
+        "sha256": "e2f25badaa209030bb8e02832e88b6136468c4f493dbd50a24fbb75f4e830e3b"
+       },
+       {
+        "file": "Q6_K/Qwen3-Next-80B-A3B-Instruct-Q6_K-00002-of-00002.gguf",
+        "bytes": 15793883680,
+        "sha256": "bbcd4ff645b67bb8297358e298da2153be90a972967db64dd922a40d1dcbb072"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Q8_0/Qwen3-Next-80B-A3B-Instruct-Q8_0-00001-of-00002.gguf",
+      "bytes": 84812055520,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q8_0/Qwen3-Next-80B-A3B-Instruct-Q8_0-00001-of-00002.gguf",
+        "bytes": 49778432128,
+        "sha256": "431f9763857bf8052b03ab6ccaf8035d797174e8ba2d8dc042064a554b15a2bc"
+       },
+       {
+        "file": "Q8_0/Qwen3-Next-80B-A3B-Instruct-Q8_0-00002-of-00002.gguf",
+        "bytes": 35033623392,
+        "sha256": "1dc8aa48dbee993d90992a164e18389aed744de92bcadd22387f75364459edf4"
+       }
+      ]
+     }
+    },
+    "revision": "6688872b7a4e5eb8a121ceea08009530a024ba1d"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "moe_intermediate_size": 512,
+    "shared_expert_intermediate_size": 512,
+    "partial_rotary_factor": 0.25,
+    "use_sliding_window": false
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 1691681792,
+    "expert_bytes": 46808432640
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen3.5-0.8B",
+   "family": "qwen3_5",
+   "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "params_b": 0.873,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 24,
+   "hidden_size": 1024,
+   "intermediate_size": 3584,
+   "num_attention_heads": 8,
+   "num_key_value_heads": 2,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3.5-0.8B-Q3_K_M.gguf",
+      "bytes": 470167808,
+      "shards": 1,
+      "sha256": "c49ad509cd0a3f8584c4eff50d84202336bf9475b8a724c89f4061687c1fb510"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "bytes": 532517120,
+      "shards": 1,
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.5-0.8B-Q5_K_M.gguf",
+      "bytes": 590057728,
+      "shards": 1,
+      "sha256": "c3ef5827b322c4be08a3a26ce424460d8b37daf593356c2cc1f4e40a7ab0581b"
+     },
+     "Q6_K": {
+      "file": "Qwen3.5-0.8B-Q6_K.gguf",
+      "bytes": 639029504,
+      "shards": 1,
+      "sha256": "8408c5c222111cec253682b49eece2a02ed641ded68490001ec4ee160e71098e"
+     },
+     "Q8_0": {
+      "file": "Qwen3.5-0.8B-Q8_0.gguf",
+      "bytes": 811843840,
+      "shards": 1,
+      "sha256": "0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c"
+     }
+    },
+    "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "attention_bias": false,
+    "layer_types_count": {
+     "linear_attention": 18,
+     "full_attention": 6
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3.5-27B",
+   "family": "qwen3_5",
+   "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "params_b": 27.781,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 17408,
+   "num_attention_heads": 24,
+   "num_key_value_heads": 4,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.5-27B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3.5-27B-Q3_K_M.gguf",
+      "bytes": 13505116064,
+      "shards": 1,
+      "sha256": "f08ce37ebe8a7130db0c198262336773976b1e374f2444f898c41117710f0bb3"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.5-27B-Q4_K_M.gguf",
+      "bytes": 16740812704,
+      "shards": 1,
+      "sha256": "84b5f7f112156d63836a01a69dc3f11a6ba63b10a23b8ca7a7efaf52d5a2d806"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.5-27B-Q5_K_M.gguf",
+      "bytes": 19608995744,
+      "shards": 1,
+      "sha256": "e41a488a3f013dbfb323563d7250105b1e708daf084942f9011344ad1525996f"
+     },
+     "Q6_K": {
+      "file": "Qwen3.5-27B-Q6_K.gguf",
+      "bytes": 22453933984,
+      "shards": 1,
+      "sha256": "69e0f8527e0d937097cbcd486b51e2effaed963f49ef7962c9ef3eab45164ff8"
+     },
+     "Q8_0": {
+      "file": "Qwen3.5-27B-Q8_0.gguf",
+      "bytes": 28595763104,
+      "shards": 1,
+      "sha256": "6b0a101b0a86697fe11eabcc1a7db72699a9f3d4b18b6a1ac75ea3fb2c26c450"
+     }
+    },
+    "revision": "3221f178a6b842d04f1fb42f1c413534adcc0a6a"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "attention_bias": false,
+    "layer_types_count": {
+     "linear_attention": 48,
+     "full_attention": 16
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3.5-2B",
+   "family": "qwen3_5",
+   "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "params_b": 2.274,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 24,
+   "hidden_size": 2048,
+   "intermediate_size": 6144,
+   "num_attention_heads": 8,
+   "num_key_value_heads": 2,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3.5-2B-Q3_K_M.gguf",
+      "bytes": 1107149056,
+      "shards": 1,
+      "sha256": "8b049f98461020b7e15797e13413fc63b9b500ffa883c74618b618ecbc2bfccf"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "bytes": 1280835840,
+      "shards": 1,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.5-2B-Q5_K_M.gguf",
+      "bytes": 1435238656,
+      "shards": 1,
+      "sha256": "1885b3a9195f8cc09da9a7a7a75afdc1e8d5cbf9fc4a499c3961dddea37098ac"
+     },
+     "Q6_K": {
+      "file": "Qwen3.5-2B-Q6_K.gguf",
+      "bytes": 1574961408,
+      "shards": 1,
+      "sha256": "fc90339420b4298887aafb307a4291c55440b730133bbffe6ba9630503dcb548"
+     },
+     "Q8_0": {
+      "file": "Qwen3.5-2B-Q8_0.gguf",
+      "bytes": 2012012800,
+      "shards": 1,
+      "sha256": "1b04acba824817554f4ce23639bc8495ff70453b8fcb047900c731521021f2c1"
+     }
+    },
+    "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "attention_bias": false,
+    "layer_types_count": {
+     "linear_attention": 18,
+     "full_attention": 6
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-2B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3.5-35B-A3B",
+   "family": "qwen3_5_moe",
+   "architectures": [
+    "Qwen3_5MoeForConditionalGeneration"
+   ],
+   "params_b": 35.952,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 3.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 256,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 40,
+   "hidden_size": 2048,
+   "intermediate_size": null,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 2,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "quants": {
+     "MXFP4_MOE": {
+      "file": "Qwen3.5-35B-A3B-MXFP4_MOE.gguf",
+      "bytes": 21587638912,
+      "shards": 1,
+      "sha256": "0f135a59159030f4710477abc6f9922d2f13552c85bff736deaaef71023cd770"
+     },
+     "Q3_K_M": {
+      "file": "Qwen3.5-35B-A3B-Q3_K_M.gguf",
+      "bytes": 16356375168,
+      "shards": 1,
+      "sha256": "5607c8fcc8b04ada7d1a1152b9a5b6c1e67e6768232c16f6b03d9719d5ab1b2d"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.5-35B-A3B-Q4_K_M.gguf",
+      "bytes": 22016023168,
+      "shards": 1,
+      "sha256": "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.5-35B-A3B-Q5_K_M.gguf",
+      "bytes": 26249607808,
+      "shards": 1,
+      "sha256": "93198787ca7744a813f437317ff086b9abeb3f6fabbd5fa5702aa893fa315d89"
+     },
+     "Q6_K": {
+      "file": "Qwen3.5-35B-A3B-Q6_K.gguf",
+      "bytes": 28852861568,
+      "shards": 1,
+      "sha256": "56ddab06cc049b66fee8cff294c0b0e5e848f3381ed0da1a3a16a7bd80e8280a"
+     },
+     "Q8_0": {
+      "file": "Qwen3.5-35B-A3B-Q8_0.gguf",
+      "bytes": 36903139968,
+      "shards": 1,
+      "sha256": "3808866c016ab02b4adb26b873f7008a2cdd2c0704a39704050119ab0631db46"
+     }
+    },
+    "revision": "bc014a17be43adabd7066b7a86075ff935c6a4e2"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "moe_intermediate_size": 512,
+    "shared_expert_intermediate_size": 512,
+    "attention_bias": false,
+    "layer_types_count": {
+     "linear_attention": 30,
+     "full_attention": 10
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 2543462912,
+    "expert_bytes": 19461570560
+   }
+  },
+  {
+   "hf_id": "Qwen/Qwen3.5-4B",
+   "family": "qwen3_5",
+   "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "params_b": 4.66,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 32,
+   "hidden_size": 2560,
+   "intermediate_size": 9216,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 4,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": true,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3.5-4B-Q3_K_M.gguf",
+      "bytes": 2293388448,
+      "shards": 1,
+      "sha256": "d6981ab4d77ba712b48ef69d69042d75b5e39b9dce5fb5a5b054fd08e06afb95"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "bytes": 2740937888,
+      "shards": 1,
+      "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.5-4B-Q5_K_M.gguf",
+      "bytes": 3143656608,
+      "shards": 1,
+      "sha256": "8814232b85594dcd46c50e5b8b29324a7efe9e746edbe8a3d1df3d3fce7aad39"
+     },
+     "Q6_K": {
+      "file": "Qwen3.5-4B-Q6_K.gguf",
+      "bytes": 3525956768,
+      "shards": 1,
+      "sha256": "fdedd781c9ce676ab66b018ca247ff78e8a33c98098a822c1e2d5075e7718f66"
+     },
+     "Q8_0": {
+      "file": "Qwen3.5-4B-Q8_0.gguf",
+      "bytes": 4482403488,
+      "shards": 1,
+      "sha256": "10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1"
+     }
+    },
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "attention_bias": false,
+    "layer_types_count": {
+     "linear_attention": 24,
+     "full_attention": 8
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3.5-9B",
+   "family": "qwen3_5",
+   "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "params_b": 9.653,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 32,
+   "hidden_size": 4096,
+   "intermediate_size": 12288,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 4,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3.5-9B-Q3_K_M.gguf",
+      "bytes": 4673643744,
+      "shards": 1,
+      "sha256": "8fed90306e4f019e2bf35f3766470b7bc59ea1a9dae00f5ceb20b43cb5514393"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "bytes": 5680522464,
+      "shards": 1,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.5-9B-Q5_K_M.gguf",
+      "bytes": 6577841376,
+      "shards": 1,
+      "sha256": "dc2a39aef291f91a9116ad214058da0d86eb648743a124bd8c333787c4b9c91c"
+     },
+     "Q6_K": {
+      "file": "Qwen3.5-9B-Q6_K.gguf",
+      "bytes": 7458301152,
+      "shards": 1,
+      "sha256": "91898433cf5ce0a8f45516a4cc3e9343b6e01d052d01f684309098c66a326c59"
+     },
+     "Q8_0": {
+      "file": "Qwen3.5-9B-Q8_0.gguf",
+      "bytes": 9527502048,
+      "shards": 1,
+      "sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4"
+     }
+    },
+    "revision": "3885219b6810b007914f3a7950a8d1b469d598a5"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "attention_bias": false,
+    "layer_types_count": {
+     "linear_attention": 24,
+     "full_attention": 8
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3.6-27B",
+   "family": "qwen3_5",
+   "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "params_b": 27.781,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": null,
+   "num_experts_per_tok": null,
+   "num_hidden_layers": 64,
+   "hidden_size": 5120,
+   "intermediate_size": 17408,
+   "num_attention_heads": 24,
+   "num_key_value_heads": 4,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.6-27B-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Qwen3.6-27B-Q3_K_M.gguf",
+      "bytes": 13586217184,
+      "shards": 1,
+      "sha256": "bdfa99d488b501f5ca711f35c930f005319a064eabcaae23290571a25c499eeb"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.6-27B-Q4_K_M.gguf",
+      "bytes": 16817244384,
+      "shards": 1,
+      "sha256": "5ed60d0af4650a854b1755bd392f9aef4872643dc25a254bc68043fa638392a0"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.6-27B-Q5_K_M.gguf",
+      "bytes": 19509790944,
+      "shards": 1,
+      "sha256": "cfecab168156269f25d5ffe9e13cf2a401ca2f43a9693fa00bcd1625316ccbde"
+     },
+     "Q6_K": {
+      "file": "Qwen3.6-27B-Q6_K.gguf",
+      "bytes": 22523238624,
+      "shards": 1,
+      "sha256": "ec1805fe87e6519c461c1ed2d179865464a875ed241032ead65a354f979cfe14"
+     },
+     "Q8_0": {
+      "file": "Qwen3.6-27B-Q8_0.gguf",
+      "bytes": 28595763424,
+      "shards": 1,
+      "sha256": "f93f517f38e696d35a1a7df2c0e3155a64f4c4dcd662107a146ae263f7fb14ce"
+     }
+    },
+    "revision": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "attention_bias": false,
+    "partial_rotary_factor": 0.25,
+    "layer_types_count": {
+     "linear_attention": 48,
+     "full_attention": 16
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.6-27B"
+  },
+  {
+   "hf_id": "Qwen/Qwen3.6-35B-A3B",
+   "family": "qwen3_5_moe",
+   "architectures": [
+    "Qwen3_5MoeForConditionalGeneration"
+   ],
+   "params_b": 35.952,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": 3.0,
+   "active_params_source": "repo name suffix -A<n>B (approximate, not from config)",
+   "num_experts": 256,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 40,
+   "hidden_size": 2048,
+   "intermediate_size": null,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 2,
+   "head_dim": 256,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 262144,
+   "sliding_window": null,
+   "vocab_size": 248320,
+   "tie_word_embeddings": false,
+   "license": "apache-2.0",
+   "gated": false,
+   "config_source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "quants": {
+     "MXFP4_MOE": {
+      "file": "Qwen3.6-35B-A3B-MXFP4_MOE.gguf",
+      "bytes": 21706144736,
+      "shards": 1,
+      "sha256": "2fdd20997c4d88ee25f70f500c61f8b999378d92ab055f9d450fc70d617158d3"
+     },
+     "Q3_K_M": {
+      "file": "Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+      "bytes": 16600710112,
+      "shards": 1,
+      "sha256": "1b715841683f960bd9a49f008181bd910ee169b78d4cf465b6fde7f4d929ff99"
+     },
+     "Q4_K_M": {
+      "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+      "bytes": 22134528992,
+      "shards": 1,
+      "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61"
+     },
+     "Q5_K_M": {
+      "file": "Qwen3.6-35B-A3B-UD-Q5_K_M.gguf",
+      "bytes": 26456194016,
+      "shards": 1,
+      "sha256": "c13ce26253ea334df472bd8fbd2d6da66d8a41195c17f6fcbf44c4d20ece0932"
+     },
+     "Q6_K": {
+      "file": "Qwen3.6-35B-A3B-UD-Q6_K.gguf",
+      "bytes": 29308320736,
+      "shards": 1,
+      "sha256": "4fe53b148b46f9b88830e2a3055c5b15c3a4d1e3ddc9a1384a108d8b9d59f043"
+     },
+     "Q8_0": {
+      "file": "Qwen3.6-35B-A3B-Q8_0.gguf",
+      "bytes": 36903140320,
+      "shards": 1,
+      "sha256": "d1a395809f65a43a13ad119eb4e7acdef1ac6d68120f39902c8ab96e72794a59"
+     }
+    },
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c"
+   },
+   "extra": {
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "moe_intermediate_size": 512,
+    "shared_expert_intermediate_size": 512,
+    "attention_bias": false,
+    "partial_rotary_factor": 0.25,
+    "layer_types_count": {
+     "linear_attention": 30,
+     "full_attention": 10
+    }
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 2555013632,
+    "expert_bytes": 19568525312
+   }
+  },
+  {
+   "hf_id": "zai-org/GLM-4.5-Air",
+   "family": "glm4_moe",
+   "architectures": [
+    "Glm4MoeForCausalLM"
+   ],
+   "params_b": 110.469,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": 128,
+   "num_experts_per_tok": 8,
+   "num_hidden_layers": 46,
+   "hidden_size": 4096,
+   "intermediate_size": 10944,
+   "num_attention_heads": 96,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "head_dim_source": "config.head_dim",
+   "max_position_embeddings": 131072,
+   "sliding_window": null,
+   "vocab_size": 151552,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/zai-org/GLM-4.5-Air/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/GLM-4.5-Air-GGUF",
+    "quants": {
+     "Q3_K_M": {
+      "file": "Q3_K_M/GLM-4.5-Air-Q3_K_M-00001-of-00002.gguf",
+      "bytes": 57203694848,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q3_K_M/GLM-4.5-Air-Q3_K_M-00001-of-00002.gguf",
+        "bytes": 49958754976,
+        "sha256": "c5b59ad366fd7376cef63243ad7014e06ee4260e5854b5ac367699b3b2267d91"
+       },
+       {
+        "file": "Q3_K_M/GLM-4.5-Air-Q3_K_M-00002-of-00002.gguf",
+        "bytes": 7244939872,
+        "sha256": "da762539c9446edd159f58b6116aa65109d2d73b398aa2089a302c5675f63357"
+       }
+      ]
+     },
+     "Q4_K_M": {
+      "file": "Q4_K_M/GLM-4.5-Air-Q4_K_M-00001-of-00002.gguf",
+      "bytes": 72975748384,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q4_K_M/GLM-4.5-Air-Q4_K_M-00001-of-00002.gguf",
+        "bytes": 50000746752,
+        "sha256": "3e7e5d25a6db33b7c90f8c5203d6f490d6c0a4f04a46f228af0e33727db5df5e"
+       },
+       {
+        "file": "Q4_K_M/GLM-4.5-Air-Q4_K_M-00002-of-00002.gguf",
+        "bytes": 22975001632,
+        "sha256": "ac6e50523d45c53faf3bf72d8fe109f3dd54bc6abe98a7773a3636112ead82a6"
+       }
+      ]
+     },
+     "Q5_K_M": {
+      "file": "Q5_K_M/GLM-4.5-Air-Q5_K_M-00001-of-00002.gguf",
+      "bytes": 83519589632,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q5_K_M/GLM-4.5-Air-Q5_K_M-00001-of-00002.gguf",
+        "bytes": 49912654752,
+        "sha256": "fc28dbc9e6e2936af9943b2d3233bc0a522e669be418957f42e5b2629fed0ad7"
+       },
+       {
+        "file": "Q5_K_M/GLM-4.5-Air-Q5_K_M-00002-of-00002.gguf",
+        "bytes": 33606934880,
+        "sha256": "a52bf87db54a21c120b2306ebcd61bc1e4200dbee607973ee58b28591cc1c652"
+       }
+      ]
+     },
+     "Q6_K": {
+      "file": "Q6_K/GLM-4.5-Air-Q6_K-00001-of-00002.gguf",
+      "bytes": 99007528192,
+      "shards": 2,
+      "files": [
+       {
+        "file": "Q6_K/GLM-4.5-Air-Q6_K-00001-of-00002.gguf",
+        "bytes": 49689530784,
+        "sha256": "e51e8d925eabcf84f05bac6954fbbbf9113065fb65ae0b7cd11e40ff0dcbe4ec"
+       },
+       {
+        "file": "Q6_K/GLM-4.5-Air-Q6_K-00002-of-00002.gguf",
+        "bytes": 49317997408,
+        "sha256": "02f87aebcc281c012801e4678a54f8503eaf9752cb135b6b3f882d1613fe2fec"
+       }
+      ]
+     },
+     "Q8_0": {
+      "file": "Q8_0/GLM-4.5-Air-Q8_0-00001-of-00003.gguf",
+      "bytes": 117456506240,
+      "shards": 3,
+      "files": [
+       {
+        "file": "Q8_0/GLM-4.5-Air-Q8_0-00001-of-00003.gguf",
+        "bytes": 49793116576,
+        "sha256": "8a58096ec777113d5ee396af4198b6b0aeb91d9d02d933f44b310c1645a4a973"
+       },
+       {
+        "file": "Q8_0/GLM-4.5-Air-Q8_0-00002-of-00003.gguf",
+        "bytes": 49788877664,
+        "sha256": "dd9da13844bd2d9148515618228e654727d7438db062163ffb55d0ac4a2ba8d8"
+       },
+       {
+        "file": "Q8_0/GLM-4.5-Air-Q8_0-00003-of-00003.gguf",
+        "bytes": 17874512000,
+        "sha256": "f9674c7541e7641f6de6c41fcc62f5bcf2e312aff1c4e6d8d2e8927a8cef77c6"
+       }
+      ]
+     }
+    },
+    "revision": "506d64aa8c5cfe9dbbf00bc7a15739438f83204d"
+   },
+   "extra": {
+    "moe_intermediate_size": 1408,
+    "attention_bias": true,
+    "partial_rotary_factor": 0.5
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/zai-org/GLM-4.5-Air",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 5329042432,
+    "expert_bytes": 67637346304
+   }
+  },
+  {
+   "hf_id": "zai-org/GLM-4.7-Flash",
+   "family": "glm4_moe_lite",
+   "architectures": [
+    "Glm4MoeLiteForCausalLM"
+   ],
+   "params_b": 31.221,
+   "params_source": "api/models safetensors.total",
+   "active_params_b": null,
+   "active_params_source": null,
+   "num_experts": 64,
+   "num_experts_per_tok": 4,
+   "num_hidden_layers": 47,
+   "hidden_size": 2048,
+   "intermediate_size": 10240,
+   "num_attention_heads": 20,
+   "num_key_value_heads": 20,
+   "head_dim": null,
+   "head_dim_source": null,
+   "max_position_embeddings": 202752,
+   "sliding_window": null,
+   "vocab_size": 154880,
+   "tie_word_embeddings": false,
+   "license": "mit",
+   "gated": false,
+   "config_source": "https://huggingface.co/zai-org/GLM-4.7-Flash/resolve/main/config.json",
+   "gguf": {
+    "repo": "unsloth/GLM-4.7-Flash-GGUF",
+    "quants": {
+     "MXFP4_MOE": {
+      "file": "GLM-4.7-Flash-MXFP4_MOE.gguf",
+      "bytes": 16968499296,
+      "shards": 1,
+      "sha256": "ecf4f3fd9448e45d01e1cacb54d9feaf308253d77e97893fac22b78bd9d04c4e"
+     },
+     "Q3_K_M": {
+      "file": "GLM-4.7-Flash-Q3_K_M.gguf",
+      "bytes": 14614624608,
+      "shards": 1,
+      "sha256": "d11329183bbb320f11d025b66c4d546e4b58010381a580708ef2fe7415a92307"
+     },
+     "Q4_K_M": {
+      "file": "GLM-4.7-Flash-Q4_K_M.gguf",
+      "bytes": 18312339808,
+      "shards": 1,
+      "sha256": "29837ed2c0fc5f51981adf8ac8083fcf80743c598381f13e9f06cbad0498b174"
+     },
+     "Q5_K_M": {
+      "file": "GLM-4.7-Flash-Q5_K_M.gguf",
+      "bytes": 21408850272,
+      "shards": 1,
+      "sha256": "167848c4b460887d7a52c44c378d3996a0d38b3302ac2045494dc8b50869a893"
+     },
+     "Q6_K": {
+      "file": "GLM-4.7-Flash-Q6_K.gguf",
+      "bytes": 24693098848,
+      "shards": 1,
+      "sha256": "f5bdc431802d7a3dab3be5a50ad0848a5569fd45c98c5e2ad83412c87cd887dc"
+     },
+     "Q8_0": {
+      "file": "GLM-4.7-Flash-Q8_0.gguf",
+      "bytes": 31842799968,
+      "shards": 1,
+      "sha256": "8c0922b03326932a40315ce92bbee01cc836ad18664268019143c898bdd7dd0b"
+     }
+    },
+    "revision": "0d32489ecb9db6d2a4fc93bd27ef01519f95474d"
+   },
+   "extra": {
+    "moe_intermediate_size": 1536,
+    "attention_bias": false,
+    "partial_rotary_factor": 1.0,
+    "kv_lora_rank": 512,
+    "q_lora_rank": 768,
+    "qk_rope_head_dim": 64,
+    "qk_nope_head_dim": 192,
+    "v_head_dim": 256
+   },
+   "fetched_at": "2026-12-15T00:40:30Z",
+   "source_url": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+   "moe_bytes": {
+    "quant": "Q4_K_M",
+    "dense_bytes": 1532987904,
+    "expert_bytes": 16769875968
+   }
+  }
+ ],
+ "failures": [
+  {
+   "hf_id": "google/gemma-3-1b-it",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "google/gemma-3-4b-it",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "google/gemma-3-12b-it",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "google/gemma-3-27b-it",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.2-1B-Instruct",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.2-3B-Instruct",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "meta-llama/Llama-3.3-70B-Instruct",
+   "stage": "config (original repo)",
+   "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+   "hf_id": "LGAI-EXAONE/EXAONE-4.0-32B",
+   "stage": "gguf",
+   "error": "no unsloth/ or bartowski/ GGUF repo with the same name"
+  }
+ ]
+}

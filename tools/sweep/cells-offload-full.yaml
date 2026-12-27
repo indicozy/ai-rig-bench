@@ -1,0 +1,38 @@
+# Qwen4 35B-A3B on one card plus RAM with the card filled: --n-cpu-moe 24 left 4 GB of it free.
+cells:
+- id: llamacpp-qwen4-q4km-offload-full-draft-off
+  engine: llama.cpp
+  engine_version: b13335
+  model_label: qwen4-35b-a3b
+  format: q4_k_m
+  config: expert-offload
+  launch: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server -m /home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf --n-cpu-moe 17 -ngl 99 -fa on -c 17408 -np 1 --no-webui  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/health
+  api_model_name: qwen4-35b-a3b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+  exclusive: true
+  cuda_visible: '0'
+  env:
+    LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+- id: llamacpp-qwen4-q4km-offload-full-draft-on
+  engine: llama.cpp
+  engine_version: b13335
+  model_label: qwen4-35b-a3b
+  format: q4_k_m
+  config: expert-offload
+  launch: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server -m /home/user/ai-models/airig-sweep/unsloth__Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf --n-cpu-moe 18 -ngl 99 -fa on -c 17408 -np 1 --no-webui --spec-type draft-mtp --spec-draft-n-max 3 --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/health
+  api_model_name: qwen4-35b-a3b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'on'
+  exclusive: true
+  cuda_visible: '0'
+  env:
+    LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335

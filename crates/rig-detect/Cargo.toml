@@ -1,0 +1,12 @@
+[package]
+name = "rig-detect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rig-types.workspace = true
+
+[dev-dependencies]
+serde_json = "1.0.157"

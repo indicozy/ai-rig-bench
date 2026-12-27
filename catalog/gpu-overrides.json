@@ -1,0 +1,170 @@
+[
+  {
+    "canonical_id": "nvidia-rtx-5090-32gb",
+    "bandwidth_gbs": 1792,
+    "data_rate_gbps": 28,
+    "bus_width_bits": 512,
+    "source_url": "https://www.techpowerup.com/review/nvidia-geforce-rtx-5090-founders-edition",
+    "note": "28 Gbps GDDR7 x 512-bit = 1792 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-5090-d-32gb",
+    "bandwidth_gbs": 1792,
+    "data_rate_gbps": 28,
+    "bus_width_bits": 512,
+    "source_url": "https://technical.city/en/gpu/GeForce-RTX-5090-D",
+    "note": "Same memory subsystem as RTX 5090: 28 Gbps GDDR7 x 512-bit = 1792 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-5090-d-v2-24gb",
+    "bandwidth_gbs": 1344,
+    "data_rate_gbps": 28,
+    "bus_width_bits": 384,
+    "source_url": "https://www.tomshardware.com/pc-components/gpus/nvidia-rtx-5090d-v2-limits-ai-performance-even-more-with-25-percent-less-vram-and-bandwidth-downgraded-gaming-flagship-keeps-same-usd2299-msrp-in-china",
+    "note": "28 Gbps GDDR7 x 384-bit = 1344 GB/s. Source: Tom's Hardware article on the RTX 5090D v2 (URL not recorded in the brief; add it before relying on this row)."
+  },
+  {
+    "canonical_id": "nvidia-rtx-3050-laptop-4gb",
+    "bandwidth_gbs": 192,
+    "data_rate_gbps": 12,
+    "bus_width_bits": 128,
+    "source_url": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series",
+    "note": "12 Gbps GDDR6 x 128-bit = 192 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-3050-laptop-6gb",
+    "bandwidth_gbs": 144,
+    "data_rate_gbps": 12,
+    "bus_width_bits": 96,
+    "source_url": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series",
+    "note": "12 Gbps GDDR6 x 96-bit = 144 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-3060-laptop-6gb",
+    "bandwidth_gbs": 336,
+    "data_rate_gbps": 14,
+    "bus_width_bits": 192,
+    "source_url": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series",
+    "note": "14 Gbps GDDR6 x 192-bit = 336 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-3070-laptop-8gb",
+    "bandwidth_gbs": 448,
+    "data_rate_gbps": 14,
+    "bus_width_bits": 256,
+    "source_url": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series",
+    "note": "14 Gbps GDDR6 x 256-bit = 448 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-4050-6gb",
+    "bandwidth_gbs": 192,
+    "data_rate_gbps": 16,
+    "bus_width_bits": 96,
+    "source_url": "https://www.nvidia.com/en-gb/geforce/laptops/compare.md",
+    "note": "16 Gbps GDDR6 x 96-bit = 192 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-4060-laptop-8gb",
+    "bandwidth_gbs": 256,
+    "data_rate_gbps": 16,
+    "bus_width_bits": 128,
+    "source_url": "https://www.nvidia.com/en-gb/geforce/laptops/compare.md",
+    "note": "16 Gbps GDDR6 x 128-bit = 256 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-4070-laptop-8gb",
+    "bandwidth_gbs": 256,
+    "data_rate_gbps": 16,
+    "bus_width_bits": 128,
+    "source_url": "https://www.nvidia.com/en-gb/geforce/laptops/compare.md",
+    "note": "Data rate inferred (16 Gbps GDDR6 x 128-bit = 256 GB/s); not read from the page."
+  },
+  {
+    "canonical_id": "nvidia-rtx-4080-laptop-12gb",
+    "bandwidth_gbs": 432,
+    "data_rate_gbps": 18,
+    "bus_width_bits": 192,
+    "source_url": "https://www.nvidia.com/en-gb/geforce/laptops/compare.md",
+    "note": "18 Gbps GDDR6 x 192-bit = 432 GB/s."
+  },
+  {
+    "canonical_id": "nvidia-rtx-4090-laptop-16gb",
+    "bandwidth_gbs": 576,
+    "data_rate_gbps": 18,
+    "bus_width_bits": 256,
+    "source_url": "https://www.nvidia.com/en-gb/geforce/laptops/compare.md",
+    "note": "Data rate inferred (18 Gbps GDDR6 x 256-bit = 576 GB/s); not read from the page."
+  },
+  {
+    "canonical_id": "nvidia-gb10-128gb",
+    "bandwidth_gbs": 273,
+    "data_rate_gbps": 8.533,
+    "bus_width_bits": 256,
+    "source_url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+    "note": "LPDDR5X unified memory, 256-bit; 8.533 Gbps effective gives 273 GB/s (exact product 273.06, rounded). Bus width filled here because the catalog entry had none."
+  },
+  {
+    "canonical_id": "amd-rx-460-2gb",
+    "bandwidth_gbs": 112,
+    "data_rate_gbps": 7,
+    "bus_width_bits": 128,
+    "source_url": "https://technical.city/en/gpu/Radeon-RX-5600-XT-vs-Radeon-RX-460",
+    "note": "7 Gbps GDDR5 x 128-bit = 112 GB/s."
+  },
+  {
+    "canonical_id": "amd-rx-460-4gb",
+    "bandwidth_gbs": 112,
+    "data_rate_gbps": 7,
+    "bus_width_bits": 128,
+    "source_url": "https://technical.city/en/gpu/Radeon-RX-5600-XT-vs-Radeon-RX-460",
+    "note": "4 GB variant assumed to share the 2 GB memory spec (7 Gbps x 128-bit)."
+  },
+  {
+    "canonical_id": "amd-rx-470-4gb",
+    "bandwidth_gbs": 211.2,
+    "data_rate_gbps": 6.6,
+    "bus_width_bits": 256,
+    "source_url": "https://www.anandtech.com/show/10530",
+    "note": "8 GB reference spec (6.6 Gbps GDDR5 x 256-bit = 211.2 GB/s) applied to the 4 GB variant."
+  },
+  {
+    "canonical_id": "amd-rx-470-8gb",
+    "bandwidth_gbs": 211.2,
+    "data_rate_gbps": 6.6,
+    "bus_width_bits": 256,
+    "source_url": "https://www.anandtech.com/show/10530",
+    "note": "8 GB reference spec: 6.6 Gbps GDDR5 x 256-bit = 211.2 GB/s."
+  },
+  {
+    "canonical_id": "amd-rx-470d-4gb",
+    "bandwidth_gbs": 211.2,
+    "data_rate_gbps": 6.6,
+    "bus_width_bits": 256,
+    "source_url": "https://www.anandtech.com/show/10530",
+    "note": "8 GB reference spec (6.6 Gbps x 256-bit) applied to the 4 GB RX 470D variant."
+  },
+  {
+    "canonical_id": "amd-rx-480-4gb",
+    "bandwidth_gbs": 224,
+    "data_rate_gbps": 7,
+    "bus_width_bits": 256,
+    "source_url": "https://www.tomshardware.com/reviews/amd-radeon-rx-480-polaris-10%2C4616.html",
+    "note": "7 Gbps GDDR5 x 256-bit = 224 GB/s."
+  },
+  {
+    "canonical_id": "amd-rx-480-8gb",
+    "bandwidth_gbs": 256,
+    "data_rate_gbps": 8,
+    "bus_width_bits": 256,
+    "source_url": "https://www.tomshardware.com/reviews/amd-radeon-rx-480-polaris-10%2C4616.html",
+    "note": "8 Gbps GDDR5 x 256-bit = 256 GB/s."
+  },
+  {
+    "canonical_id": "amd-rx-5600-xt-6gb",
+    "bandwidth_gbs": 288,
+    "data_rate_gbps": 12,
+    "bus_width_bits": 192,
+    "source_url": "https://technical.city/en/gpu/Radeon-RX-5600-XT-vs-Radeon-RX-460",
+    "note": "Launch spec, 12 Gbps GDDR6 x 192-bit = 288 GB/s. A later BIOS raised the rate (336 GB/s); the launch value is used."
+  }
+]

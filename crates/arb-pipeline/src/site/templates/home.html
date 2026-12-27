@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}{% from "macros.html" import bar %}
+<h1>What runs on your GPU, and how fast</h1>
+<div id="gpu-search-box" class="search" hidden>
+<label for="gpu-search">Search GPUs by name</label>
+<input id="gpu-search" type="search" autocomplete="off">
+<p id="gpu-empty" hidden>No GPU with that name</p>
+</div>
+<ul id="gpu-list" class="gpu-list">
+{% for g in gpus %}
+<li><a href="/gpu/{{ g.slug }}/">{{ g.name }}</a> <span>{% if g.vram_gb == "0" %}shared memory{% else %}{{ g.vram_gb }} GB{% endif %}</span></li>
+{% endfor %}
+</ul>
+{% if comparison %}
+<section class="compare">
+<h2>{{ comparison.model }} at {{ comparison.quant }}, one card</h2>
+<table>
+<thead><tr><th>Card</th><th class="num">Tokens/s</th><th>Range</th><th class="num">Results</th></tr></thead>
+<tbody>
+{% for r in comparison.rows %}
+<tr><td><a href="/gpu/{{ r.slug }}/">{{ r.card }}</a></td><td class="num">{{ r.median }}</td><td>{{ bar(r.bar) }}</td><td class="num">{{ r.n }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+{% endif %}
+<p>These speeds are medians of llama.cpp text generation results that people posted in GitHub discussions. The bar shows the range and the line marks the median. The data set holds {{ results }} measured results{% if generated_at %} as of {{ generated_at[:10] }}{% endif %}. On the GPU pages, an outlined bar marks an estimate. The <a href="/methodology/">methodology</a> explains how we collect and check the results.</p>
+{% endblock %}
+{% block scripts %}<script src="/static/search.js" defer></script>
+{% endblock %}

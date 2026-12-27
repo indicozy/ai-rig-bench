@@ -1,0 +1,123 @@
+# One-card runs that fill the gaps in engine_factors: a MoE that fits one card, and capy-flash against llama.cpp.
+# The 3-bit 27B files differ (GSQ 12.5 GB, IQ3_S 12.0 GB), so the ratio covers engine and format.
+cells:
+- id: llamacpp-gpt-oss-20b
+  engine: llama.cpp
+  engine_version: b13335
+  model_label: gpt-oss-20b
+  format: q4_k_m
+  config: single
+  launch: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server -m /mnt/ai_models/airig-engines/models/gap/gpt-oss-20b-Q4_K_M.gguf -ngl 99 -fa on -c 17408 -np 1 --no-webui  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/health
+  api_model_name: gpt-oss-20b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+  env:
+    LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+- id: ik-llama-gpt-oss-20b
+  engine: ik_llama.cpp
+  engine_version: fdbc11b4
+  model_label: gpt-oss-20b
+  format: q4_k_m
+  config: single
+  launch: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin/llama-server -m /mnt/ai_models/airig-engines/models/gap/gpt-oss-20b-Q4_K_M.gguf -ngl 99 -fa on -c 17408 -np 1  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/v1/models
+  api_model_name: gpt-oss-20b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+  env:
+    LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/ik_llama.cpp-fdbc11b4/build/bin
+- id: ollama-gpt-oss-20b
+  engine: Ollama
+  engine_version: v0.40.22
+  model_label: gpt-oss-20b
+  format: q4_k_m
+  config: single
+  launch: /home/user/Documents/projects/proga/ai-rig-bench/tools/sweep/wrappers/ollama_serve.sh {port} /mnt/ai_models/airig-engines/models/gap/gpt-oss-20b-Q4_K_M.gguf gpt-oss-20b  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/v1/models/gpt-oss-20b
+  api_model_name: gpt-oss-20b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+- id: mistralrs-gpt-oss-20b
+  engine: mistral.rs
+  engine_version: v0.9.5
+  model_label: gpt-oss-20b
+  format: q4_k_m
+  config: single
+  launch: /mnt/ai_models/airig-engines/mistralrs-0.9.5/bin/mistralrs serve --format gguf -f /mnt/ai_models/airig-engines/models/gap/gpt-oss-20b-Q4_K_M.gguf --max-seqs 1 --paged-attn off  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/v1/models
+  api_model_name: gpt-oss-20b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+  env:
+    HF_HUB_OFFLINE: '1'
+- id: fastllm-gpt-oss-20b
+  engine: FastLLM
+  engine_version: 1.9.2
+  model_label: gpt-oss-20b
+  format: q4_k_m
+  config: single
+  launch: env PYTHONPATH=/mnt/ai_models/airig-engines/ftllm-pkg /mnt/ai_models/airig-engines/ftllm-venv/bin/python -c "import sys; sys.argv=['ftllm', 'server', '/mnt/ai_models/airig-engines/models/gap/gpt-oss-20b-Q4_K_M.gguf', '--device', 'cuda', '--max_batch', '1', '--max_context_length', '17408', '--model_name', 'gpt-oss-20b']+sys.argv[1:]; from ftllm.cli import main; main()"  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/v1/models
+  api_model_name: gpt-oss-20b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+- id: llamacpp-27b-iq3
+  engine: llama.cpp
+  engine_version: b13335
+  model_label: qwen3.8-27b
+  format: iq3_s
+  config: single
+  launch: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335/llama-server -m /mnt/ai_models/airig-engines/models/gap/Qwen3.8-27B-UD-IQ3_S.gguf -ngl 99 -fa on -c 17408 -np 1 --no-webui  --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/health
+  api_model_name: qwen3.8-27b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+  env:
+    LD_LIBRARY_PATH: /mnt/ai_models/airig-engines/llama.cpp-b13335/llama-b13335
+- id: capy-27b-3bit-draft-off
+  engine: capy-flash
+  engine_version: v0.17.5 (80ec3603)
+  model_label: qwen3.8-27b
+  format: capy-3bit
+  config: single
+  launch: /mnt/ai_models/llm-bench/engines/capy-flash/build/apps/ninfer-serve /home/user/ai-models/airig-sweep/capy-flash/qwen3_8_27b_gsq3.ninfer --profile 27b-16gb --model-id qwen3.8-27b --no-vision --chat-template /mnt/ai_models/llm-bench/engines/capy-flash/tools/chat_templates/qwen3_8.jinja --spec off --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/health
+  api_model_name: qwen3.8-27b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'off'
+- id: capy-27b-3bit-draft-on
+  engine: capy-flash
+  engine_version: v0.17.5 (80ec3603)
+  model_label: qwen3.8-27b
+  format: capy-3bit
+  config: single
+  launch: /mnt/ai_models/llm-bench/engines/capy-flash/build/apps/ninfer-serve /home/user/ai-models/airig-sweep/capy-flash/qwen3_8_27b_gsq3.ninfer --profile 27b-16gb --model-id qwen3.8-27b --no-vision --chat-template /mnt/ai_models/llm-bench/engines/capy-flash/tools/chat_templates/qwen3_8.jinja --host 127.0.0.1 --port {port}
+  ready_url: http://127.0.0.1:{port}/health
+  api_model_name: qwen3.8-27b
+  startup_timeout_s: 900
+  enabled: true
+  prefix_cache: 'on'
+  workload: prose
+  drafting: 'on'

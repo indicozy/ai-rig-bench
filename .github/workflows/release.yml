@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  # Runs project and dependency code, so it can only read.
+  build:
+    name: test and build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ github.ref_name }}
+      TARGET: x86_64-unknown-linux-musl
+      ASSET: airig-${{ github.ref_name }}-x86_64-linux.tar.gz
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the workspace version
+        run: |
+          want="${TAG#v}"
+          have=$(awk '/^\[workspace\.package\]/{f=1; next} /^\[/{f=0} f && /^version[[:space:]]*=/{gsub(/.*=[[:space:]]*"|"[[:space:]]*$/, ""); print; exit}' Cargo.toml)
+          echo "tag version: $want, workspace version: $have"
+          if [ -z "$have" ] || [ "$want" != "$have" ]; then
+            echo "::error::tag $TAG does not match workspace version $have in Cargo.toml" >&2
+            exit 1
+          fi
+
+      - name: Install Rust stable with rustup
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Run tests
+        run: cargo test --workspace --locked
+
+      # The TLS library has C code. clang is on the runner image, so nothing has to be installed.
+      - name: Build airig for musl
+        env:
+          CC_x86_64_unknown_linux_musl: clang
+        run: cargo build --release --locked -p airig --target "$TARGET"
+
+      - name: Smoke test and package
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage"
+          out="$GITHUB_WORKSPACE/out"
+          mkdir -p "$stage" "$out"
+          cp "target/$TARGET/release/airig" "$stage/airig"
+          cp README.md LICENSE DISCLAIMER.md "$stage/"
+          cd "$stage"
+          ./airig --version
+          env HOME="$(mktemp -d)" ./airig list --json --no-probe > list.json
+          python3 -I -c 'import json, sys; d = json.load(open(sys.argv[1], encoding="utf-8")); assert "entries" in d' list.json
+          tar -czf "$out/$ASSET" airig README.md LICENSE DISCLAIMER.md
+          cd "$out"
+          sha256sum "$ASSET" > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Hand the files to the release job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: out/
+          if-no-files-found: error
+
+  # Can publish, so it runs no project code.
+  release:
+    name: attest and draft release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Get the built files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: out
+
+      - name: Check the checksums
+        run: cd out && sha256sum -c SHA256SUMS
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: 'out/*.tar.gz'
+
+      - name: Create draft GitHub release
+        env:
+          TAG: ${{ github.ref_name }}
+          ASSET: airig-${{ github.ref_name }}-x86_64-linux.tar.gz
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$GITHUB_WORKSPACE/out"
+          gh release create "$TAG" --draft --verify-tag --title "airig $TAG" "$ASSET" SHA256SUMS

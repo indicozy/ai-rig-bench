@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ heading }}</h1>
+{% for p in paragraphs %}
+<p>{{ p }}</p>
+{% endfor %}
+{{ body|safe }}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>
+{% endif %}
+{% if heading == "Data" %}<p><a href="/data/pack-v1.1.json">Download the data pack (pack-v1.1.json)</a></p>{% endif %}
+{% endblock %}

@@ -142,7 +142,7 @@ pub fn get() -> String {
 
     out.push_str(&h2("Download"));
     out.push_str(&p(
-        "airig 0.1.0 needs 64-bit Linux (x86_64) and an NVIDIA card with its driver. It does not find AMD or Intel cards yet.",
+        "airig 0.1.0 needs 64-bit Linux (x86_64) and an NVIDIA card with its driver. Version 0.2 will add AMD Radeon cards. Built-in graphics and Intel cards are not supported.",
     ));
     out.push_str(&format!(
         "<p><a href=\"{RELEASE}/{ASSET}\">Download airig 0.1.0 for Linux</a> (5 MB). The <a href=\"{RELEASE}/SHA256SUMS\">checksum file</a> and the <a href=\"{REPO}\">source code</a> are on GitHub.</p>\n"

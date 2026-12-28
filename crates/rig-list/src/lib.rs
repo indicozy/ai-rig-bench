@@ -57,7 +57,8 @@ pub fn build_list(
     pack: Option<&AnyPack>,
     opts: &ListOpts,
 ) -> Vec<ListEntry> {
-    let catalog: Vec<Option<CatalogGpu>> = rig.gpus.iter().map(|g| gpu_entry(&g.name, g.vram_mb, gpus)).collect();
+    let catalog: Vec<Option<CatalogGpu>> =
+        rig.gpus.iter().map(|g| gpu_entry_vendor(&g.name, g.vram_mb, g.vendor.as_deref(), gpus)).collect();
     let bws: Vec<Option<f64>> = catalog.iter().map(|c| c.as_ref().map(|c| c.bandwidth_gbs)).collect();
     let specs: Vec<Option<GpuSpec>> = rig
         .gpus
@@ -522,6 +523,18 @@ pub const CALIBRATION_MAX_QUANT_STEPS: usize = 2;
 pub const CALIBRATION_CLAMP: (f64, f64) = (0.5, 2.5);
 pub const CALIBRATION_BAND: f64 = 0.10;
 
+/// Reports a public cell needs before an implausible ratio is believed.
+pub const CALIBRATION_MIN_REPORTS: u64 = 3;
+
+/// False for a thinly reported public cell whose ratio to physics is outside `CALIBRATION_CLAMP`: most likely
+/// a run that spilled into RAM (RX 7900 XTX, gemma-3-27b Q6_K: 7 tok/s). The project's own runs
+/// (`data/seed/...`) and cells with `CALIBRATION_MIN_REPORTS` reports always count.
+fn plausible(c: &Cell, ratio: f64) -> bool {
+    c.n_comments >= CALIBRATION_MIN_REPORTS
+        || c.sources.iter().any(|s| s.starts_with("data/seed/"))
+        || (CALIBRATION_CLAMP.0..=CALIBRATION_CLAMP.1).contains(&ratio)
+}
+
 /// A calibrated answer: tok/s, the number of cells used, and the clamped median ratio.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Calibrated {
@@ -603,7 +616,7 @@ pub fn calibrate_v11(
                 ..q.clone()
             };
             let p = pack.physics_tps(&cq, input, spec)? * factor;
-            (p > 0.0).then(|| c.tps_median / p)
+            (p > 0.0).then(|| c.tps_median / p).filter(|&ratio| plausible(c, ratio))
         })
         .collect();
     let n = ratios.len();
@@ -744,7 +757,11 @@ fn config_speed(env: &Env, arch: &ModelArch, input: &V11Input, m: &Value, pick: 
         PMode::OneGpu => placed.first().and_then(|(name, bw)| single_gpu(env, name, *bw, &load)),
         PMode::LayerSplit => {
             // Layers run in sequence, so no card adds bandwidth to one stream: the slower card
-            // sets the pace, and the split costs LAYER_SPLIT_FACTOR on top.
+            // sets the pace, and the split costs LAYER_SPLIT_FACTOR on top. A card without data next to a known
+            // one may be the slower card: no speed instead of the known card's.
+            if placed.iter().any(|p| p.1.is_none()) && placed.iter().any(|p| p.1.is_some()) {
+                return None;
+            }
             let slow = placed
                 .iter()
                 .min_by(|a, b| a.1.unwrap_or(f64::MAX).total_cmp(&b.1.unwrap_or(f64::MAX)));
@@ -784,7 +801,7 @@ fn single_gpu(env: &Env, gpu_name: &str, gpu_bw: Option<f64>, load: &Load) -> Op
 /// The v1.1 query for one card, from the load (file bytes, depth, flash attention on).
 fn v11_query(gpu_name: &str, load: &Load) -> Query {
     Query {
-        gpu: canon_gpu(gpu_name),
+        gpu: pack_gpu_name(gpu_name),
         backend: backend_for(gpu_name).to_string(),
         model_family: load.family.to_lowercase(),
         params_b: load.arch.params_b,
@@ -799,7 +816,7 @@ fn v11_query(gpu_name: &str, load: &Load) -> Query {
 
 /// A calibrated Near answer for one card (`split`: the `2x` config at the split factor).
 fn calibrated_calc(pack: &PackV11, card: &str, spec: Option<&GpuSpec>, load: &Load, split: bool) -> Option<Calc> {
-    let cid = pack.gpu_id(card)?;
+    let cid = pack.gpu_id(&pack_gpu_name(card))?;
     let config = if split { format!("2x {cid}") } else { cid.to_string() };
     let factor = if split { LAYER_SPLIT_FACTOR } else { 1.0 };
     let q = v11_query(card, load);
@@ -809,7 +826,7 @@ fn calibrated_calc(pack: &PackV11, card: &str, spec: Option<&GpuSpec>, load: &Lo
         tier: Tier::Near,
         interval: Some(Interval { low: (c.tps * (1.0 - CALIBRATION_BAND)) as f32, high: (c.tps * (1.0 + CALIBRATION_BAND)) as f32 }),
         newest: None,
-        source: format!("speed: calibrated: {} cells, r={:.2} (calibrated to your measurements)", c.n, c.r),
+        source: format!("speed: calibrated: {} cells, r={:.2} (calibrated to runs on this card model)", c.n, c.r),
         kind: RangeKind::Own,
         n_runs: Some(c.n as u32),
         n_machines: None,
@@ -820,7 +837,7 @@ fn calibrated_calc(pack: &PackV11, card: &str, spec: Option<&GpuSpec>, load: &Lo
 /// `None` sends the caller to single-card x `LAYER_SPLIT_FACTOR`.
 fn split_v11(env: &Env, card: &str, load: &Load) -> Option<Calc> {
     let Some(AnyPack::V11(p)) = env.pack else { return None };
-    let cid = p.gpu_id(card)?;
+    let cid = p.gpu_id(&pack_gpu_name(card))?;
     if let Some(cell) = measured_cell(p, &format!("2x {cid}"), &v11_query(card, load), load.model_ids) {
         return Some(Calc {
             tok_s: cell.tps_median as f32,
@@ -842,7 +859,7 @@ fn pack_or_rough(env: &Env, gpu_name: &str, gpu_bw: Option<f64>, load: &Load) ->
     let v11 = matches!(env.pack, Some(AnyPack::V11(_)));
     if let (Some(pack), true) = (env.pack, !moe || v11) {
         let q = Query {
-            gpu: canon_gpu(gpu_name),
+            gpu: pack_gpu_name(gpu_name),
             backend: backend_for(gpu_name).to_string(),
             model_family: load.family.to_lowercase(),
             params_b: load.arch.params_b,
@@ -856,7 +873,7 @@ fn pack_or_rough(env: &Env, gpu_name: &str, gpu_bw: Option<f64>, load: &Load) ->
         let spec = spec_by_name(env, gpu_name);
         // A measured cell under any of the model's ids wins before the physics answer.
         let measured = match pack {
-            AnyPack::V11(p) => p.gpu_id(gpu_name).and_then(|cid| measured_cell(p, cid, &q, load.model_ids)),
+            AnyPack::V11(p) => p.gpu_id(&pack_gpu_name(gpu_name)).and_then(|cid| measured_cell(p, cid, &q, load.model_ids)),
             _ => None,
         };
         if let Some(cell) = measured {
@@ -1014,13 +1031,14 @@ fn to_mb(x: f64) -> u32 {
     x.max(0.0).round() as u32
 }
 
-/// Backend string for the pack query, by GPU vendor name.
+/// Backend string for the pack query, by GPU vendor name: the backend the installer sets up for
+/// that vendor (CUDA for NVIDIA, Vulkan for AMD, Metal for Apple).
 pub fn backend_for(gpu_name: &str) -> &'static str {
     let n = gpu_name.to_lowercase();
     if n.contains("nvidia") || n.contains("geforce") || n.contains("rtx") || n.contains("gtx") {
         "CUDA"
     } else if n.contains("amd") || n.contains("radeon") {
-        "ROCm"
+        "Vulkan"
     } else if n.contains("apple") {
         "Metal"
     } else {
@@ -1060,21 +1078,60 @@ pub struct CatalogGpu {
     pub bandwidth_gbs: f64,
     /// Chip generation ("Blackwell"); `None` when the catalog has none.
     pub arch: Option<String>,
+    /// The catalog's canonical id (`amd-rx-7900-xtx-24gb`).
+    pub canonical_id: String,
 }
 
 /// The catalog entry matched by `gpu_bandwidth`'s rule: vendor and bandwidth.
 pub fn gpu_entry(name: &str, vram_mb: u32, gpus: &Value) -> Option<CatalogGpu> {
+    gpu_entry_vendor(name, vram_mb, None, gpus)
+}
+
+/// Drop a leading `amd `, then a leading `radeon `, then a trailing ` graphics` (each once). RX cards also
+/// lose a trailing ` series`: libdrm calls the RX 580 `AMD Radeon RX 580 Series`.
+fn strip_amd_name(s: &str) -> &str {
+    let s = s.strip_prefix("amd ").unwrap_or(s);
+    let s = s.strip_prefix("radeon ").unwrap_or(s);
+    let s = s.strip_suffix(" graphics").unwrap_or(s);
+    if s.starts_with("rx ") { s.strip_suffix(" series").unwrap_or(s) } else { s }
+}
+
+/// The name to look up in the pack: `canon_gpu`, after an RX card's trailing `Series` or `Graphics` is dropped.
+pub fn pack_gpu_name(name: &str) -> String {
+    let plain = if name.contains("Radeon RX ") {
+        name.strip_suffix(" Series").or_else(|| name.strip_suffix(" Graphics")).unwrap_or(name)
+    } else {
+        name
+    };
+    canon_gpu(plain)
+}
+
+/// The catalog entry for a GPU name. With `vendor` set, only entries of that vendor are read, and
+/// an alias matches only when the whole name matches it (after `strip_amd_name`). With `None` the
+/// match is a substring match on the aliases, as before. Ties go to the closest VRAM.
+pub fn gpu_entry_vendor(name: &str, vram_mb: u32, vendor: Option<&str>, gpus: &Value) -> Option<CatalogGpu> {
     let needle = norm(name);
+    let whole = vendor.map(|_| strip_amd_name(&needle).to_string());
     let vram_gb = f64::from(vram_mb) / 1024.0;
     let mut best: Option<(usize, f64, CatalogGpu)> = None; // (alias len, -vram diff, entry)
     for e in gpus.get("entries").and_then(Value::as_array).into_iter().flatten() {
         let Some(bw) = e.get("bandwidth_gbs").and_then(Value::as_f64) else { continue };
-        let vendor = e.get("vendor").and_then(Value::as_str).unwrap_or_default().to_lowercase();
+        let entry_vendor = e.get("vendor").and_then(Value::as_str).unwrap_or_default().to_lowercase();
+        if vendor.is_some_and(|v| v != entry_vendor) {
+            continue;
+        }
         let cat_vram = e.get("vram_gb").and_then(Value::as_f64).unwrap_or(0.0);
         let aliases = e.get("aliases").and_then(Value::as_array).into_iter().flatten();
         for alias in aliases.filter_map(Value::as_str) {
             let a = norm(alias);
-            if a.is_empty() || !needle.contains(&a) {
+            if a.is_empty() {
+                continue;
+            }
+            let hit = match &whole {
+                Some(w) => strip_amd_name(&a) == w.as_str(),
+                None => needle.contains(&a),
+            };
+            if !hit {
                 continue;
             }
             let score = (a.len(), -(cat_vram - vram_gb).abs());
@@ -1083,7 +1140,8 @@ pub fn gpu_entry(name: &str, vram_mb: u32, gpus: &Value) -> Option<CatalogGpu> {
                 Some((len, neg_diff, _)) => score.0 > len || (score.0 == len && score.1 > neg_diff),
             };
             if better {
-                best = Some((score.0, score.1, CatalogGpu { vendor: vendor.clone(), bandwidth_gbs: bw, arch: gpu_arch(e) }));
+                let canonical_id = e.get("canonical_id").and_then(Value::as_str).unwrap_or_default().to_string();
+                best = Some((score.0, score.1, CatalogGpu { vendor: entry_vendor.clone(), bandwidth_gbs: bw, arch: gpu_arch(e), canonical_id }));
             }
         }
     }

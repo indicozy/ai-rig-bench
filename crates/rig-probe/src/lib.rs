@@ -91,12 +91,51 @@ fn gpu_busy() -> bool {
     let out = std::process::Command::new("nvidia-smi")
         .args(["--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"])
         .output();
-    match out {
+    let nvidia = match out {
         Ok(o) if o.status.success() => parse_gpu_util(&String::from_utf8_lossy(&o.stdout))
             .iter()
             .any(|&u| u > GPU_BUSY_PCT),
         _ => false,
+    };
+    nvidia || amd_busy_percents().iter().any(|&u| u > GPU_BUSY_PCT)
+}
+
+/// `gpu_busy_percent` of every AMD card (`device/vendor` 0x1002) under /sys/class/drm.
+/// Cards whose file is missing or unreadable are skipped.
+fn amd_busy_percents() -> Vec<f64> {
+    let Ok(dir) = fs::read_dir("/sys/class/drm") else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for entry in dir.flatten() {
+        let name = entry.file_name();
+        if !is_card_dir(&name.to_string_lossy()) {
+            continue;
+        }
+        let device = entry.path().join("device");
+        let vendor = fs::read_to_string(device.join("vendor")).unwrap_or_default();
+        if vendor.trim() != "0x1002" {
+            continue;
+        }
+        if let Some(v) = fs::read_to_string(device.join("gpu_busy_percent"))
+            .ok()
+            .and_then(|t| parse_amd_busy(&t))
+        {
+            out.push(v);
+        }
     }
+    out
+}
+
+/// True for the card entries `card<digits>`; connectors such as `card1-DP-1` are not cards.
+pub fn is_card_dir(name: &str) -> bool {
+    name.strip_prefix("card")
+        .is_some_and(|d| !d.is_empty() && d.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// The percentage in a `gpu_busy_percent` file; anything that is not a number is None.
+pub fn parse_amd_busy(text: &str) -> Option<f64> {
+    text.trim().parse().ok()
 }
 
 /// The 1-minute load average: the first field of /proc/loadavg.
@@ -347,6 +386,19 @@ fn lower_priority() {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn amd_busy_file_and_card_names() {
+        assert_eq!(parse_amd_busy("37\n"), Some(37.0));
+        assert_eq!(parse_amd_busy("0"), Some(0.0));
+        assert_eq!(parse_amd_busy(""), None);
+        assert_eq!(parse_amd_busy("[N/A]"), None);
+        assert!(is_card_dir("card0"));
+        assert!(is_card_dir("card12"));
+        assert!(!is_card_dir("card1-DP-1"));
+        assert!(!is_card_dir("card"));
+        assert!(!is_card_dir("renderD128"));
+    }
 
     #[test]
     fn smoke_tiny_buffer_gives_finite_positive_bandwidth() {

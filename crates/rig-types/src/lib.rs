@@ -59,6 +59,27 @@ pub struct Rig {
     /// Rig-wide lines about limits in force (e.g. a capped GPU or CPU turbo off). Empty = none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
+    /// Built-in or unsupported GPUs listed by name only; they are not in `gpus` and count no memory.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub other_gpus: Vec<OtherGpu>,
+}
+
+/// Reason strings for `OtherGpu::reason`.
+pub const OTHER_INTEGRATED: &str = "integrated";
+pub const OTHER_NO_MEMORY: &str = "memory size not readable";
+pub const OTHER_NEXT_TO_NVIDIA: &str = "not used next to NVIDIA cards in this version";
+
+/// A GPU that is listed but not used for the fit.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct OtherGpu {
+    pub name: String,
+    pub reason: String,
+    /// Dedicated (carve-out) memory in MB, when readable.
+    #[serde(default)]
+    pub vram_mb: Option<u32>,
+    /// Shared system memory the GPU may use, in MB, when readable.
+    #[serde(default)]
+    pub shared_mb: Option<u32>,
 }
 
 /// One populated RAM module (size 0 and empty slots are not listed).
@@ -125,6 +146,9 @@ pub struct Gpu {
     /// Clock limits active at detection time, by reason name (e.g. `sw_power_cap`). Empty = none active.
     #[serde(default)]
     pub clock_limits: Vec<String>,
+    /// `amd` when the card was read from sysfs; None for nvidia-smi cards.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub vendor: Option<String>,
 }
 
 /// One named, visible correction to an entry's estimate because of a detected rig limit.
@@ -301,7 +325,7 @@ impl Mode {
     }
 }
 
-/// Output kinds that get their own speed figure (D11).
+/// Output kinds that get their own speed figure.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OutputKind {
@@ -473,4 +497,38 @@ pub struct Measured {
     /// The machine was busy during the probe (load or GPU use high); the value may be low.
     #[serde(default)]
     pub busy: bool,
+}
+
+#[cfg(test)]
+mod amd_fields_tests {
+    use super::*;
+
+    const RIG_WITHOUT_NEW_KEYS: &str = r#"{"gpus":[{"name":"x","vram_mb":1,"pcie_gen":4,"pcie_width":16,"power_limit_w":100,"drives_display":false}],"cpu":{"name":"c","cores":1,"threads":1},"ram_gb":1.0,"os":"linux","installed_engines":[]}"#;
+
+    #[test]
+    fn new_keys_are_left_out_when_empty() {
+        let rig: Rig = serde_json::from_str(RIG_WITHOUT_NEW_KEYS).unwrap();
+        assert!(rig.other_gpus.is_empty());
+        assert_eq!(rig.gpus[0].vendor, None);
+        let out = serde_json::to_string(&rig).unwrap();
+        assert!(!out.contains("\"vendor\""), "{out}");
+        assert!(!out.contains("\"other_gpus\""), "{out}");
+    }
+
+    #[test]
+    fn new_keys_round_trip_when_set() {
+        let mut rig: Rig = serde_json::from_str(RIG_WITHOUT_NEW_KEYS).unwrap();
+        rig.gpus[0].vendor = Some("amd".to_string());
+        rig.other_gpus.push(OtherGpu {
+            name: "AMD Radeon 780M Graphics".to_string(),
+            reason: OTHER_INTEGRATED.to_string(),
+            vram_mb: Some(2048),
+            shared_mb: None,
+        });
+        let out = serde_json::to_string(&rig).unwrap();
+        let back: Rig = serde_json::from_str(&out).unwrap();
+        assert_eq!(back, rig);
+        assert_eq!(back.gpus[0].vendor.as_deref(), Some("amd"));
+        assert_eq!(back.other_gpus[0].reason, "integrated");
+    }
 }

@@ -164,10 +164,12 @@ fn panel() -> Block<'static> {
         .border_style(Theme::from_env().border)
 }
 
-/// `NVIDIA GeForce RTX 5060 Ti` is shown as `RTX 5060 Ti`.
+/// `NVIDIA GeForce RTX 5060 Ti` is shown as `RTX 5060 Ti`; `AMD Radeon RX 7900 XTX` as `RX 7900 XTX`.
 fn short_name(name: &str) -> &str {
     name.strip_prefix("NVIDIA GeForce ")
         .or_else(|| name.strip_prefix("NVIDIA "))
+        .or_else(|| name.strip_prefix("AMD Radeon "))
+        .or_else(|| name.strip_prefix("AMD "))
         .unwrap_or(name)
 }
 
@@ -226,12 +228,12 @@ fn state_rows(app: &App) -> Vec<Line<'static>> {
 }
 
 const NO_PACK_NOTE: &str = "! no data pack found: speeds are rough guesses — see airig --help";
-const NO_GPU_NOTE: &str = "! no NVIDIA card found: this version lists models for NVIDIA cards only";
+const NO_GPU_NOTE: &str = "! no supported GPU found: this version lists models for NVIDIA cards and discrete AMD cards";
 
 /// `GPUs 2x RTX 5060 Ti 16G · 150/180 W`: the first card's VRAM and power limit.
 fn gpu_summary(rig: &Rig) -> String {
     let Some(first) = rig.gpus.first() else {
-        return "no NVIDIA card found: this version needs one".to_string();
+        return "no supported GPU found: this version lists models for NVIDIA cards and discrete AMD cards".to_string();
     };
     let mut names: Vec<&str> = Vec::new();
     for g in &rig.gpus {
@@ -448,7 +450,7 @@ pub fn rig_detail_lines(rig: &Rig) -> Vec<Line<'static>> {
     };
     let mut out: Vec<Line<'static>> = vec![heading("GPUs")];
     if rig.gpus.is_empty() {
-        out.push(Line::from(Span::styled("no NVIDIA card found: this version needs one", Style::new().fg(Color::Yellow))));
+        out.push(Line::from(Span::styled("no supported GPU found: this version lists models for NVIDIA cards and discrete AMD cards", Style::new().fg(Color::Yellow))));
     }
     for (i, g) in rig.gpus.iter().enumerate() {
         out.push(Line::from(format!(
@@ -476,6 +478,9 @@ pub fn rig_detail_lines(rig: &Rig) -> Vec<Line<'static>> {
         out.push(Line::from(format!("  PCIe gen{} x{} max · {now}", g.pcie_gen, g.pcie_width)));
         let limits = if g.clock_limits.is_empty() { "none".to_string() } else { g.clock_limits.join(", ") };
         out.push(Line::from(format!("  active clock limits: {limits}")));
+    }
+    for o in &rig.other_gpus {
+        out.push(Line::from(format!("other  {}: {}", o.name, o.reason)));
     }
     out.push(Line::default());
     out.push(heading("RAM"));
@@ -964,9 +969,9 @@ fn speed_sentence(f: &SpeedFigure) -> Vec<Line<'static>> {
             likely(v),
             match rng {
                 Some((lo, hi)) => {
-                    format!("scaled to {n} measurements on your own card; about {lo}-{hi}")
+                    format!("scaled to {n} measurements on this card model; about {lo}-{hi}")
                 }
-                None => format!("scaled to {n} measurements on your own card"),
+                None => format!("scaled to {n} measurements on this card model"),
             },
         ),
         (_, _, Some(v)) => (
@@ -1503,7 +1508,7 @@ mod speed_sentence_tests {
         assert_eq!(t[0], "  Likely 97 tok/s");
         assert_eq!(
             t[1],
-            "  scaled to 10 measurements on your own card; about 87-107"
+            "  scaled to 10 measurements on this card model; about 87-107"
         );
     }
 
@@ -1545,6 +1550,16 @@ mod state_tests {
         assert_eq!(text(&state_rows(&app_with(true, None, false))), Vec::<String>::new());
         assert_eq!(text(&state_rows(&app_with(false, Some("pack 1"), false))), Vec::<String>::new());
         assert_eq!(text(&state_rows(&app_with(false, None, false))), vec![NO_PACK_NOTE]);
+    }
+
+    #[test]
+    fn short_name_strips_the_vendor_words() {
+        assert_eq!(super::short_name("NVIDIA GeForce RTX 5060 Ti"), "RTX 5060 Ti");
+        assert_eq!(super::short_name("NVIDIA RTX A2000"), "RTX A2000");
+        assert_eq!(super::short_name("AMD Radeon RX 7900 XTX"), "RX 7900 XTX");
+        assert_eq!(super::short_name("AMD Radeon Pro W7800"), "Pro W7800");
+        assert_eq!(super::short_name("AMD Instinct MI300X"), "Instinct MI300X");
+        assert_eq!(super::short_name("Intel Arc A770"), "Intel Arc A770");
     }
 
     #[test]

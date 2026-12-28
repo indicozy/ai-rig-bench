@@ -1,7 +1,7 @@
 use rig_list::{ListOpts, build_list};
 use rig_pack::{AnyPack, AnyTier, Gate, GpuSpec, Query, V11Input};
 use rig_predict::{Device, FitOptions, Host, Mode as PMode, ModelArch, ModelFile, fit};
-use rig_types::{Cpu, Gpu, ListEntry, Mode, RamModule, RangeKind, Rig, Tier};
+use rig_types::{Cpu, Gpu, ListEntry, Mode, OtherGpu, RamModule, RangeKind, Rig, Tier, OTHER_INTEGRATED};
 use serde_json::Value;
 
 
@@ -35,6 +35,7 @@ fn rig_2x5060ti() -> Rig {
         clock_sm_max_mhz: None,
         temp_c: None,
         clock_limits: Vec::new(),
+        vendor: None,
     };
     Rig {
         gpus: vec![gpu(8, true), gpu(4, false)],
@@ -52,6 +53,7 @@ fn rig_2x5060ti() -> Rig {
         ram_modules: vec![],
         ram_channels: None,
         notes: Vec::new(),
+        other_gpus: Vec::new(),
         cpu_state: None,
     }
 }
@@ -703,4 +705,66 @@ fn one_module_rig_halves_the_formula_ram_bandwidth() {
     };
     assert_eq!(ram_effect(&two, &mut entry), "RAM bandwidth ~90 GB/s from speed x channels");
     assert_eq!(ram_effect(&one, &mut entry), "RAM bandwidth ~45 GB/s from speed x channels");
+}
+
+#[test]
+fn backend_for_follows_the_vendor() {
+    assert_eq!(rig_list::backend_for("AMD Radeon RX 7900 XTX"), "Vulkan");
+    assert_eq!(rig_list::backend_for("NVIDIA GeForce RTX 5060 Ti"), "CUDA");
+    assert_eq!(rig_list::backend_for("Apple M4 Max"), "Metal");
+}
+
+/// One AMD card with the vendor set, as the sysfs detector sets it.
+fn amd_one_card(name: &str, vram_mb: u32) -> Rig {
+    let mut rig = one_gpu_rig(name, vram_mb);
+    rig.gpus[0].vendor = Some("amd".to_string());
+    rig.vulkan_loader = true;
+    rig
+}
+
+fn pack_from(path: &str, edit: impl FnOnce(&mut Value)) -> AnyPack {
+    let mut v: Value = serde_json::from_str(&repo_file(path)).unwrap();
+    edit(&mut v);
+    AnyPack::from_slice(v.to_string().as_bytes()).unwrap()
+}
+
+#[test]
+fn amd_card_gets_vulkan_speeds_and_its_own_entry() {
+    let (models, gpus) = catalogs();
+    let rig = amd_one_card("AMD Radeon RX 7900 XTX", 24560);
+    let pack = pack_from("catalog/pack-v1.1.json", |_| {});
+    let list = build_list(&rig, &models, &gpus, Some(&pack), &ListOpts::default());
+    assert!(!list.is_empty());
+    assert!(list.iter().any(|e| matches!(e.speed.prose.tier, Tier::Measured | Tier::Near)), "no Vulkan speed");
+    for e in &list {
+        assert!(!e.sources.iter().any(|s| s.contains("ROCm")), "{}: ROCm source", e.model);
+        assert!(!format!("{:?}", e.speed).contains("ROCm"), "{}: ROCm speed", e.model);
+    }
+    // The pack answer comes from the amd|Vulkan vendor row: without it there is no pack answer.
+    let no_mean = pack_from("catalog/pack-v1.1.json", |v| {
+        v["vendor_api_means"].as_object_mut().unwrap().remove("amd|Vulkan");
+    });
+    let list2 = build_list(&rig, &models, &gpus, Some(&no_mean), &ListOpts::default());
+    assert!(list2.iter().all(|e| !matches!(e.speed.prose.tier, Tier::Measured | Tier::Near)), "pack answer without amd|Vulkan");
+}
+
+#[test]
+fn built_in_amd_graphics_does_not_change_the_list() {
+    let (models, gpus) = catalogs();
+    let pack = pack_from("catalog/pack-v1.1.json", |_| {});
+    let mut none = one_gpu_rig("AMD Radeon 780M", 512);
+    none.gpus.clear();
+    none.other_gpus.push(OtherGpu {
+        name: "AMD Radeon 780M".to_string(),
+        reason: OTHER_INTEGRATED.to_string(),
+        vram_mb: Some(512),
+        shared_mb: Some(16384),
+    });
+    let mut without = none.clone();
+    without.other_gpus.clear();
+    let a = build_list(&none, &models, &gpus, Some(&pack), &ListOpts::default());
+    let b = build_list(&without, &models, &gpus, Some(&pack), &ListOpts::default());
+    assert_eq!(serde_json::to_string(&a).unwrap(), serde_json::to_string(&b).unwrap());
+    let notes = rig_list::adjust::rig_notes(&none);
+    assert!(notes.iter().any(|n| n.contains("not supported yet")), "{notes:?}");
 }

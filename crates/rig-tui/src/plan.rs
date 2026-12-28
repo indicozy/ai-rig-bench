@@ -249,6 +249,15 @@ pub fn build(doc: &ListDocument, e: &ListEntry) -> Result<Plan, String> {
         doc.rig.vulkan_loader,
         &catalog_cuda_versions(os, arch)?,
     );
+    // AMD cards are only served by the Vulkan build, so a CPU plan would not run them.
+    let amd = all_amd(&doc.rig.gpus);
+    if amd && choice.backend == "cpu" {
+        return Err("libvulkan.so.1 not found: an AMD card needs the Vulkan loader and the Mesa Vulkan driver (packages vulkan-loader and mesa-vulkan-drivers, or libvulkan1 and mesa-vulkan-drivers)".into());
+    }
+    let mut backend_note = choice.note.clone();
+    if amd && choice.backend == "vulkan" {
+        backend_note = "vulkan: AMD card, libvulkan.so.1 found".into();
+    }
     let engine = llama_release(os, arch, choice.backend, choice.cuda_version.as_deref())?;
     // The engine folder names the backend too, so a different build never reuses a stale engine.
     let backend_tag = match choice.cuda_version.as_deref() {
@@ -283,20 +292,25 @@ pub fn build(doc: &ListDocument, e: &ListEntry) -> Result<Plan, String> {
                 "Environment=CUDA_DEVICE_ORDER=PCI_BUS_ID".to_string(),
                 format!("Environment=CUDA_VISIBLE_DEVICES={n}"),
             ]),
-            "vulkan" => env_lines.push(format!("Environment=GGML_VK_VISIBLE_DEVICES={n}")),
+            // AMD cards: no device variable. The Vulkan order is not checked here.
+            "vulkan" if !amd => env_lines.push(format!("Environment=GGML_VK_VISIBLE_DEVICES={n}")),
             _ => {}
         }
         // Index 0 is the only visible card; no split across cards.
         args.extend(["--split-mode".into(), "none".into(), "--main-gpu".into(), "0".into()]);
+        // Two different AMD cards: the Vulkan order of the one-card install is unknown.
+        if amd && doc.rig.gpus.windows(2).any(|w| w[0].name != w[1].name || w[0].vram_mb != w[1].vram_mb) {
+            backend_note.push_str("\nwarning: two different AMD cards: a one-card install may start on either; check with `llama-server --list-devices`");
+        }
     }
     if e.mode == Mode::LayerSplit {
-        let split = vec!["1"; doc.rig.gpus.len().max(1)].join(",");
-        args.extend([
-            "--split-mode".into(),
-            "layer".into(),
-            "--tensor-split".into(),
-            split,
-        ]);
+        args.extend(["--split-mode".into(), "layer".into()]);
+        // Cards of different sizes: no ratio, so llama.cpp splits by free memory, as the fit does. An even split
+        // would overfill the smaller card.
+        if doc.rig.gpus.windows(2).all(|w| w[0].vram_mb == w[1].vram_mb) {
+            let split = vec!["1"; doc.rig.gpus.len().max(1)].join(",");
+            args.extend(["--tensor-split".into(), split]);
+        }
     }
     args.extend([
         "-c".into(),
@@ -383,7 +397,7 @@ pub fn build(doc: &ListDocument, e: &ListEntry) -> Result<Plan, String> {
             ])
             .collect(),
         engine_check: Some(format!("{engine_rel}/{server_rel}")),
-        backend_note: choice.note.clone(),
+        backend_note,
         optional_start: Some(vec![
             "systemctl".into(),
             "--user".into(),
@@ -479,6 +493,11 @@ pub fn llama_backend(
         "cpu: no CUDA runtime libraries and no libvulkan.so.1 found".to_string()
     };
     choice("cpu", None, note)
+}
+
+/// True when every card was read from sysfs as AMD (`vendor` is `amd`). False for no card.
+fn all_amd(gpus: &[Gpu]) -> bool {
+    !gpus.is_empty() && gpus.iter().all(|g| g.vendor.as_deref() == Some("amd"))
 }
 
 /// The backend picked by [`llama_backend`]: the catalog backend name, the CUDA build version
@@ -911,6 +930,76 @@ mod tests {
         assert_eq!(backend(&amd, &[], false).backend, "cpu");
         assert_eq!(backend(&gpus_named(&["Intel Arc A770"]), &[], true).backend, "vulkan");
         assert_eq!(backend(&[], &[13], true).backend, "cpu");
+    }
+
+    fn amd_gpus(names: &[&str]) -> Vec<rig_types::Gpu> {
+        let mut gpus = gpus_named(names);
+        for g in &mut gpus {
+            g.vendor = Some("amd".into());
+        }
+        gpus
+    }
+
+    fn unit_build(mode: rig_types::Mode, gpus: Vec<rig_types::Gpu>, vulkan: bool) -> Result<Plan, String> {
+        let (mut doc, mut e) = entry_with_artifact(rig_types::Artifact {
+            repo: Some("unsloth/Qwen3-8B-GGUF".into()),
+            file: Some("Qwen3-8B-Q6_K.gguf".into()),
+            sha256: None,
+            ollama_tag: None,
+            revision: Some("a6adef130ffb23ddaf1a62fec9dced968c9bc482".into()),
+            files: vec![rig_types::ArtifactFile {
+                file: "Qwen3-8B-Q6_K.gguf".into(),
+                bytes: 6_725_900_096,
+                sha256: "0eaec718fdeab0f429dfa0ec481c090388811f5e63785ddb582292f4ef3c3827".into(),
+            }],
+        });
+        doc.rig.gpus = gpus;
+        doc.rig.vulkan_loader = vulkan;
+        e.mode = mode;
+        build(&doc, &e)
+    }
+
+    #[test]
+    fn one_amd_card_with_the_loader_unit_is_vulkan_without_device_variable() {
+        let plan = unit_for(rig_types::Mode::OneGpu, amd_gpus(&["AMD Radeon RX 7900 XTX"]), vec![], true);
+        let lines = unit_lines(&plan);
+        assert!(!lines.iter().any(|l| l.contains("GGML_VK_VISIBLE_DEVICES") || l.contains("CUDA_")), "{lines:?}");
+        let exec = exec_of(&lines);
+        assert!(exec.contains(" --split-mode none --main-gpu 0"), "{exec}");
+        assert!(exec.contains(" -ngl 99"), "{exec}");
+        assert!(plan.engine_check.as_deref().unwrap().starts_with("engines/llama.cpp-b12887-vulkan/"));
+        assert_eq!(plan.backend_note, "vulkan: AMD card, libvulkan.so.1 found");
+    }
+
+    #[test]
+    fn one_amd_card_without_the_loader_is_an_error() {
+        let err = unit_build(rig_types::Mode::OneGpu, amd_gpus(&["AMD Radeon RX 7900 XTX"]), false).unwrap_err();
+        assert!(err.contains("libvulkan.so.1"), "{err}");
+    }
+
+    #[test]
+    fn two_identical_amd_cards_split_by_layer_without_warning() {
+        let plan = unit_for(rig_types::Mode::LayerSplit, amd_gpus(&["AMD Radeon RX 7900 XTX", "AMD Radeon RX 7900 XTX"]), vec![], true);
+        let lines = unit_lines(&plan);
+        let exec = exec_of(&lines);
+        assert!(exec.contains(" --split-mode layer --tensor-split 1,1"), "{exec}");
+        assert!(!lines.iter().any(|l| l.contains("GGML_VK_VISIBLE_DEVICES")), "{lines:?}");
+        assert!(!plan.backend_note.contains("warning"), "{}", plan.backend_note);
+    }
+
+    #[test]
+    fn two_different_amd_cards_one_gpu_warn() {
+        let plan = unit_for(rig_types::Mode::OneGpu, amd_gpus(&["AMD Radeon RX 7900 XTX", "AMD Radeon RX 7800 XT"]), vec![], true);
+        let lines = unit_lines(&plan);
+        assert!(!lines.iter().any(|l| l.contains("GGML_VK_VISIBLE_DEVICES")), "{lines:?}");
+        assert!(plan.backend_note.contains("warning: two different AMD cards"), "{}", plan.backend_note);
+    }
+
+    #[test]
+    fn all_amd_needs_cards_and_the_vendor_tag() {
+        assert!(!all_amd(&[]));
+        assert!(!all_amd(&gpus_named(&["AMD Radeon RX 7900 XTX"])));
+        assert!(all_amd(&amd_gpus(&["AMD Radeon RX 7900 XTX", "AMD Radeon RX 7800 XT"])));
     }
 
     #[test]

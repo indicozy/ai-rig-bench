@@ -170,6 +170,7 @@ pub fn parse_nvidia_smi(csv: &str) -> (Vec<Gpu>, Option<String>) {
             clock_sm_max_mhz: None,
             temp_c: None,
             clock_limits: Vec::new(),
+            vendor: None,
             name: f[1].to_string(),
             vram_mb: num::<u32>(f[2]).unwrap_or(0),
             pcie_gen: num::<u8>(f[5]).unwrap_or(0),
@@ -187,7 +188,7 @@ pub fn parse_nvidia_smi(csv: &str) -> (Vec<Gpu>, Option<String>) {
 
 /// The width the slot really runs: min(trained max, current). A link drops its width only
 /// when it is down-trained; at idle the width normally stays. Current 0 or unknown falls back to max.
-fn effective_width(max: Option<u8>, current: Option<u8>) -> u8 {
+pub(crate) fn effective_width(max: Option<u8>, current: Option<u8>) -> u8 {
     match (max, current.filter(|&c| c > 0)) {
         (Some(m), Some(c)) => m.min(c),
         (Some(m), None) => m,

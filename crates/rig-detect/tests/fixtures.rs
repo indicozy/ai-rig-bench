@@ -57,9 +57,25 @@ impl SystemProbe for FixtureHost {
             "/sys/devices/system/cpu/intel_pstate/no_turbo" => "cpu-no-turbo.out",
             "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq" => "cpu-max-freq.out",
             "/sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw" => "cpu-rapl.out",
+            p if p.starts_with("/sys/") => return self.file(&sys_file(p)),
             _ => return None,
         };
         self.file(name)
+    }
+
+    fn list_dir(&self, path: &str) -> Vec<String> {
+        if !path.starts_with("/sys/") {
+            return Vec::new();
+        }
+        let Ok(entries) = std::fs::read_dir(self.dir.join(sys_file(path))) else {
+            return Vec::new();
+        };
+        let mut names: Vec<String> = entries
+            .filter_map(|e| e.ok())
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .collect();
+        names.sort();
+        names
     }
 
     fn port_open(&self, port: u16, _timeout: Duration) -> bool {
@@ -70,6 +86,16 @@ impl SystemProbe for FixtureHost {
     fn home_dir(&self) -> Option<String> {
         Some("/home/user".to_string())
     }
+}
+
+/// Maps an absolute `/sys/...` path to its place under a fixture folder: `sys/...`, with every
+/// `..` segment stored as `_up` (the parent folder of a sysfs device is not a folder name on disk).
+fn sys_file(path: &str) -> String {
+    path.trim_start_matches('/')
+        .split('/')
+        .map(|s| if s == ".." { "_up" } else { s })
+        .collect::<Vec<_>>()
+        .join("/")
 }
 
 fn detect(name: &str) -> Rig {
@@ -225,9 +251,169 @@ fn linux_no_nvidia() {
 
 #[test]
 fn rig_json_carries_no_identifiers() {
-    for name in ["linux-nvidia-2gpu", "linux-laptop-1gpu", "linux-no-nvidia"] {
+    for name in [
+        "linux-nvidia-2gpu",
+        "linux-laptop-1gpu",
+        "linux-no-nvidia",
+        "amd-rx5700xt",
+        "amd-rx6900xt",
+        "amd-rx7900xtx",
+        "amd-apu-phoenix",
+        "amd-no-meminfo",
+        "amd-bridge-display",
+        "nvidia-amd-igpu",
+    ] {
         let json = serde_json::to_string(&detect(name)).unwrap();
         assert!(!json.contains("GPU-"), "{name}: GPU UUID leaked");
         assert!(!json.contains("/home/"), "{name}: home path leaked");
+        assert!(!json.contains("0000:"), "{name}: PCI address leaked");
     }
+}
+
+#[test]
+fn amd_rx5700xt_sysfs_reads_from_fixture() {
+    let host = FixtureHost::new("amd-rx5700xt");
+    let vendor = host.read_file("/sys/class/drm/card1/device/vendor");
+    assert_eq!(vendor.as_deref().map(str::trim), Some("0x1002"));
+    assert!(host.list_dir("/sys/class/drm").iter().any(|n| n == "card1"));
+}
+
+/// The fields the AMD fixtures pin, read from their sysfs files.
+#[allow(clippy::too_many_arguments)]
+fn assert_amd_card(
+    rig: &Rig,
+    name: &str,
+    vram_mb: u32,
+    vram_used_mb: Option<u32>,
+    power: (u32, u32),
+    min_max: (Option<u32>, Option<u32>),
+    pcie: (u8, u8),
+    temp_c: Option<u32>,
+    drives_display: bool,
+) {
+    assert_eq!(rig.gpus.len(), 1, "one AMD GPU expected");
+    let g = &rig.gpus[0];
+    assert_eq!(g.name, name);
+    assert_eq!(g.vendor.as_deref(), Some("amd"));
+    assert_eq!(g.vram_mb, vram_mb);
+    assert_eq!(g.vram_used_mb, vram_used_mb);
+    assert_eq!((g.power_limit_w, g.power_default_limit_w), power);
+    assert_eq!((g.power_min_limit_w, g.power_max_limit_w), min_max);
+    assert_eq!((g.pcie_gen, g.pcie_width), pcie);
+    assert_eq!(g.temp_c, temp_c);
+    assert_eq!(g.drives_display, drives_display);
+    assert_eq!(rig.driver.as_deref(), Some("amdgpu"));
+    assert!(rig.other_gpus.is_empty());
+    assert!(g.clock_limits.is_empty());
+}
+
+#[test]
+fn amd_rx5700xt_card() {
+    let rig = detect("amd-rx5700xt");
+    assert_amd_card(
+        &rig,
+        "AMD Radeon RX 5700 XT",
+        8176,
+        Some(1640),
+        (194, 220),
+        (Some(110), Some(330)),
+        (4, 16),
+        Some(37),
+        false,
+    );
+    assert_eq!(rig.gpus[0].pcie_gen_current, Some(4));
+    assert_eq!(rig.gpus[0].pcie_width_current, Some(16));
+}
+
+#[test]
+fn amd_rx6900xt_card() {
+    // The device id comes from the uevent PCI_ID; its min limit file reads 0, so min is None.
+    let rig = detect("amd-rx6900xt");
+    assert_amd_card(
+        &rig,
+        "AMD Radeon RX 6900 XT",
+        16368,
+        Some(637),
+        (289, 289),
+        (None, Some(332)),
+        (4, 16),
+        Some(56),
+        false,
+    );
+}
+
+#[test]
+fn amd_rx7900xtx_card() {
+    // No device file and no used-VRAM file, and only the current link speed is readable.
+    let rig = detect("amd-rx7900xtx");
+    assert_amd_card(
+        &rig,
+        "AMD Radeon RX 7900 XTX",
+        24560,
+        None,
+        (290, 290),
+        (Some(261), Some(333)),
+        (4, 16),
+        Some(53),
+        false,
+    );
+    assert_eq!(rig.gpus[0].pcie_gen_current, Some(4));
+    assert_eq!(rig.gpus[0].pcie_width_current, Some(16));
+}
+
+#[test]
+fn amd_bridge_display_card() {
+    // The link is read from the bridge above the card: x8 there, and a connected DP-1 display.
+    let rig = detect("amd-bridge-display");
+    assert_amd_card(
+        &rig,
+        "AMD Radeon RX 5700 XT",
+        8176,
+        Some(1640),
+        (194, 220),
+        (Some(110), Some(330)),
+        (4, 8),
+        Some(37),
+        true,
+    );
+    assert_eq!(rig.gpus[0].pcie_width_current, Some(8));
+}
+
+#[test]
+fn amd_apu_phoenix_is_integrated_and_listed() {
+    let rig = detect("amd-apu-phoenix");
+    assert!(rig.gpus.is_empty());
+    assert_eq!(rig.driver, None);
+    assert_eq!(
+        rig.other_gpus,
+        vec![rig_types::OtherGpu {
+            name: "AMD Radeon 780M Graphics".to_string(),
+            reason: rig_types::OTHER_INTEGRATED.to_string(),
+            vram_mb: Some(4096),
+            shared_mb: Some(29977),
+        }]
+    );
+}
+
+#[test]
+fn amd_no_meminfo_is_listed_without_memory() {
+    // No revision file: the table has one row for 679a, so its one name is used.
+    let rig = detect("amd-no-meminfo");
+    assert!(rig.gpus.is_empty());
+    assert_eq!(rig.driver, None);
+    assert_eq!(
+        rig.other_gpus,
+        vec![rig_types::OtherGpu {
+            name: "AMD Radeon HD 7900 Series".to_string(),
+            reason: rig_types::OTHER_NO_MEMORY.to_string(),
+            vram_mb: None,
+            shared_mb: None,
+        }]
+    );
+}
+
+#[test]
+fn nvidia_with_amd_igpu_matches_nvidia_only_rig() {
+    // The AMD iGPU is dropped when NVIDIA cards are present, so the rig is the same as without it.
+    assert_eq!(detect("nvidia-amd-igpu"), detect("linux-nvidia-2gpu"));
 }

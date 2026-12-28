@@ -80,6 +80,9 @@ enum Command {
         /// Print the rig as JSON.
         #[arg(long)]
         json: bool,
+        /// Print the sysfs values detection reads, as text to paste into a report.
+        #[arg(long, conflicts_with = "json")]
+        raw: bool,
     },
     /// Measure this machine's RAM bandwidth (about 2 s) and print it.
     Probe {
@@ -283,6 +286,9 @@ fn print_rig(rig: &Rig) {
     for (i, g) in rig.gpus.iter().enumerate() {
         println!("GPU{i}    {} ({} MB VRAM)", g.name, g.vram_mb);
     }
+    for g in &rig.other_gpus {
+        println!("other   {} ({})", g.name, g.reason);
+    }
     println!("CPU     {}", rig.cpu.name);
     println!("RAM     {:.1} GB", rig.ram_gb);
     match &rig.measured {
@@ -331,7 +337,15 @@ fn main() -> ExitCode {
             .and_then(|(doc, _)| install::install_cmd(&doc, &id, start, yes)),
         Some(Command::Uninstall { id }) => install::uninstall_cmd(&id),
         Some(Command::Mcp { allow_install }) => mcp::run(cli.demo, pack_flag.clone(), allow_install),
-        Some(Command::Detect { json }) => {
+        Some(Command::Detect { raw: true, .. }) => {
+            println!(
+                "# airig {} raw dump: sysfs values only, no serial numbers, no host or user names",
+                env!("CARGO_PKG_VERSION")
+            );
+            print!("{}", rig_detect::raw::raw_dump_system());
+            Ok(())
+        }
+        Some(Command::Detect { json, .. }) => {
             let rig = detect_rig(no_probe, true);
             if json {
                 println!(

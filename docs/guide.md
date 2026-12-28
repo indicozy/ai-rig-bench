@@ -51,7 +51,7 @@ The detail pane states how each speed was made. Each speed has one of these kind
 | Spread | `Measured 62 tok/s · median of N runs on M machines; half of them 55-68` | Runs of this model on this card exist. Half of those runs fall in the range. |
 | Checked | `Likely 46 tok/s · 8 of 10 similar runs land between 31 and 62 · from N runs` | The range was tested against runs it did not use. |
 | Typical | `Likely 46 tok/s · half of similar runs land between 34 and 62 · from N runs` | The case has no checked 80% range. About half of held-out runs fall inside this range. |
-| Own | `scaled to your own measurements` | You measured this model on this machine, and airig scales from those runs. |
+| Own | `scaled to N measurements on this card model` | We or other people ran this model on this card model. airig scales from those runs. |
 | Guess | `Rough guess ~45 tok/s` | No runs back the number. There is no range. |
 
 ### How well the checked ranges hold

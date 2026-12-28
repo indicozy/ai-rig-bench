@@ -1,7 +1,7 @@
 //! Estimated adjustments: detected rig limits turned into named, visible corrections to an entry.
 //! Range widening only lowers `interval.low` of the prose speed; `tok_s` never changes.
 
-use rig_types::{Adjustment, Gpu, ListEntry, Mode, Rig};
+use rig_types::{Adjustment, Gpu, ListEntry, Mode, Rig, OTHER_INTEGRATED, OTHER_NEXT_TO_NVIDIA, OTHER_NO_MEMORY};
 
 /// Range low end is multiplied by this when a limit is active (rules 1, 2 and 4).
 pub const POWER_CAP_LOW: f32 = 0.85;
@@ -161,5 +161,46 @@ pub fn rig_notes(rig: &Rig) -> Vec<String> {
             }
         }
     }
+    amd_notes(rig, &mut notes);
     notes
+}
+
+/// Notes for AMD cards and for AMD cards that are listed but not used. None of them fires on a
+/// rig without AMD fields.
+fn amd_notes(rig: &Rig, notes: &mut Vec<String>) {
+    let mut push = |n: String| {
+        if !notes.contains(&n) {
+            notes.push(n);
+        }
+    };
+    for o in &rig.other_gpus {
+        let n = match o.reason.as_str() {
+            OTHER_INTEGRATED => {
+                let mem = match (o.vram_mb, o.shared_mb) {
+                    (Some(v), Some(s)) => format!(" ({:.1} GB reserved, {:.1} GB shared)", f64::from(v) / 1024.0, f64::from(s) / 1024.0),
+                    _ => String::new(),
+                };
+                format!("built-in AMD graphics not supported yet: {}{mem}", o.name)
+            }
+            OTHER_NO_MEMORY => format!("{} found, but its memory size cannot be read: not used", o.name),
+            OTHER_NEXT_TO_NVIDIA => format!("{} found: not used next to NVIDIA cards in this version", o.name),
+            _ => continue,
+        };
+        push(n);
+    }
+    let amd: Vec<&Gpu> = rig.gpus.iter().filter(|g| g.vendor.as_deref() == Some("amd")).collect();
+    if amd.is_empty() {
+        return;
+    }
+    if !rig.vulkan_loader {
+        push("libvulkan.so.1 not found: these speeds need the Vulkan loader and the Mesa Vulkan driver".to_string());
+    }
+    if amd.len() >= 2 && amd.iter().any(|g| g.name != amd[0].name || g.vram_mb != amd[0].vram_mb) {
+        push("two different AMD cards: a one-card install may start on either; check with `llama-server --list-devices`".to_string());
+    }
+    for g in &amd {
+        if g.name.starts_with("AMD Radeon (1002:") {
+            push("unknown AMD card: speeds are not shown. Please send the output of `airig detect --raw`".to_string());
+        }
+    }
 }

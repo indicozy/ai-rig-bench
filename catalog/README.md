@@ -249,3 +249,38 @@ data) and stores `moe_bytes: {quant, dense_bytes, expert_bytes}`.
 - `server_path`: llama-server's path relative to the extract dir. tar.gz archives extract to a top folder `llama-<tag>/` with the binaries directly inside, so the value is `llama-<tag>/llama-server` (macOS and Linux alike). The Windows zip has `llama-server.exe` at the top level. The shared libraries sit next to the binary; the Linux and macOS builds use an `$ORIGIN` runpath, so no `LD_LIBRARY_PATH` is needed.
 - `server_path_verified`: true only for the `(tag, asset name)` pairs listed as `VERIFIED` in `tools/catalog/pin_engines.py`. Currently `b12887` `ubuntu-cuda-12.8-x64.tar.gz`, checked on a real install (it extracts to `llama-b12887/llama-server`). Every other asset is `false`: the same layout is assumed. Add a pair to `VERIFIED` after a real install of that asset.
 - `server_path` is derived by `server_path_of` / `server_fields` in `pin_engines.py`, not typed by hand. `python3 -I tools/catalog/pin_engines.py --rederive` recomputes the fields of the current file without the network.
+
+## AMD GPU name table (`amdgpu-ids.tsv`)
+
+`catalog/amdgpu-ids.tsv` lists AMD device ids, revisions and product names (device, revision, name, tab
+separated). It is made by `tools/gen-amdgpu-ids.py` from libdrm's `data/amdgpu.ids` at the tag `libdrm-2.4.134`:
+https://gitlab.freedesktop.org/mesa/libdrm/-/raw/libdrm-2.4.134/data/amdgpu.ids
+(742 rows, 220 device ids, 310 product names). Child lines (board overrides by subsystem id) are not kept.
+
+Credit: the libdrm project (freedesktop.org). libdrm is MIT licensed. The `amdgpu.ids` file has no licence
+header of its own; the notice below is libdrm's MIT notice from `xf86drm.h` at the same tag.
+
+```
+Copyright 1999, 2000 Precision Insight, Inc., Cedar Park, Texas.
+Copyright 2000 VA Linux Systems, Inc., Sunnyvale, California.
+All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice (including the next
+paragraph) shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+PRECISION INSIGHT AND/OR ITS SUPPLIERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```

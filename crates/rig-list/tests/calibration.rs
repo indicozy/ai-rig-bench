@@ -214,3 +214,25 @@ fn calibration_uses_the_first_model_id_with_cells() {
     assert_eq!(cal.n, 1);
     assert!((cal.r - 1.5).abs() < 1e-9, "r {}", cal.r);
 }
+
+#[test]
+fn an_implausible_single_report_does_not_calibrate() {
+    let ids = vec!["llama-7b".to_string()];
+    let with = |tps: f64, n_comments: u32, source: &str| {
+        let text = std::fs::read_to_string(format!("{}/../rig-pack/tests/parity_v11.json", env!("CARGO_MANIFEST_DIR"))).unwrap();
+        let doc: Value = serde_json::from_str(&text).unwrap();
+        let mut pack = doc["pack"].clone();
+        pack["cells"] = serde_json::json!({ FIXTURE_GPU: [{
+            "api": "CUDA", "depth_b": 0, "fa": "1", "model_id": "llama-7b", "n_comments": n_comments, "n_outliers": 0,
+            "n_rows": 1, "quant": "Q4_K_M", "test_kind": "tg", "tokens": 128,
+            "tps_median": tps, "tps_p25": tps, "tps_p75": tps, "sources": [source],
+        }] });
+        PackV11::from_slice(&serde_json::to_vec(&pack).unwrap()).unwrap()
+    };
+    let q = fixture_query("Q6_K");
+    let p4 = physics(&fixture_pack(&[]), &fixture_query("Q4_K_M"));
+    assert!(calibrate_fixture(&with(0.3 * p4, 1, "https://github.com/x"), &q, &ids).is_none());
+    assert!(calibrate_fixture(&with(1.3 * p4, 1, "https://github.com/x"), &q, &ids).is_some());
+    assert!(calibrate_fixture(&with(0.3 * p4, 3, "https://github.com/x"), &q, &ids).is_some());
+    assert!(calibrate_fixture(&with(0.3 * p4, 1, "data/seed/run.jsonl"), &q, &ids).is_some());
+}

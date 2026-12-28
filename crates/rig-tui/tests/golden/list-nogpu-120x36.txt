@@ -1,7 +1,7 @@
 ╭ airig ───────────────────────────────────────────────────────────────────────────────────────────── PLACEHOLDER DATA ╮
 │CPU Intel Core i7-12700K · 64 GB DDR4-2933 x3 (2 ch) ~47 GB/s                                                         │
 │! 3 limits on this rig: GPU power 150/180 W · CPU turbo off · CPU governor powersave                         r details│
-│! no NVIDIA card found: this version lists models for NVIDIA cards only                                               │
+│! no supported GPU found: this version lists models for NVIDIA cards and discrete AMD cards                           │
 │Linux   driver 580   engines: Ollama, llama.cpp                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Models ────────────────────────────────────────────────────────────╮╭ Qwen3 8B · Q4_K_M · 5.0 GB ────────────────────╮

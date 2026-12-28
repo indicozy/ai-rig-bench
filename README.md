@@ -45,7 +45,9 @@ The screen below uses demo data.
 
 ## Install
 
-airig 0.1 needs 64-bit Linux (x86_64) and an NVIDIA card with its driver. It does not find AMD or Intel cards yet, so the list stays empty on those PCs. The [website](https://ai-rig-bench.indicozy.dev) covers them.
+airig 0.1 needs 64-bit Linux (x86_64) and an NVIDIA card with its driver. On other PCs the list stays empty. The [website](https://ai-rig-bench.indicozy.dev) covers AMD and Intel cards.
+
+The source code already supports AMD Radeon cards through Vulkan, and 0.2 will include it. No one has tested it on a real AMD card yet. Built-in AMD graphics and Intel cards are not supported.
 
 Download `airig-v0.1.0-x86_64-linux.tar.gz` and `SHA256SUMS` from the [releases page](https://github.com/indicozy/ai-rig-bench/releases), then run:
 
@@ -99,12 +101,14 @@ Full wording and the confidence dots are in [docs/guide.md](docs/guide.md).
 
 Detection only reads. It changes nothing on your PC.
 
-- GPU model, VRAM, power limit and clocks. It reads `nvidia-smi` queries.
+- GPU model, VRAM, power limit and clocks. For NVIDIA cards it reads `nvidia-smi` queries. For AMD cards it reads files under `/sys/class/drm`, without the clocks.
 - PCIe link width.
 - RAM size, speed and channels. It reads DIMM info from `/run/udev/data/+dmi:id` and sysfs.
 - CPU model, turbo state and governor. It reads sysfs.
 
 airig needs no root. It loads nothing on the GPU. It does not run a model.
+
+If airig gets your AMD card wrong, run `airig detect --raw` and send us the output. It prints the hardware values as text and sends nothing. It leaves out serial numbers, the PC name and user names.
 
 ## Documentation
 

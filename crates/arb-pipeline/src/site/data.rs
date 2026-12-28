@@ -302,6 +302,7 @@ pub fn reference_rig(g: &CatalogGpu) -> Rig {
             clock_sm_max_mhz: None,
             temp_c: None,
             clock_limits: Vec::new(),
+            vendor: None,
         }],
         cpu: Cpu {
             name: "reference host".to_string(),
@@ -321,6 +322,7 @@ pub fn reference_rig(g: &CatalogGpu) -> Rig {
         ram_modules: vec![],
         ram_channels: None,
         notes: Vec::new(),
+        other_gpus: Vec::new(),
         cpu_state: None,
     }
 }
